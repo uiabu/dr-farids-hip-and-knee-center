@@ -23,37 +23,37 @@ export default function SiteHeader({
           </span>
         </Link>
         <nav className="hidden items-center gap-1 text-sm font-medium text-zinc-600 lg:flex">
-          <a
-            href="#about"
+          <Link
+            href={`/${locale}#about`}
             className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
           >
             {dict.nav.about}
-          </a>
+          </Link>
           <ServicesMegaMenu dict={dict} locale={locale} />
-          <a
-            href="#videos"
+          <Link
+            href={`/${locale}#videos`}
             className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
           >
             {dict.nav.videos}
-          </a>
+          </Link>
           <Link
             href={`/${locale}/guide`}
             className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
           >
             {dict.nav.guide}
           </Link>
-          <a
-            href="#faq"
+          <Link
+            href={`/${locale}#faq`}
             className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
           >
             {dict.nav.faq}
-          </a>
-          <a
-            href="#chamber"
+          </Link>
+          <Link
+            href={`/${locale}#chamber`}
             className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
           >
             {dict.nav.chamber}
-          </a>
+          </Link>
         </nav>
         <div className="flex items-center gap-3">
           <div className="hidden lg:block">
