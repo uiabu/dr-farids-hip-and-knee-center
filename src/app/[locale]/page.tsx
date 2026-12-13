@@ -12,6 +12,7 @@ import Services from "@/components/services";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import Trust from "@/components/trust";
+import Videos from "@/components/videos";
 
 export default async function LocalePage({
   params,
@@ -29,12 +30,13 @@ export default async function LocalePage({
         <BodyMap dict={dict} />
         <About dict={dict} />
         <Services dict={dict} />
+        <Videos dict={dict} />
         <Guides dict={dict} />
         <Trust dict={dict} />
         <Faq dict={dict} />
         <Appointment dict={dict} />
       </main>
-      <SiteFooter dict={dict} />
+      <SiteFooter dict={dict} locale={locale} />
       <CallBar dict={dict} />
       <BackToTop label={dict.nav.toTop} />
     </>

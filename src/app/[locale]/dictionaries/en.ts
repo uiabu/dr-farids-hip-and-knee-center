@@ -10,6 +10,8 @@ const en: Dictionary = {
   nav: {
     about: "About",
     services: "Services",
+    videos: "Videos",
+    guide: "Care guide",
     faq: "FAQ",
     chamber: "Chamber",
     call: "Call now",
@@ -269,6 +271,84 @@ const en: Dictionary = {
     { day: "Thursday", time: "Closed" },
     { day: "Friday", time: "Closed" },
   ],
+  videos: {
+    eyebrow: "Videos",
+    title: "Watch and learn",
+    sub: "Search YouTube for easy explanations of knee and hip problems, treatment options and post-surgery care.",
+    cta: "Watch on YouTube",
+  },
+  serialForm: {
+    eyebrow: "Serial request",
+    title: "Fill the form, send an SMS",
+    sub: "Give the details below and a ready-to-send SMS will be created for your serial.",
+    nameLabel: "Patient name",
+    namePlaceholder: "Type the name",
+    phoneLabel: "Mobile number",
+    phonePlaceholder: "01XXXXXXXXX",
+    problemLabel: "Problem",
+    problems: ["Knee", "Hip", "Shoulder", "Other"],
+    dayLabel: "Preferred day",
+    days: ["Saturday", "Sunday", "Tuesday", "Wednesday", "Any day"],
+    submit: "Create SMS",
+    smsNote:
+      "Pressing the button opens your phone's SMS app with the message ready — just press send. On a computer, copy the text below and send it as an SMS.",
+    copyLabel: "Copy",
+    copiedLabel: "Copied",
+    sentNote:
+      "Check if the SMS app opened — if not, copy the text above and send it.",
+    smsTemplate:
+      "Serial request — Name: {name}, Mobile: {phone}, Problem: {problem}, Day: {day}",
+  },
+  guide: {
+    meta: {
+      title: "Knee & Hip Care Guide | Dr. Farid's Hip & Knee Center",
+      description:
+        "Simple everyday habits for healthy knees and hips, what to do when pain starts, and how to prepare for surgery — a one-page guide you can print or save as PDF.",
+    },
+    title: "A simple guide to knee & hip care",
+    sub: "Daily habits, first steps when pain starts, and when to see a specialist — all on one page.",
+    printLabel: "Print / Save as PDF",
+    backLabel: "← Back to home",
+    sections: [
+      {
+        title: "Keeping your knees healthy",
+        points: [
+          "Keep your weight in check — losing even one kilogram takes a large load off the knees.",
+          "Avoid squatting, deep sitting and long stays on low commode-style toilets.",
+          "Push up from chairs using your hands or the armrest so the knees never take a sudden load.",
+          "Try straight-leg raises: lying flat, lift one leg, hold 5–10 seconds, 10–15 times a day — it strengthens the front thigh muscles.",
+          "Wear even, cushioned footwear; avoid long barefoot walks on hard floors.",
+        ],
+      },
+      {
+        title: "Keeping your hips healthy",
+        points: [
+          "Walk or swim daily, even briefly — it keeps the joint flexible.",
+          "Choose firm, medium-height chairs over soft, low sofas.",
+          "Do not stay in one posture for long — change position every half hour.",
+          "Keep your back straight when lifting — raise loads in a way that never yanks the hip.",
+        ],
+      },
+      {
+        title: "What to do first when pain starts",
+        points: [
+          "Rest the painful area; apply a cloth-wrapped ice pack for 15–20 minutes, 2–3 times a day.",
+          "Do not keep taking painkillers on your own for long — especially not on an empty stomach.",
+          "See an orthopaedic surgeon if pain lasts over two weeks, gets worse at night, or comes with fever, swelling or redness.",
+          "Go quickly if a leg becomes numb or you cannot walk.",
+        ],
+      },
+      {
+        title: "Before and after surgery",
+        points: [
+          "Bring all previous reports, X-rays/MRI and a list of current medicines.",
+          "Keeping diabetes and high blood pressure under control before surgery is very important.",
+          "Regular physiotherapy exercises after surgery are the single biggest key to a good result.",
+          "Come to follow-up on schedule — problems are caught early.",
+        ],
+      },
+    ],
+  },
   footer: {
     disclaimer:
       "The information on this website is for general awareness — it is not a substitute for personal medical advice. In an emergency, go to the nearest hospital.",

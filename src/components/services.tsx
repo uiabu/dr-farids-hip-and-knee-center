@@ -36,7 +36,7 @@ export default function Services({ dict }: { dict: Dictionary }) {
   const { services } = dict;
   return (
     <section
-      className="bg-gradient-to-bl from-primary-50 via-white to-primary-100/60 py-16"
+      className="bg-gradient-to-b from-white via-primary-50 to-white py-16"
       id="services"
     >
       <div className="mx-auto max-w-6xl scroll-mt-20 px-4">
@@ -49,11 +49,11 @@ export default function Services({ dict }: { dict: Dictionary }) {
           </h2>
           <p className="mt-2 max-w-2xl text-zinc-600">{services.sub}</p>
         </Reveal>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {services.items.map((item, index) => (
             <Reveal key={item.title} delay={index * 60}>
-              <div className="group h-full rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary-300 hover:shadow-lg hover:shadow-primary-200/50">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary transition-colors group-hover:bg-primary-100">
+              <div className="group">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-100 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -61,15 +61,15 @@ export default function Services({ dict }: { dict: Dictionary }) {
                     strokeWidth={1.8}
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="h-6 w-6"
+                    className="h-5.5 w-5.5"
                   >
                     {icons[index]}
                   </svg>
                 </span>
-                <h3 className="mt-4 font-semibold text-zinc-900">
+                <h3 className="mt-4 font-semibold text-zinc-900 transition-colors group-hover:text-primary-800">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-zinc-600">
+                <p className="mt-1.5 text-sm leading-6 text-zinc-600">
                   {item.desc}
                 </p>
               </div>

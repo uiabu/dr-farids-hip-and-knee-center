@@ -4,8 +4,8 @@ import Reveal from "./reveal";
 export default function Faq({ dict }: { dict: Dictionary }) {
   const { faq } = dict;
   return (
-    <section className="bg-gradient-to-b from-white via-primary-50/70 to-white py-16">
-      <div className="mx-auto max-w-4xl scroll-mt-20 px-4" id="faq">
+    <section className="bg-gradient-to-b from-white via-primary-100/40 to-white py-16">
+      <div className="mx-auto max-w-3xl scroll-mt-20 px-4" id="faq">
         <Reveal>
           <p className="text-sm font-semibold tracking-wide text-primary-600 uppercase">
             {faq.eyebrow}
@@ -15,9 +15,9 @@ export default function Faq({ dict }: { dict: Dictionary }) {
           </h2>
         </Reveal>
         <Reveal delay={100}>
-          <div className="mt-8 divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
+          <div className="mt-8 divide-y divide-primary-100 border-y border-primary-100">
             {faq.items.map((item) => (
-              <details key={item.q} className="group px-6 py-5">
+              <details key={item.q} className="group py-5">
                 <summary className="cursor-pointer list-none font-semibold text-zinc-900 transition-colors hover:text-primary marker:hidden">
                   <span className="flex items-center justify-between gap-4">
                     {item.q}

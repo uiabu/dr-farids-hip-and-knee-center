@@ -80,10 +80,17 @@ export default function Hero({ dict }: { dict: Dictionary }) {
             {credentials.map((item) => (
               <div
                 key={item.strong}
-                className="rounded-2xl border border-primary-100 bg-white/75 p-5 shadow-sm backdrop-blur transition-all hover:-translate-y-1 hover:border-primary-300 hover:shadow-md"
+                className="flex gap-3 rounded-xl px-4 py-3 transition-colors hover:bg-white/60"
               >
-                <p className="font-semibold text-zinc-900">{item.strong}</p>
-                <p className="mt-1 text-sm text-zinc-600">{item.rest}</p>
+                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary" />
+                <span>
+                  <span className="block font-semibold text-zinc-900">
+                    {item.strong}
+                  </span>
+                  <span className="mt-0.5 block text-sm text-zinc-600">
+                    {item.rest}
+                  </span>
+                </span>
               </div>
             ))}
           </div>

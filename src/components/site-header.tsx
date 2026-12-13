@@ -21,13 +21,22 @@ export default function SiteHeader({
             {dict.hero.role}
           </span>
         </Link>
-        <nav className="hidden items-center gap-6 text-sm font-medium text-zinc-600 md:flex">
+        <nav className="hidden items-center gap-5 text-sm font-medium text-zinc-600 lg:flex">
           <a href="#about" className="transition-colors hover:text-primary">
             {dict.nav.about}
           </a>
           <a href="#services" className="transition-colors hover:text-primary">
             {dict.nav.services}
           </a>
+          <a href="#videos" className="transition-colors hover:text-primary">
+            {dict.nav.videos}
+          </a>
+          <Link
+            href={`/${locale}/guide`}
+            className="transition-colors hover:text-primary"
+          >
+            {dict.nav.guide}
+          </Link>
           <a href="#faq" className="transition-colors hover:text-primary">
             {dict.nav.faq}
           </a>

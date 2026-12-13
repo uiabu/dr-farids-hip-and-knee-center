@@ -2,7 +2,13 @@ import Link from "next/link";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
 
-export default function SiteFooter({ dict }: { dict: Dictionary }) {
+export default function SiteFooter({
+  dict,
+  locale,
+}: {
+  dict: Dictionary;
+  locale: string;
+}) {
   return (
     <footer className="bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800 pb-24 text-primary-50 md:pb-0">
       <div className="mx-auto max-w-6xl px-4 py-12">
@@ -17,6 +23,12 @@ export default function SiteFooter({ dict }: { dict: Dictionary }) {
             </p>
           </div>
           <div className="flex flex-col gap-2 text-sm md:items-end">
+            <Link
+              href={`/${locale}/guide`}
+              className="font-semibold text-white hover:text-primary-200 hover:underline"
+            >
+              {dict.nav.guide}
+            </Link>
             <Link
               href={`/${dict.footer.switchTo}`}
               className="font-semibold text-white hover:text-primary-200 hover:underline"

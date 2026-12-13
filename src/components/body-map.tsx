@@ -5,7 +5,7 @@ import Reveal from "./reveal";
 export default function BodyMap({ dict }: { dict: Dictionary }) {
   const { hurt } = dict;
   return (
-    <section className="bg-gradient-to-b from-white via-primary-50/70 to-white">
+    <section className="bg-gradient-to-b from-white via-primary-50 to-white">
       <div className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16" id="pain">
         <Reveal>
           <p className="text-sm font-semibold tracking-wide text-primary-600 uppercase">
@@ -16,18 +16,18 @@ export default function BodyMap({ dict }: { dict: Dictionary }) {
           </h2>
           <p className="mt-2 max-w-2xl text-zinc-600">{hurt.sub}</p>
         </Reveal>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {hurt.parts.map((part, index) => (
             <Reveal key={part.label} delay={index * 60}>
               <a
                 href={site.phones[0].href}
-                className="group flex items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary-300 hover:bg-primary-50 hover:shadow-lg hover:shadow-primary-200/50"
+                className="group flex items-center justify-between gap-3 border-b border-primary-100 py-4 transition-colors hover:border-primary-300"
               >
                 <span>
-                  <span className="block font-semibold text-zinc-900 group-hover:text-primary-800">
+                  <span className="block font-semibold text-zinc-900 transition-colors group-hover:text-primary">
                     {part.label}
                   </span>
-                  <span className="mt-1 block text-sm text-zinc-500">
+                  <span className="mt-0.5 block text-sm text-zinc-500">
                     {part.hint}
                   </span>
                 </span>
