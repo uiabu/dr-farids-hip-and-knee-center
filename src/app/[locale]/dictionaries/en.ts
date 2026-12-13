@@ -475,6 +475,7 @@ const en: Dictionary = {
     disclaimer:
       "The information on this website is for general awareness — it is not a substitute for personal medical advice. In an emergency, go to the nearest hospital.",
     rights: "All rights reserved.",
+    creditLabel: "Design and developed by",
     switchLabel: "বাংলা",
     switchTo: "bn",
   },

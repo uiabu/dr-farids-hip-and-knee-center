@@ -65,6 +65,17 @@ export default function SiteFooter({
         <p className="mt-2 text-xs text-primary-300/60">
           © {site.copyrightYear} {dict.brand} — {dict.footer.rights}
         </p>
+        <p className="mt-1 text-xs text-primary-300/60">
+          {dict.footer.creditLabel}{" "}
+          <a
+            href="https://www.believerssoftware.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-primary-200/80 transition-colors hover:text-white"
+          >
+            Believers Software
+          </a>
+        </p>
       </div>
     </footer>
   );
