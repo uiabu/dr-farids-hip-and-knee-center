@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
@@ -7,8 +8,10 @@ import { serviceIcons } from "./service-icons";
 
 export default function ServicesMegaMenu({
   dict,
+  locale,
 }: {
   dict: Dictionary;
+  locale: string;
 }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -112,11 +115,14 @@ export default function ServicesMegaMenu({
                 </div>
                 <ul className="mt-3 space-y-1.5">
                   {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="text-[13px] leading-6 text-zinc-600"
-                    >
-                      {item}
+                    <li key={item.slug}>
+                      <Link
+                        href={`/${locale}/conditions/${item.slug}`}
+                        onClick={() => setOpen(false)}
+                        className="block text-[13px] leading-6 text-zinc-600 transition-colors hover:text-primary"
+                      >
+                        {item.label}
+                      </Link>
                     </li>
                   ))}
                 </ul>

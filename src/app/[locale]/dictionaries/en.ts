@@ -99,49 +99,73 @@ const en: Dictionary = {
       {
         title: "Joint Replacement",
         items: [
-          "Knee replacement surgery",
-          "Hip replacement surgery",
-          "Modern replacement for worn-out joints",
+          { label: "Knee replacement surgery", slug: "knee-replacement" },
+          { label: "Hip replacement surgery", slug: "hip-replacement" },
+          {
+            label: "Modern replacement for worn-out joints",
+            slug: "worn-joint-replacement",
+          },
         ],
       },
       {
         title: "Arthroscopy (Keyhole Surgery)",
         items: [
-          "Ligament and meniscus injuries",
-          "Cartilage problems inside the knee",
-          "Small-incision surgery, faster recovery",
+          {
+            label: "Ligament and meniscus injuries",
+            slug: "ligament-meniscus-injury",
+          },
+          {
+            label: "Cartilage problems inside the knee",
+            slug: "knee-cartilage-problems",
+          },
+          {
+            label: "Small-incision surgery, faster recovery",
+            slug: "keyhole-surgery",
+          },
         ],
       },
       {
         title: "Arthritis & Joint Pain",
         items: [
-          "Knee and hip osteoarthritis",
-          "Rheumatoid and other arthritis",
-          "Gel and steroid injection therapy",
+          {
+            label: "Knee and hip osteoarthritis",
+            slug: "knee-hip-osteoarthritis",
+          },
+          {
+            label: "Rheumatoid and other arthritis",
+            slug: "rheumatoid-arthritis",
+          },
+          { label: "Gel and steroid injection therapy", slug: "injection-therapy" },
         ],
       },
       {
         title: "Fracture & Trauma",
         items: [
-          "Broken bones from accidents",
-          "From casting to plate-and-screw surgery",
-          "Badly healed fractures (malunion)",
+          { label: "Broken bones from accidents", slug: "fracture-care" },
+          {
+            label: "From casting to plate-and-screw surgery",
+            slug: "fracture-surgery",
+          },
+          { label: "Badly healed fractures (malunion)", slug: "malunion" },
         ],
       },
       {
         title: "Sports & Ligament Injuries",
         items: [
-          "ACL tears",
-          "Twisted knees and sprains",
-          "Return-to-sport rehabilitation advice",
+          { label: "ACL tears", slug: "acl-tear" },
+          { label: "Twisted knees and sprains", slug: "knee-sprain" },
+          {
+            label: "Return-to-sport rehabilitation advice",
+            slug: "sports-rehabilitation",
+          },
         ],
       },
       {
         title: "Other Orthopaedic Problems",
         items: [
-          "Shoulder pain & frozen shoulder",
-          "Lower back pain & sciatica",
-          "Heel and ankle pain",
+          { label: "Shoulder pain & frozen shoulder", slug: "frozen-shoulder" },
+          { label: "Lower back pain & sciatica", slug: "back-pain-sciatica" },
+          { label: "Heel and ankle pain", slug: "heel-ankle-pain" },
         ],
       },
     ],
@@ -150,6 +174,11 @@ const en: Dictionary = {
       sub: "Call the chamber — you will get the right advice for your problem.",
       button: "Call now",
     },
+  },
+  conditions: {
+    home: "Home",
+    related: "Related conditions",
+    serialLabel: "Book a serial",
   },
   myths: {
     eyebrow: "Myth vs fact",
