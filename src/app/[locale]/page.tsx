@@ -8,7 +8,6 @@ import CallBar from "@/components/call-bar";
 import Faq from "@/components/faq";
 import Guides from "@/components/guides";
 import Hero from "@/components/hero";
-import Services from "@/components/services";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import Trust from "@/components/trust";
@@ -29,7 +28,6 @@ export default async function LocalePage({
         <Hero dict={dict} />
         <BodyMap dict={dict} />
         <About dict={dict} />
-        <Services dict={dict} />
         <Videos dict={dict} />
         <Guides dict={dict} />
         <Trust dict={dict} />

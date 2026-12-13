@@ -26,7 +26,7 @@ export default function SiteHeader({
           <a href="#about" className="transition-colors hover:text-primary">
             {dict.nav.about}
           </a>
-          <ServicesMegaMenu dict={dict} locale={locale} />
+          <ServicesMegaMenu dict={dict} />
           <a href="#videos" className="transition-colors hover:text-primary">
             {dict.nav.videos}
           </a>

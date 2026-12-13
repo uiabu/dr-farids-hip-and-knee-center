@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
@@ -8,10 +7,8 @@ import { serviceIcons } from "./service-icons";
 
 export default function ServicesMegaMenu({
   dict,
-  locale,
 }: {
   dict: Dictionary;
-  locale: string;
 }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -95,12 +92,8 @@ export default function ServicesMegaMenu({
           <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-flow-dense xl:grid-cols-4">
             {dict.services.groups.map((group, index) => (
               <div key={group.title}>
-                <Link
-                  href={`/${locale}#services`}
-                  onClick={() => setOpen(false)}
-                  className="group flex items-center gap-2.5"
-                >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
@@ -113,10 +106,10 @@ export default function ServicesMegaMenu({
                       {serviceIcons[index]}
                     </svg>
                   </span>
-                  <span className="text-sm font-semibold text-zinc-900 transition-colors group-hover:text-primary-800">
+                  <span className="text-sm font-semibold text-zinc-900">
                     {group.title}
                   </span>
-                </Link>
+                </div>
                 <ul className="mt-3 space-y-1.5">
                   {group.items.map((item) => (
                     <li

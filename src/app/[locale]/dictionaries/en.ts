@@ -95,9 +95,6 @@ const en: Dictionary = {
     ],
   },
   services: {
-    eyebrow: "Specialist care",
-    title: "Conditions we treat",
-    sub: "Accurate diagnosis first, then the treatment that works best — medicine, physiotherapy, injections or surgery.",
     groups: [
       {
         title: "Joint Replacement",
