@@ -17,10 +17,47 @@ type Status =
   | "error"
   | "not-configured";
 
+function CheckIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M4 10.5l4 4 8-9" />
+    </svg>
+  );
+}
+
+function CalendarIcon() {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-5 w-5"
+      aria-hidden="true"
+    >
+      <rect x="3" y="4.5" width="14" height="12.5" rx="2" />
+      <path d="M3 8.5h14M7 2.5v4M13 2.5v4" />
+    </svg>
+  );
+}
+
 export default function ContactForm({ dict }: { dict: Dictionary }) {
   const f = dict.contactForm;
   const formRef = useRef<HTMLFormElement>(null);
-  const [subject, setSubject] = useState(f.subjects[0]);
+  const [problem, setProblem] = useState("");
+  const [day, setDay] = useState<string | null>(null);
+  const [patientType, setPatientType] = useState<string>(f.newPatient);
   const [status, setStatus] = useState<Status>("idle");
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -35,7 +72,9 @@ export default function ContactForm({ dict }: { dict: Dictionary }) {
         publicKey: PUBLIC_KEY!,
       });
       setStatus("success");
-      setSubject(f.subjects[0]);
+      setProblem("");
+      setDay(null);
+      setPatientType(f.newPatient);
       formRef.current?.reset();
     } catch {
       setStatus("error");
@@ -43,7 +82,8 @@ export default function ContactForm({ dict }: { dict: Dictionary }) {
   }
 
   const inputClass =
-    "w-full border-0 border-b-2 border-primary-200 bg-transparent px-0 py-2 text-zinc-900 placeholder:text-zinc-400 focus:border-primary focus:outline-none";
+    "w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-[15px] text-zinc-900 transition-colors placeholder:text-zinc-400 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-100";
+  const labelClass = "block text-sm font-semibold text-zinc-800";
 
   return (
     <form ref={formRef} onSubmit={submit}>
@@ -53,85 +93,146 @@ export default function ContactForm({ dict }: { dict: Dictionary }) {
       <h3 className="mt-2 text-xl font-bold text-zinc-900">{f.title}</h3>
       <p className="mt-2 text-sm leading-6 text-zinc-600">{f.sub}</p>
 
-      <div className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+      <input type="hidden" name="day" value={day ?? ""} />
+      <input type="hidden" name="patientType" value={patientType} />
+
+      <div className="mt-6 grid gap-x-5 gap-y-5 sm:grid-cols-2">
         <label className="block">
-          <span className="text-sm font-semibold text-primary-800">
-            {f.nameLabel}
+          <span className={labelClass}>
+            {f.nameLabel} <span className="text-red-500">*</span>
           </span>
           <input
             type="text"
             name="name"
             required
-            placeholder={f.namePlaceholder}
-            className={`mt-1 ${inputClass}`}
+            className={`mt-2 ${inputClass}`}
           />
         </label>
         <label className="block">
-          <span className="text-sm font-semibold text-primary-800">
-            {f.phoneLabel}
+          <span className={labelClass}>
+            {f.phoneLabel} <span className="text-red-500">*</span>
           </span>
           <input
             type="tel"
             name="phone"
             required
             placeholder={f.phonePlaceholder}
-            className={`mt-1 ${inputClass}`}
+            className={`mt-2 ${inputClass}`}
           />
         </label>
-        <label className="block sm:col-span-2">
-          <span className="text-sm font-semibold text-primary-800">
-            {f.subjectLabel}
-          </span>
+        <label className="block">
+          <span className={labelClass}>{f.problemLabel}</span>
           <select
-            name="subject"
-            value={subject}
-            onChange={(event) => setSubject(event.target.value)}
-            className={`mt-1 ${inputClass}`}
+            name="problem"
+            value={problem}
+            onChange={(event) => setProblem(event.target.value)}
+            className={`mt-2 ${inputClass}`}
           >
-            {f.subjects.map((option) => (
+            <option value="">{f.problemPlaceholder}</option>
+            {f.problems.map((option) => (
               <option key={option} value={option}>
                 {option}
               </option>
             ))}
           </select>
         </label>
-        <label className="block sm:col-span-2">
-          <span className="text-sm font-semibold text-primary-800">
-            {f.messageLabel}
-          </span>
-          <textarea
-            name="message"
-            rows={3}
-            required
-            placeholder={f.messagePlaceholder}
-            className={`mt-1 resize-none ${inputClass}`}
+        <label className="block">
+          <span className={labelClass}>{f.ageLabel}</span>
+          <input
+            type="number"
+            name="age"
+            min={0}
+            max={120}
+            inputMode="numeric"
+            className={`mt-2 ${inputClass}`}
           />
         </label>
-        <label className="block sm:col-span-2">
-          <span className="text-sm font-semibold text-primary-800">
-            {f.attachmentLabel}
-          </span>
+      </div>
+
+      <div className="mt-5">
+        <p className={labelClass}>
+          {f.dayLabel}{" "}
+          <span className="font-normal text-zinc-500">{f.dayHint}</span>
+        </p>
+        <div className="mt-2 flex flex-wrap gap-2.5">
+          {f.days.map((d) => {
+            const selected = day === d;
+            return (
+              <button
+                key={d}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setDay(selected ? null : d)}
+                className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors ${
+                  selected
+                    ? "border-primary bg-primary text-white shadow-md shadow-primary-300/50"
+                    : "border-zinc-200 bg-white text-zinc-700 hover:border-primary-300 hover:text-primary"
+                }`}
+              >
+                {selected && <CheckIcon className="h-4 w-4" />}
+                {d}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="mt-5">
+        <p className={labelClass}>{f.patientTypeLabel}</p>
+        <div className="mt-2 grid grid-cols-2 gap-3">
+          {[f.newPatient, f.followUp].map((option) => {
+            const selected = patientType === option;
+            return (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setPatientType(option)}
+                className={`rounded-xl border px-4 py-3 text-sm font-semibold transition-colors ${
+                  selected
+                    ? "border-primary bg-primary-50 text-primary"
+                    : "border-zinc-200 bg-white text-zinc-600 hover:border-primary-300"
+                }`}
+              >
+                {option}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="mt-5">
+        <label className="block">
+          <span className={labelClass}>{f.messageLabel}</span>
+          <textarea
+            name="message"
+            rows={4}
+            placeholder={f.messagePlaceholder}
+            className={`mt-2 resize-none ${inputClass}`}
+          />
+        </label>
+      </div>
+
+      <div className="mt-5">
+        <label className="block">
+          <span className={labelClass}>{f.attachmentLabel}</span>
           <input
             type="file"
             name="attachment"
             accept="image/*,.pdf"
-            className="mt-2 block w-full cursor-pointer text-sm text-zinc-600 file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-primary-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-primary hover:file:bg-primary-100"
+            className="mt-2 block w-full cursor-pointer rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-600 file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-primary-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-primary hover:file:bg-primary-100"
           />
-          <span className="mt-1 block text-xs text-zinc-400">
-            {f.attachmentHint}
-          </span>
         </label>
       </div>
 
-      <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="flex h-12 items-center justify-center rounded-full bg-primary px-7 font-semibold text-primary-foreground shadow-lg shadow-primary-300/50 transition-all hover:-translate-y-0.5 hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
-        >
-          {status === "sending" ? f.sending : f.submit}
-        </button>
-      </div>
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary font-semibold text-primary-foreground shadow-lg shadow-primary-300/50 transition-all hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        <CalendarIcon />
+        {status === "sending" ? f.sending : f.submit}
+      </button>
 
       {status === "success" && (
         <p className="mt-4 rounded-2xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">
