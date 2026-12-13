@@ -16,12 +16,38 @@ export default function SiteHeader({
   return (
     <header className="sticky top-0 z-40 border-b border-primary-100 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
-        <Link href={`/${locale}`} className="leading-tight">
-          <span className="block text-sm font-bold text-zinc-900 sm:text-lg">
-            {dict.hero.name}
+        <Link
+          href={`/${locale}`}
+          className="flex items-center gap-2.5 leading-tight"
+        >
+          <span
+            aria-hidden="true"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+              <g fill="currentColor">
+                <circle cx="9.8" cy="6.6" r="2.4" />
+                <circle cx="6.6" cy="9.8" r="2.4" />
+                <circle cx="17.4" cy="14.2" r="2.4" />
+                <circle cx="14.2" cy="17.4" r="2.4" />
+                <rect
+                  x="6.5"
+                  y="10.1"
+                  width="11"
+                  height="3.8"
+                  rx="1.9"
+                  transform="rotate(45 12 12)"
+                />
+              </g>
+            </svg>
           </span>
-          <span className="mt-0.5 hidden text-xs font-medium text-primary-700 sm:block">
-            {dict.hero.role}
+          <span>
+            <span className="block text-sm font-bold text-zinc-900 sm:text-lg">
+              {dict.hero.name}
+            </span>
+            <span className="mt-0.5 hidden text-xs font-medium text-primary-700 sm:block">
+              {dict.hero.role}
+            </span>
           </span>
         </Link>
         <nav className="hidden items-center gap-1 text-sm font-medium text-zinc-600 lg:flex">
