@@ -482,8 +482,11 @@ const en: Dictionary = {
     title: "Pain guide",
     sub: "Tap the spot on the body map, then answer 3 simple questions — you will get a first idea of how urgently you need to see a doctor.",
     imageAlt:
-      "Front view of a standing man — a body map for choosing where the pain is",
-    tapHint: "Tap the round markers on the image, or choose from the list below",
+      "Cartoon human body — front and back views; drag to choose where it hurts",
+    tapHint:
+      "Drag the pin to where it hurts and drop it — or tap a highlighted area directly",
+    front: "Front",
+    back: "Back",
     areaQ: "Where does it hurt?",
     areas: {
       shoulder: "Shoulder",

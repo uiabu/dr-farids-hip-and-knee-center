@@ -1,31 +1,16 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import type { Dictionary, Locale } from "@/app/[locale]/dictionaries";
 import { conditionContent } from "@/lib/conditions";
 import type { ConditionSlug } from "@/lib/conditions-types";
+import PainGuideBody, { type AreaKey } from "./pain-guide-body";
 import { site } from "@/lib/site";
 
-type AreaKey =
-  | "shoulder"
-  | "waistBack"
-  | "hip"
-  | "hand"
-  | "knee"
-  | "ankleFoot";
+export type { AreaKey };
 
 type Severity = "normal" | "soon" | "today" | "urgent";
-
-const AREA_HOTSPOTS: Record<AreaKey, { x: number; y: number }> = {
-  shoulder: { x: 63.5, y: 24 },
-  waistBack: { x: 36, y: 49 },
-  hip: { x: 57, y: 52 },
-  hand: { x: 42, y: 45 },
-  knee: { x: 60, y: 72.5 },
-  ankleFoot: { x: 41, y: 92 },
-};
 
 const AREA_CONDITIONS: Record<AreaKey, ConditionSlug[]> = {
   shoulder: ["frozen-shoulder", "sports-rehabilitation", "injection-therapy"],
@@ -183,53 +168,16 @@ export default function PainGuide({
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
-      {/* Body map */}
+      {/* Draggable cartoon body map */}
       <div className="self-start lg:sticky lg:top-24">
-        <div className="relative mx-auto w-full max-w-[320px] sm:max-w-[360px] lg:max-w-full">
-          <Image
-            src="/images/pain-guide/body-front.webp"
-            alt={t.imageAlt}
-            width={760}
-            height={1424}
-            sizes="(max-width: 1024px) 90vw, 380px"
-            className="h-auto w-full rounded-3xl border border-primary-100 bg-white shadow-sm shadow-primary-900/5"
-          />
-          {areaList.map(({ key, label }) => {
-            const spot = AREA_HOTSPOTS[key];
-            const active = area === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                aria-pressed={active}
-                aria-label={label}
-                onClick={() => {
-                  setArea(active ? null : key);
-                  setResultShown(false);
-                }}
-                style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
-                className="group absolute -translate-x-1/2 -translate-y-1/2"
-              >
-                <span className="relative flex h-7 w-7 items-center justify-center">
-                  {active ? (
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary/50" />
-                  ) : null}
-                  <span
-                    className={`relative inline-flex h-5 w-5 items-center justify-center rounded-full border-2 border-white shadow-md transition-all duration-200 ${
-                      active
-                        ? "h-7 w-7 bg-primary ring-2 ring-primary/30"
-                        : "bg-primary/80 group-hover:scale-110 group-hover:bg-primary"
-                    }`}
-                  >
-                    {active ? (
-                      <CheckIcon className="h-3.5 w-3.5 text-white" />
-                    ) : null}
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
+        <PainGuideBody
+          dict={dict}
+          area={area}
+          onSelect={(key) => {
+            setArea(key);
+            setResultShown(false);
+          }}
+        />
         <p className="mt-3 text-center text-sm text-zinc-500">{t.tapHint}</p>
       </div>
 
