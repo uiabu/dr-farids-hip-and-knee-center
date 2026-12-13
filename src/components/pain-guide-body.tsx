@@ -1,6 +1,12 @@
 "use client";
 
-import { memo, useCallback, useRef, useState } from "react";
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 
 export type AreaKey =
@@ -366,6 +372,7 @@ export default function PainGuideBody({
     side: View;
   } | null>(null);
   const [prevArea, setPrevArea] = useState<AreaKey | null>(area);
+  const [interacted, setInteracted] = useState(false);
   const dragRef = useRef<{
     id: number;
     startX: number;
@@ -396,6 +403,22 @@ export default function PainGuideBody({
     const vis = visibleSide(next);
     setSide((prev) => (vis === prev ? prev : vis));
   }, []);
+
+  /* Idle sway until the first interaction: shows the body can be spun. */
+  useEffect(() => {
+    if (interacted) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      setAngleBoth(Math.sin((now - start) * 0.0012) * 15);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [interacted, setAngleBoth]);
+
+  const markInteracted = useCallback(() => setInteracted(true), []);
 
   /* Un-project a screen click through the perspective onto the surface plane
      the user is looking at, then hit-test it against that view's regions. */
@@ -451,6 +474,7 @@ export default function PainGuideBody({
   );
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    markInteracted();
     if (dragRef.current) return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -504,9 +528,11 @@ export default function PainGuideBody({
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") {
           e.preventDefault();
+          markInteracted();
           setAngleBoth(angleRef.current - 20);
         } else if (e.key === "ArrowRight") {
           e.preventDefault();
+          markInteracted();
           setAngleBoth(angleRef.current + 20);
         }
       }}
@@ -543,6 +569,68 @@ export default function PainGuideBody({
             </svg>
           </div>
         ) : null}
+      </div>
+
+      {/* Drag affordance: fading side arrows + badge, gone after first touch */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-y-0 left-0 flex items-center transition-opacity duration-500 ${
+          interacted ? "opacity-0" : "opacity-100"
+        }`}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="drag-hint-arrow-left h-8 w-8 text-primary/70 drop-shadow-sm"
+        >
+          <path d="m14 6-6 6 6 6" />
+        </svg>
+      </div>
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-y-0 right-0 flex items-center transition-opacity duration-500 ${
+          interacted ? "opacity-0" : "opacity-100"
+        }`}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="drag-hint-arrow-right h-8 w-8 text-primary/70 drop-shadow-sm"
+        >
+          <path d="m10 6 6 6-6 6" />
+        </svg>
+      </div>
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 transition-opacity duration-500 ${
+          interacted ? "opacity-0" : "opacity-100"
+        }`}
+      >
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-primary-100 bg-white/95 px-3 py-1.5 text-xs font-semibold text-primary shadow-sm">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-3.5 w-3.5"
+          >
+            <path d="M8 3 4 7l4 4" />
+            <path d="M4 7h16" />
+            <path d="m16 21 4-4-4-4" />
+            <path d="M20 17H4" />
+          </svg>
+          {t.dragBadge}
+        </span>
       </div>
     </div>
   );

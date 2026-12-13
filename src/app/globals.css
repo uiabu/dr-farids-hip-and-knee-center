@@ -84,3 +84,43 @@ body {
     0 6px 16px rgb(2 59 150 / 0.4),
     0 0 30px var(--color-primary-300);
 }
+
+/* Drag affordance arrows for the pain-guide 3D body. */
+@keyframes drag-hint-nudge-left {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-7px);
+  }
+}
+
+@keyframes drag-hint-nudge-right {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(7px);
+  }
+}
+
+.drag-hint-arrow-left {
+  animation: drag-hint-nudge-left 1.6s ease-in-out infinite;
+}
+
+.drag-hint-arrow-right {
+  animation: drag-hint-nudge-right 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drag-hint-arrow-left,
+  .drag-hint-arrow-right {
+    animation: none;
+  }
+}

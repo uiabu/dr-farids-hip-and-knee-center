@@ -485,6 +485,7 @@ const en: Dictionary = {
       "Spinnable 3D cartoon body — tap where it hurts",
     tapHint:
       "Drag to spin the body a full 360°, then tap where it hurts to drop the pin",
+    dragBadge: "Drag to spin",
     areaQ: "Where does it hurt?",
     areas: {
       shoulder: "Shoulder",
