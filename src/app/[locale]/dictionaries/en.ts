@@ -98,32 +98,61 @@ const en: Dictionary = {
     eyebrow: "Specialist care",
     title: "Conditions we treat",
     sub: "Accurate diagnosis first, then the treatment that works best — medicine, physiotherapy, injections or surgery.",
-    items: [
+    groups: [
       {
-        title: "Knee Replacement",
-        desc: "A worn-out knee joint is replaced with an artificial one — less pain and a return to normal walking.",
-      },
-      {
-        title: "Hip Replacement",
-        desc: "Modern replacement surgery for hip joints damaged by wear, fracture or avascular necrosis (AVN).",
+        title: "Joint Replacement",
+        items: [
+          "Knee replacement surgery",
+          "Hip replacement surgery",
+          "Modern replacement for worn-out joints",
+        ],
       },
       {
         title: "Arthroscopy (Keyhole Surgery)",
-        desc: "Small-incision surgery for ligament, meniscus and other problems inside the knee — faster recovery.",
+        items: [
+          "Ligament and meniscus injuries",
+          "Cartilage problems inside the knee",
+          "Small-incision surgery, faster recovery",
+        ],
       },
       {
         title: "Arthritis & Joint Pain",
-        desc: "Diagnosis and long-term management of osteoarthritis, rheumatoid arthritis and other joint diseases of the knee and hip.",
+        items: [
+          "Knee and hip osteoarthritis",
+          "Rheumatoid and other arthritis",
+          "Gel and steroid injection therapy",
+        ],
       },
       {
         title: "Fracture & Trauma",
-        desc: "Modern care for broken bones from accidents and falls — from casting to plate-and-screw fixation when needed.",
+        items: [
+          "Broken bones from accidents",
+          "From casting to plate-and-screw surgery",
+          "Badly healed fractures (malunion)",
+        ],
       },
       {
         title: "Sports & Ligament Injuries",
-        desc: "Specialist treatment for twisted knees, ACL tears and other ligament injuries from sports or exercise.",
+        items: [
+          "ACL tears",
+          "Twisted knees and sprains",
+          "Return-to-sport rehabilitation advice",
+        ],
+      },
+      {
+        title: "Other Orthopaedic Problems",
+        items: [
+          "Shoulder pain & frozen shoulder",
+          "Lower back pain & sciatica",
+          "Heel and ankle pain",
+        ],
       },
     ],
+    cta: {
+      title: "Not sure by phone or message?",
+      sub: "Call the chamber — you will get the right advice for your problem.",
+      button: "Call now",
+    },
   },
   myths: {
     eyebrow: "Myth vs fact",
