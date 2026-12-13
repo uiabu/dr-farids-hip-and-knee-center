@@ -15,6 +15,12 @@ export const site = {
   mapsEmbedUrl:
     "https://www.google.com/maps?q=Comfort+Tower+Green+Road+Dhaka&output=embed",
   youtubeUrl: "https://www.youtube.com/@dr.faridshipkneecenter5128",
+  socials: {
+    facebook: "https://www.facebook.com/drfaridhipknee/",
+    youtube: "https://www.youtube.com/channel/UCDbPIaHguW9vBf0-uyj46RA",
+    x: "https://x.com/drfarid3",
+    linkedin: "https://www.linkedin.com/in/dr-fu-ahmed/",
+  },
 };
 
 export const schedule = {
