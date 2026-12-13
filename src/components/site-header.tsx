@@ -11,22 +11,27 @@ export default function SiteHeader({
   locale: string;
 }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-primary-100 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href={`/${locale}`} className="text-sm font-semibold leading-tight text-zinc-900 sm:text-base">
-          {dict.brand}
+        <Link href={`/${locale}`} className="leading-tight">
+          <span className="block text-sm font-bold text-zinc-900 sm:text-lg">
+            {dict.hero.name}
+          </span>
+          <span className="mt-0.5 hidden text-xs font-medium text-primary-700 sm:block">
+            {dict.hero.role}
+          </span>
         </Link>
         <nav className="hidden items-center gap-6 text-sm font-medium text-zinc-600 md:flex">
-          <a href="#about" className="hover:text-primary">
+          <a href="#about" className="transition-colors hover:text-primary">
             {dict.nav.about}
           </a>
-          <a href="#services" className="hover:text-primary">
+          <a href="#services" className="transition-colors hover:text-primary">
             {dict.nav.services}
           </a>
-          <a href="#faq" className="hover:text-primary">
+          <a href="#faq" className="transition-colors hover:text-primary">
             {dict.nav.faq}
           </a>
-          <a href="#chamber" className="hover:text-primary">
+          <a href="#chamber" className="transition-colors hover:text-primary">
             {dict.nav.chamber}
           </a>
         </nav>
@@ -47,7 +52,7 @@ export default function SiteHeader({
           </Link>
           <a
             href={site.phones[0].href}
-            className="hidden rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary-700 sm:block"
+            className="hidden rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all hover:bg-primary-700 hover:shadow-md hover:shadow-primary-300 sm:block"
           >
             {dict.nav.call}
           </a>

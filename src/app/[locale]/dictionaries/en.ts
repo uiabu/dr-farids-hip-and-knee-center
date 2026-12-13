@@ -13,6 +13,7 @@ const en: Dictionary = {
     faq: "FAQ",
     chamber: "Chamber",
     call: "Call now",
+    toTop: "Back to top",
     switchLabel: "বাংলা",
     switchTo: "bn",
   },
@@ -26,7 +27,9 @@ const en: Dictionary = {
     name: "Dr. A.M. Farid Uddin Ahmed",
     role: "Orthopaedic Surgeon — Hip & Knee Specialist",
     designation: "Associate Professor · NITOR (Pongu) Hospital, Dhaka",
-    headline: "Knee or hip pain holding you back? Get specialist advice — right here at Green Road.",
+    headlineStart: "Knee & hip",
+    rotating: ["pain", "wear", "injury", "arthritis"],
+    headlineEnd: "— specialist care, now at Green Road.",
     sub: "Knee or hip pain, arthritis, a torn ligament or a broken bone — whatever the problem, you first need an accurate diagnosis, then modern treatment. You get both from an Associate Professor at NITOR, the country's leading orthopaedic institute.",
     chips: [
       "Knee Replacement",

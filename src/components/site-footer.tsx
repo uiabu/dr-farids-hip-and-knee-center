@@ -4,35 +4,41 @@ import { site } from "@/lib/site";
 
 export default function SiteFooter({ dict }: { dict: Dictionary }) {
   return (
-    <footer className="border-t border-zinc-200 bg-white pb-24 md:pb-0">
-      <div className="mx-auto max-w-6xl px-4 py-10">
-        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-          <div>
-            <p className="font-semibold text-zinc-900">{dict.brand}</p>
-            <p className="mt-1 text-sm text-zinc-600">
-              {site.chamber} — {site.address}
+    <footer className="bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800 pb-24 text-primary-50 md:pb-0">
+      <div className="mx-auto max-w-6xl px-4 py-12">
+        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+          <div className="max-w-md">
+            <p className="text-lg font-bold text-white">{dict.hero.name}</p>
+            <p className="mt-1 text-sm font-medium text-primary-200">
+              {dict.hero.role}
             </p>
-            <p className="mt-1 text-sm text-zinc-600">
-              {site.phones.map((phone) => phone.display).join(" · ")} ·{" "}
-              {dict.appointment.shortcodeLabel}: {site.shortcode}
+            <p className="mt-3 text-sm leading-6 text-primary-100/80">
+              {site.chamber} — {site.address}
             </p>
           </div>
           <div className="flex flex-col gap-2 text-sm md:items-end">
             <Link
               href={`/${dict.footer.switchTo}`}
-              className="font-semibold text-primary hover:underline"
+              className="font-semibold text-white hover:text-primary-200 hover:underline"
             >
               {dict.footer.switchLabel}
             </Link>
-            <a href={site.phones[0].href} className="text-zinc-600 hover:text-primary">
+            <a
+              href={site.phones[0].href}
+              className="text-primary-100 hover:text-white hover:underline"
+            >
               {dict.appointment.callNow}: {site.phones[0].display}
             </a>
+            <span className="text-primary-100/80">
+              {site.phones.map((phone) => phone.display).join(" · ")} ·{" "}
+              {dict.appointment.shortcodeLabel}: {site.shortcode}
+            </span>
           </div>
         </div>
-        <p className="mt-8 border-t border-zinc-100 pt-6 text-xs leading-6 text-zinc-500">
+        <p className="mt-10 border-t border-primary-700/50 pt-6 text-xs leading-6 text-primary-200/70">
           {dict.footer.disclaimer}
         </p>
-        <p className="mt-2 text-xs text-zinc-400">
+        <p className="mt-2 text-xs text-primary-300/60">
           © {site.copyrightYear} {dict.brand} — {dict.footer.rights}
         </p>
       </div>

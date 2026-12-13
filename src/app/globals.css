@@ -27,6 +27,36 @@
   --color-primary-800: #032156;
   --color-primary-900: #03173d;
   --color-primary-950: #020c23;
+
+  --animate-float: float 11s ease-in-out infinite;
+  --animate-float-delayed: float 14s ease-in-out 2.5s infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(20px, -28px) scale(1.07);
+    }
+  }
+}
+
+/* Soft radial brand glows on a light base, like the reference site's hero. */
+.glow-hero {
+  background:
+    radial-gradient(900px 520px at 78% 38%, rgba(2, 59, 150, 0.16), transparent 70%),
+    radial-gradient(700px 420px at 0% 0%, rgba(2, 59, 150, 0.07), transparent 70%),
+    #ffffff;
+}
+
+/* Faint blueprint grid, fading out from the center. */
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(2, 59, 150, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 59, 150, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 25%, transparent 78%);
 }
 
 @media (prefers-color-scheme: dark) {

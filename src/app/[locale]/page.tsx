@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "./dictionaries";
 import About from "@/components/about";
 import Appointment from "@/components/appointment";
+import BackToTop from "@/components/back-to-top";
 import BodyMap from "@/components/body-map";
 import CallBar from "@/components/call-bar";
 import Faq from "@/components/faq";
@@ -35,6 +36,7 @@ export default async function LocalePage({
       </main>
       <SiteFooter dict={dict} />
       <CallBar dict={dict} />
+      <BackToTop label={dict.nav.toTop} />
     </>
   );
 }
