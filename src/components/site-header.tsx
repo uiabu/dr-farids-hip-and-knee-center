@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
+import LanguageSwitch from "./language-switch";
 import MobileNav from "./mobile-nav";
 import OpenBadge from "./open-badge";
 import ServicesMegaMenu from "./services-mega-menu";
@@ -53,12 +54,11 @@ export default function SiteHeader({
               closed={dict.status.closed}
             />
           </div>
-          <Link
-            href={`/${dict.nav.switchTo}`}
+          <LanguageSwitch
+            toLocale={dict.nav.switchTo}
+            label={dict.nav.switchLabel}
             className="whitespace-nowrap text-sm font-semibold text-primary hover:underline"
-          >
-            {dict.nav.switchLabel}
-          </Link>
+          />
           <a
             href={site.phones[0].href}
             className="btn-glow hidden whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all hover:bg-primary-700 sm:block"

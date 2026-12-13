@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
+import LanguageSwitch from "./language-switch";
 
 export default function SiteFooter({
   dict,
@@ -41,12 +42,11 @@ export default function SiteFooter({
             >
               {dict.nav.contact}
             </Link>
-            <Link
-              href={`/${dict.footer.switchTo}`}
+            <LanguageSwitch
+              toLocale={dict.footer.switchTo}
+              label={dict.footer.switchLabel}
               className="font-semibold text-white hover:text-primary-200 hover:underline"
-            >
-              {dict.footer.switchLabel}
-            </Link>
+            />
             <a
               href={site.phones[0].href}
               className="text-white hover:text-primary-200 hover:underline"
