@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
 import OpenBadge from "./open-badge";
+import ServicesMegaMenu from "./services-mega-menu";
 
 export default function SiteHeader({
   dict,
@@ -25,9 +26,7 @@ export default function SiteHeader({
           <a href="#about" className="transition-colors hover:text-primary">
             {dict.nav.about}
           </a>
-          <a href="#services" className="transition-colors hover:text-primary">
-            {dict.nav.services}
-          </a>
+          <ServicesMegaMenu dict={dict} locale={locale} />
           <a href="#videos" className="transition-colors hover:text-primary">
             {dict.nav.videos}
           </a>
