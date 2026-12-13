@@ -43,16 +43,16 @@ export default function SiteHeader({
             {dict.nav.guide}
           </Link>
           <Link
-            href={`/${locale}#faq`}
+            href={`/${locale}/advice`}
             className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
           >
-            {dict.nav.faq}
+            {dict.nav.advice}
           </Link>
           <Link
-            href={`/${locale}#chamber`}
+            href={`/${locale}/contact`}
             className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
           >
-            {dict.nav.chamber}
+            {dict.nav.contact}
           </Link>
         </nav>
         <div className="flex items-center gap-3">

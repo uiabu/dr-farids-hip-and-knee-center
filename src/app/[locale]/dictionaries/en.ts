@@ -12,6 +12,8 @@ const en: Dictionary = {
     services: "Services",
     videos: "Videos",
     guide: "Care guide",
+    advice: "Health tips",
+    contact: "Contact",
     faq: "FAQ",
     chamber: "Chamber",
     call: "Call now",
@@ -402,6 +404,37 @@ const en: Dictionary = {
         ],
       },
     ],
+  },
+  advice: {
+    meta: {
+      title: "Health Advice | Dr. Farid's Hip & Knee Center",
+      description:
+        "Practical orthopaedic health advice — daily habits for knee pain, posture, preparing for joint surgery, exercise after replacement, weight and diet, and fracture care at home.",
+    },
+    title: "Health Advice",
+    sub: "Practical, plain-language guidance for joint pain, surgery preparation and staying well.",
+    readMore: "Read more",
+    related: "More advice",
+  },
+  contact: {
+    meta: {
+      title: "Contact | Dr. Farid's Hip & Knee Center",
+      description:
+        "Appointments and contact — Comfort Diagnostic Center, Comfort Tower, Green Road, Dhaka. Call 01731956033 for a serial.",
+    },
+    title: "Contact",
+    sub: "Book a serial, ask for advice or find the chamber — reach us any of the ways below.",
+    phoneTitle: "Call us",
+    phoneNote: "Direct line for serials and advice",
+    chamberTitle: "Chamber & address",
+    landlineTitle: "Chamber landlines",
+    hoursTitle: "Chamber hours",
+    serialTitle: "Book a serial",
+    serialNote:
+      "Call the booking number, or fill in the form in the appointment section.",
+    smsTitle: "Serial by SMS",
+    mapLabel: "Open in Google Maps",
+    appointmentCta: "Open appointment form",
   },
   footer: {
     disclaimer:

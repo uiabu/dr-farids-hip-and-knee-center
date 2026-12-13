@@ -30,6 +30,18 @@ export default function SiteFooter({
               {dict.nav.guide}
             </Link>
             <Link
+              href={`/${locale}/advice`}
+              className="font-semibold text-white hover:text-primary-200 hover:underline"
+            >
+              {dict.nav.advice}
+            </Link>
+            <Link
+              href={`/${locale}/contact`}
+              className="font-semibold text-white hover:text-primary-200 hover:underline"
+            >
+              {dict.nav.contact}
+            </Link>
+            <Link
               href={`/${dict.footer.switchTo}`}
               className="font-semibold text-white hover:text-primary-200 hover:underline"
             >
