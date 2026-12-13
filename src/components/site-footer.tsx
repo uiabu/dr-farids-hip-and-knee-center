@@ -62,20 +62,22 @@ export default function SiteFooter({
         <p className="mt-10 border-t border-primary-700/50 pt-6 text-xs leading-6 text-primary-200/70">
           {dict.footer.disclaimer}
         </p>
-        <p className="mt-2 text-xs text-primary-300/60">
-          © {site.copyrightYear} {dict.brand} — {dict.footer.rights}
-        </p>
-        <p className="mt-1 text-xs text-primary-300/60">
-          {dict.footer.creditLabel}{" "}
-          <a
-            href="https://www.believerssoftware.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-primary-200/80 transition-colors hover:text-white"
-          >
-            Believers Software
-          </a>
-        </p>
+        <div className="mt-2 flex flex-col gap-1 text-xs text-primary-300/60 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {site.copyrightYear} {dict.brand} — {dict.footer.rights}
+          </p>
+          <p>
+            {dict.footer.creditLabel}{" "}
+            <a
+              href="https://www.believerssoftware.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary-200/80 transition-colors hover:text-white"
+            >
+              Believers Software
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
