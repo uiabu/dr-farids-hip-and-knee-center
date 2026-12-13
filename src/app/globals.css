@@ -49,24 +49,6 @@
   }
 }
 
-/* Faint blueprint grid, fading out from the center. */
-.grid-lines {
-  background-image:
-    linear-gradient(rgba(2, 59, 150, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(2, 59, 150, 0.05) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 25%, transparent 78%);
-}
-
-/* Same grid for the dark gradient hero, with white lines. */
-.grid-lines-dark {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 25%, transparent 78%);
-}
-
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #ffffff;

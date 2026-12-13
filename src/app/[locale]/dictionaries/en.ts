@@ -31,7 +31,6 @@ const en: Dictionary = {
     designation: "Associate Professor · NITOR (Pongu) Hospital, Dhaka",
     headlineStart: "Knee & hip",
     rotating: ["pain", "wear", "injury", "arthritis"],
-    headlineEnd: "— specialist care, now at Green Road.",
     sub: "Knee or hip pain, arthritis, a torn ligament or a broken bone — whatever the problem, you first need an accurate diagnosis, then modern treatment. You get both from an Associate Professor at NITOR, the country's leading orthopaedic institute.",
     chips: [
       "Knee Replacement",

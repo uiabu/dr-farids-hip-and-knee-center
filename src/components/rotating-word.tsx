@@ -10,27 +10,30 @@ export default function RotatingWord({
   className?: string;
 }) {
   const [index, setIndex] = useState(0);
-  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setVisible(false);
-      const swap = setTimeout(() => {
-        setIndex((current) => (current + 1) % words.length);
-        setVisible(true);
-      }, 320);
-      return () => clearTimeout(swap);
-    }, 2600);
+    const timer = setInterval(
+      () => setIndex((current) => (current + 1) % words.length),
+      2600,
+    );
     return () => clearInterval(timer);
   }, [words.length]);
 
   return (
-    <span
-      className={`inline-block transition-all duration-300 ease-out ${
-        visible ? "translate-y-0 opacity-100" : "-translate-y-3 opacity-0"
-      } ${className}`}
-    >
-      {words[index]}
+    <span className="inline-grid align-baseline">
+      {words.map((word, i) => (
+        <span
+          key={word}
+          aria-hidden={i !== index}
+          className={`col-start-1 row-start-1 whitespace-nowrap transition-all duration-500 ease-out ${
+            i === index
+              ? "translate-y-0 opacity-100"
+              : "pointer-events-none -translate-y-2.5 opacity-0"
+          } ${className}`}
+        >
+          {word}
+        </span>
+      ))}
     </span>
   );
 }
