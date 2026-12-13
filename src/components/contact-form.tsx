@@ -4,20 +4,20 @@ import { useState } from "react";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
 
-export default function SerialForm({ dict }: { dict: Dictionary }) {
-  const f = dict.serialForm;
+export default function ContactForm({ dict }: { dict: Dictionary }) {
+  const f = dict.contactForm;
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [problem, setProblem] = useState(f.problems[0]);
-  const [day, setDay] = useState(f.days[f.days.length - 1]);
+  const [subject, setSubject] = useState(f.subjects[0]);
+  const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const summary = f.smsTemplate
     .replace("{name}", name.trim() || "—")
     .replace("{phone}", phone.trim() || "—")
-    .replace("{problem}", problem)
-    .replace("{day}", day);
+    .replace("{subject}", subject)
+    .replace("{message}", message.trim() || "—");
 
   function openSms() {
     setSent(true);
@@ -75,37 +75,33 @@ export default function SerialForm({ dict }: { dict: Dictionary }) {
             className={`mt-1 ${inputClass}`}
           />
         </label>
-        <label className="block">
+        <label className="block sm:col-span-2">
           <span className="text-sm font-semibold text-primary-800">
-            {f.problemLabel}
+            {f.subjectLabel}
           </span>
           <select
-            value={problem}
-            onChange={(event) => setProblem(event.target.value)}
+            value={subject}
+            onChange={(event) => setSubject(event.target.value)}
             className={`mt-1 ${inputClass}`}
           >
-            {f.problems.map((option) => (
+            {f.subjects.map((option) => (
               <option key={option} value={option}>
                 {option}
               </option>
             ))}
           </select>
         </label>
-        <label className="block">
+        <label className="block sm:col-span-2">
           <span className="text-sm font-semibold text-primary-800">
-            {f.dayLabel}
+            {f.messageLabel}
           </span>
-          <select
-            value={day}
-            onChange={(event) => setDay(event.target.value)}
-            className={`mt-1 ${inputClass}`}
-          >
-            {f.days.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
+          <textarea
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
+            placeholder={f.messagePlaceholder}
+            rows={3}
+            className={`mt-1 resize-none ${inputClass}`}
+          />
         </label>
       </div>
 
@@ -126,7 +122,7 @@ export default function SerialForm({ dict }: { dict: Dictionary }) {
       </div>
 
       <p className="mt-4 text-xs leading-5 text-zinc-500">{f.smsNote}</p>
-      <p className="mt-3 text-sm leading-6 font-medium text-zinc-700">
+      <p className="mt-3 whitespace-pre-line text-sm leading-6 font-medium text-zinc-700">
         {summary}
       </p>
       {sent && (

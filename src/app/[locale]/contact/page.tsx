@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hasLocale, locales } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
+import ContactForm from "@/components/contact-form";
 import { getDictionary } from "../dictionaries";
 
 type Params = Promise<{ locale: string }>;
@@ -54,6 +55,10 @@ export default async function ContactPage({
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="space-y-6">
+            <section className="rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5">
+              <ContactForm dict={dict} />
+            </section>
+
             <section className="rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5">
               <h2 className="text-xl font-bold text-primary-900">
                 {dict.contact.chamberTitle}

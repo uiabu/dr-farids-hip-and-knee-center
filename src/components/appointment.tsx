@@ -1,7 +1,7 @@
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
+import ContactForm from "./contact-form";
 import Reveal from "./reveal";
-import SerialForm from "./serial-form";
 
 export default function Appointment({ dict }: { dict: Dictionary }) {
   const { appointment, chamber, hoursTable } = dict;
@@ -23,7 +23,7 @@ export default function Appointment({ dict }: { dict: Dictionary }) {
 
         <div className="mt-10 grid gap-x-14 gap-y-12 lg:grid-cols-2">
           <Reveal delay={80}>
-            <SerialForm dict={dict} />
+            <ContactForm dict={dict} />
           </Reveal>
 
           <Reveal delay={140}>

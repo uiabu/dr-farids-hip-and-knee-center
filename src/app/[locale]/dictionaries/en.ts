@@ -437,6 +437,32 @@ const en: Dictionary = {
     mapLabel: "Open in Google Maps",
     appointmentCta: "Open appointment form",
   },
+  contactForm: {
+    eyebrow: "Send a message",
+    title: "Contact form",
+    sub: "Fill in the form and send — your message will be prepared as an SMS straight to our number.",
+    nameLabel: "Your name",
+    namePlaceholder: "Type your name",
+    phoneLabel: "Mobile number",
+    phonePlaceholder: "01XXXXXXXXX",
+    subjectLabel: "Subject",
+    subjects: [
+      "Book an appointment",
+      "Ask about a condition",
+      "Show my report",
+      "Other",
+    ],
+    messageLabel: "Your message",
+    messagePlaceholder: "Describe your problem briefly…",
+    submit: "Send message",
+    copyLabel: "Copy message",
+    copiedLabel: "Copied",
+    smsNote:
+      "Submitting opens your phone's SMS app with the message ready for our number — just press send.",
+    sentNote: "Your SMS app has opened — please send the message.",
+    smsTemplate:
+      "Name: {name}\nPhone: {phone}\nSubject: {subject}\nMessage: {message}",
+  },
   footer: {
     disclaimer:
       "The information on this website is for general awareness — it is not a substitute for personal medical advice. In an emergency, go to the nearest hospital.",
