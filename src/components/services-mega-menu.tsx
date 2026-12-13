@@ -61,8 +61,10 @@ export default function ServicesMegaMenu({
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((value) => !value)}
-        className={`flex items-center gap-1 transition-colors ${
-          open ? "text-primary" : "hover:text-primary"
+        className={`flex items-center gap-1 rounded-full border border-transparent px-3 py-1.5 transition-colors ${
+          open
+            ? "border-primary-100 bg-primary-50 text-primary"
+            : "hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
         }`}
       >
         {dict.nav.services}

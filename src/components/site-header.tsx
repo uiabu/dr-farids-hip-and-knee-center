@@ -22,24 +22,36 @@ export default function SiteHeader({
             {dict.hero.role}
           </span>
         </Link>
-        <nav className="hidden items-center gap-5 text-sm font-medium text-zinc-600 lg:flex">
-          <a href="#about" className="transition-colors hover:text-primary">
+        <nav className="hidden items-center gap-1 text-sm font-medium text-zinc-600 lg:flex">
+          <a
+            href="#about"
+            className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
+          >
             {dict.nav.about}
           </a>
           <ServicesMegaMenu dict={dict} locale={locale} />
-          <a href="#videos" className="transition-colors hover:text-primary">
+          <a
+            href="#videos"
+            className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
+          >
             {dict.nav.videos}
           </a>
           <Link
             href={`/${locale}/guide`}
-            className="transition-colors hover:text-primary"
+            className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
           >
             {dict.nav.guide}
           </Link>
-          <a href="#faq" className="transition-colors hover:text-primary">
+          <a
+            href="#faq"
+            className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
+          >
             {dict.nav.faq}
           </a>
-          <a href="#chamber" className="transition-colors hover:text-primary">
+          <a
+            href="#chamber"
+            className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
+          >
             {dict.nav.chamber}
           </a>
         </nav>
