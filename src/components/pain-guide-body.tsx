@@ -20,42 +20,42 @@ type RegionShape =
 const REGIONS: Record<View, Record<AreaKey, RegionShape[]>> = {
   front: {
     shoulder: [
-      { kind: "ellipse", cx: 118, cy: 104, rx: 20, ry: 14 },
-      { kind: "ellipse", cx: 182, cy: 104, rx: 20, ry: 14 },
+      { kind: "ellipse", cx: 115, cy: 128, rx: 20, ry: 16 },
+      { kind: "ellipse", cx: 185, cy: 128, rx: 20, ry: 16 },
     ],
-    waistBack: [{ kind: "rect", x: 116, y: 208, width: 68, height: 42 }],
-    hip: [{ kind: "rect", x: 112, y: 252, width: 76, height: 44 }],
+    waistBack: [{ kind: "rect", x: 108, y: 198, width: 84, height: 44 }],
+    hip: [{ kind: "rect", x: 104, y: 242, width: 92, height: 50 }],
     hand: [
-      { kind: "ellipse", cx: 93, cy: 264, rx: 15, ry: 20 },
-      { kind: "ellipse", cx: 207, cy: 264, rx: 15, ry: 20 },
+      { kind: "ellipse", cx: 91, cy: 270, rx: 16, ry: 22 },
+      { kind: "ellipse", cx: 209, cy: 270, rx: 16, ry: 22 },
     ],
     knee: [
-      { kind: "ellipse", cx: 132, cy: 418, rx: 17, ry: 20 },
-      { kind: "ellipse", cx: 168, cy: 418, rx: 17, ry: 20 },
+      { kind: "ellipse", cx: 128, cy: 420, rx: 19, ry: 24 },
+      { kind: "ellipse", cx: 173, cy: 420, rx: 19, ry: 24 },
     ],
     ankleFoot: [
-      { kind: "ellipse", cx: 130, cy: 552, rx: 26, ry: 22 },
-      { kind: "ellipse", cx: 170, cy: 552, rx: 26, ry: 22 },
+      { kind: "ellipse", cx: 127, cy: 552, rx: 28, ry: 22 },
+      { kind: "ellipse", cx: 173, cy: 552, rx: 28, ry: 22 },
     ],
   },
   back: {
     shoulder: [
-      { kind: "ellipse", cx: 118, cy: 104, rx: 20, ry: 14 },
-      { kind: "ellipse", cx: 182, cy: 104, rx: 20, ry: 14 },
+      { kind: "ellipse", cx: 115, cy: 128, rx: 20, ry: 16 },
+      { kind: "ellipse", cx: 185, cy: 128, rx: 20, ry: 16 },
     ],
-    waistBack: [{ kind: "rect", x: 118, y: 196, width: 64, height: 54 }],
-    hip: [{ kind: "rect", x: 112, y: 250, width: 76, height: 48 }],
+    waistBack: [{ kind: "rect", x: 108, y: 186, width: 84, height: 56 }],
+    hip: [{ kind: "rect", x: 104, y: 240, width: 92, height: 52 }],
     hand: [
-      { kind: "ellipse", cx: 93, cy: 264, rx: 15, ry: 20 },
-      { kind: "ellipse", cx: 207, cy: 264, rx: 15, ry: 20 },
+      { kind: "ellipse", cx: 91, cy: 270, rx: 16, ry: 22 },
+      { kind: "ellipse", cx: 209, cy: 270, rx: 16, ry: 22 },
     ],
     knee: [
-      { kind: "ellipse", cx: 132, cy: 418, rx: 17, ry: 20 },
-      { kind: "ellipse", cx: 168, cy: 418, rx: 17, ry: 20 },
+      { kind: "ellipse", cx: 128, cy: 420, rx: 19, ry: 24 },
+      { kind: "ellipse", cx: 173, cy: 420, rx: 19, ry: 24 },
     ],
     ankleFoot: [
-      { kind: "ellipse", cx: 130, cy: 552, rx: 26, ry: 22 },
-      { kind: "ellipse", cx: 170, cy: 552, rx: 26, ry: 22 },
+      { kind: "ellipse", cx: 127, cy: 552, rx: 28, ry: 22 },
+      { kind: "ellipse", cx: 173, cy: 552, rx: 28, ry: 22 },
     ],
   },
 };
@@ -70,12 +70,12 @@ const AREA_ORDER: AreaKey[] = [
 ];
 
 const AREA_ANCHOR: Record<AreaKey, { x: number; y: number }> = {
-  shoulder: { x: 118, y: 104 },
-  waistBack: { x: 150, y: 226 },
-  hip: { x: 150, y: 276 },
-  hand: { x: 93, y: 264 },
-  knee: { x: 132, y: 418 },
-  ankleFoot: { x: 130, y: 552 },
+  shoulder: { x: 115, y: 128 },
+  waistBack: { x: 150, y: 220 },
+  hip: { x: 150, y: 268 },
+  hand: { x: 91, y: 270 },
+  knee: { x: 128, y: 420 },
+  ankleFoot: { x: 127, y: 552 },
 };
 
 /* Pseudo-3D tuning: the figure is extruded from stacked planes so it can
@@ -87,7 +87,6 @@ const SURFACE = 14;
 const PERSPECTIVE = 1000;
 const ROTATE_PER_PX = 0.45;
 const DRAG_THRESHOLD = 5;
-const MONO = "#DCA87E";
 const LAYER_OFFSETS = [-14, -10.5, -7, -3.5, 0, 3.5, 7, 10.5, 14];
 
 function pointInShape(x: number, y: number, s: RegionShape): boolean {
@@ -108,92 +107,116 @@ function hitTest(x: number, y: number, view: View): AreaKey | null {
   return null;
 }
 
-function BodyFigure({ view, mono }: { view: View; mono?: string }) {
-  const skin = mono ?? "#F2BE93";
-  const skinDark = mono ?? "#EAB387";
-  const hair = mono ?? "#3A2E2A";
-  const shirt = mono ?? "#DBEAFE";
-  const shirtTrim = mono ?? "#BFDBFE";
-  const shorts = mono ?? "#475569";
-  const shoe = mono ?? "#F8FAFC";
-  const shoeTrim = mono ?? "#CBD5E1";
+function BodyFigure({ view }: { view: View }) {
+  const skin = "#F2BE93";
+  const skinDark = "#EAB387";
+  const hair = "#3A2E2A";
+  const eye = "#2B211C";
+  const mouth = "#B4664B";
+  const cheek = "#F19A7E";
+  const shirt = "#DBEAFE";
+  const shirtTrim = "#93C5FD";
+  const shorts = "#475569";
+  const shoe = "#F8FAFC";
+  const shoeTrim = "#CBD5E1";
   const back = view === "back";
   return (
     <g>
-      {mono ? null : (
-        <ellipse cx="150" cy="596" rx="72" ry="11" fill="#0f172a" opacity="0.07" />
-      )}
-      <rect x="142" y="72" width="16" height="22" rx="6" fill={skinDark} />
-      <circle cx="150" cy="52" r="25" fill={skin} />
-      <circle cx="125" cy="55" r="5" fill={skin} />
-      <circle cx="175" cy="55" r="5" fill={skin} />
+      <ellipse cx="150" cy="598" rx="80" ry="12" fill="#0f172a" opacity="0.07" />
+
+      {/* legs */}
+      <path
+        d="M129 292 L128 425 L127 545"
+        fill="none"
+        stroke={skin}
+        strokeWidth="30"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M171 292 L172 425 L173 545"
+        fill="none"
+        stroke={skin}
+        strokeWidth="30"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* shoes */}
+      <rect x="102" y="540" width="50" height="28" rx="13" fill={shoe} stroke={shoeTrim} strokeWidth="2" />
+      <rect x="148" y="540" width="50" height="28" rx="13" fill={shoe} stroke={shoeTrim} strokeWidth="2" />
+
+      {/* arms + hands */}
+      <path
+        d="M116 132 L98 200 L91 262"
+        fill="none"
+        stroke={skin}
+        strokeWidth="19"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M184 132 L202 200 L209 262"
+        fill="none"
+        stroke={skin}
+        strokeWidth="19"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="91" cy="270" r="12.5" fill={skin} />
+      <circle cx="209" cy="270" r="12.5" fill={skin} />
+
+      {/* neck */}
+      <rect x="139" y="92" width="22" height="28" rx="8" fill={skinDark} />
+
+      {/* ears */}
+      <circle cx="117" cy="66" r="7" fill={skin} />
+      <circle cx="183" cy="66" r="7" fill={skin} />
+
+      {/* head */}
       {back ? (
-        <circle cx="150" cy="46" r="26" fill={hair} />
+        <circle cx="150" cy="58" r="34" fill={hair} />
       ) : (
         <>
-          <circle cx="150" cy="44" r="28" fill={hair} />
-          {mono ? null : (
-            <>
-              <circle cx="141" cy="50" r="2.6" fill={hair} />
-              <circle cx="159" cy="50" r="2.6" fill={hair} />
-              <path
-                d="M143 61 Q150 67 157 61"
-                fill="none"
-                stroke={hair}
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </>
-          )}
+          <circle cx="150" cy="52" r="35" fill={hair} />
+          <circle cx="150" cy="64" r="31" fill={skin} />
         </>
       )}
-      <path
-        d="M114 122 L98 190 L94 256"
-        fill="none"
-        stroke={skin}
-        strokeWidth="15"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M186 122 L202 190 L206 256"
-        fill="none"
-        stroke={skin}
-        strokeWidth="15"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="93" cy="268" r="11" fill={skin} />
-      <circle cx="207" cy="268" r="11" fill={skin} />
-      <path
-        d="M133 284 L132 420 L131 548"
-        fill="none"
-        stroke={skin}
-        strokeWidth="23"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M167 284 L168 420 L169 548"
-        fill="none"
-        stroke={skin}
-        strokeWidth="23"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <rect x="110" y="546" width="38" height="24" rx="10" fill={shoe} stroke={shoeTrim} strokeWidth="2" />
-      <rect x="152" y="546" width="38" height="24" rx="10" fill={shoe} stroke={shoeTrim} strokeWidth="2" />
-      <rect x="111" y="230" width="78" height="30" rx="12" fill={shorts} />
-      <rect x="112" y="248" width="37" height="48" rx="12" fill={shorts} />
-      <rect x="151" y="248" width="37" height="48" rx="12" fill={shorts} />
-      <path d="M112 104 Q150 92 188 104 L185 234 Q150 244 115 234 Z" fill={shirt} />
-      <ellipse cx="118" cy="122" rx="13" ry="20" fill={shirt} transform="rotate(-18 118 122)" />
-      <ellipse cx="182" cy="122" rx="13" ry="20" fill={shirt} transform="rotate(18 182 122)" />
-      {back ? (
-        <line x1="150" y1="106" x2="150" y2="228" stroke={shirtTrim} strokeWidth="2" opacity="0.7" />
-      ) : (
-        <path d="M136 96 Q150 104 164 96" fill="none" stroke={shirtTrim} strokeWidth="4" strokeLinecap="round" />
+
+      {/* face */}
+      {back ? null : (
+        <>
+          <path d="M130 56 Q137 52 144 55" fill="none" stroke={hair} strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M156 55 Q163 52 170 56" fill="none" stroke={hair} strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="137" cy="63" r="3" fill={eye} />
+          <circle cx="163" cy="63" r="3" fill={eye} />
+          <path d="M150 66 Q153 71 149 73" fill="none" stroke={skinDark} strokeWidth="2" strokeLinecap="round" />
+          <path d="M139 79 Q150 87 161 79" fill="none" stroke={mouth} strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="129" cy="72" r="4.5" fill={cheek} opacity="0.55" />
+          <circle cx="171" cy="72" r="4.5" fill={cheek} opacity="0.55" />
+        </>
       )}
+
+      {/* shirt */}
+      <path d="M106 132 Q150 104 194 132 L191 240 Q150 254 109 240 Z" fill={shirt} />
+      <circle cx="118" cy="136" r="15" fill={shirt} />
+      <circle cx="182" cy="136" r="15" fill={shirt} />
+      {back ? (
+        <line x1="150" y1="120" x2="150" y2="236" stroke={shirtTrim} strokeWidth="2" opacity="0.7" />
+      ) : (
+        <>
+          <path d="M137 116 Q150 125 163 116" fill="none" stroke={shirtTrim} strokeWidth="4" strokeLinecap="round" />
+          <line x1="150" y1="124" x2="150" y2="236" stroke={shirtTrim} strokeWidth="2" opacity="0.9" />
+          <circle cx="150" cy="146" r="2.2" fill={shirtTrim} />
+          <circle cx="150" cy="176" r="2.2" fill={shirtTrim} />
+          <circle cx="150" cy="206" r="2.2" fill={shirtTrim} />
+        </>
+      )}
+
+      {/* shorts */}
+      <rect x="104" y="236" width="92" height="30" rx="14" fill={shorts} />
+      <rect x="106" y="252" width="43" height="62" rx="14" fill={shorts} />
+      <rect x="151" y="252" width="43" height="62" rx="14" fill={shorts} />
     </g>
   );
 }
@@ -249,48 +272,45 @@ function RegionOverlays({
   );
 }
 
-const FullFace = memo(function FullFace({
+const BodySvg = memo(function BodySvg({
   view,
+  dim,
+  withRegions,
   area,
   hover,
 }: {
   view: View;
-  area: AreaKey | null;
-  hover: AreaKey | null;
+  dim?: boolean;
+  withRegions?: boolean;
+  area?: AreaKey | null;
+  hover?: AreaKey | null;
 }) {
   return (
     <svg
       viewBox={`0 0 ${VB_W} ${VB_H}`}
       aria-hidden="true"
       className="pointer-events-none h-full w-full select-none"
+      style={dim ? { filter: "brightness(0.93)" } : undefined}
     >
       <BodyFigure view={view} />
-      <RegionOverlays view={view} area={area} hover={hover} />
+      {withRegions ? (
+        <RegionOverlays view={view} area={area ?? null} hover={hover ?? null} />
+      ) : null}
     </svg>
   );
 });
-
-const MonoFace = (
-  <svg
-    viewBox={`0 0 ${VB_W} ${VB_H}`}
-    aria-hidden="true"
-    className="pointer-events-none h-full w-full select-none"
-  >
-    <BodyFigure view="front" mono={MONO} />
-  </svg>
-);
 
 const InnerLayer = memo(function InnerLayer({ z }: { z: number }) {
   return (
     <div className="absolute inset-0" style={{ transform: `translateZ(${z}px)` }}>
       <div className="absolute inset-0" style={{ backfaceVisibility: "hidden" }}>
-        {MonoFace}
+        <BodySvg view="front" dim />
       </div>
       <div
         className="absolute inset-0"
         style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
       >
-        {MonoFace}
+        <BodySvg view="back" dim />
       </div>
     </div>
   );
@@ -308,13 +328,13 @@ const OuterLayer = memo(function OuterLayer({
       {[SURFACE, -SURFACE].map((z) => (
         <div key={z} className="absolute inset-0" style={{ transform: `translateZ(${z}px)` }}>
           <div className="absolute inset-0" style={{ backfaceVisibility: "hidden" }}>
-            <FullFace view="front" area={area} hover={hover} />
+            <BodySvg view="front" withRegions area={area} hover={hover} />
           </div>
           <div
             className="absolute inset-0"
             style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
           >
-            <FullFace view="back" area={area} hover={hover} />
+            <BodySvg view="back" withRegions area={area} hover={hover} />
           </div>
         </div>
       ))}
