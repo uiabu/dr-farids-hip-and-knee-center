@@ -4,7 +4,7 @@ const en: Dictionary = {
   meta: {
     title: "Dr. Farid's Hip & Knee Center | Hip & Knee Specialist — Green Road, Dhaka",
     description:
-      "Chamber of Dr. A.M. Farid Uddin Ahmed, Associate Professor at NITOR — Comfort Diagnostic Center, Green Road, Dhaka. Hip & knee replacement, arthroscopy, arthritis and fracture care. Call 01731956033 for a serial.",
+      "Chamber of Dr. A.M. Farid Uddin Ahmed, Associate Professor at NITOR — Hip & Knee Center BD, 167/B Green Road, Dhanmondi, Dhaka. Hip & knee replacement, arthroscopy, arthritis and fracture care. Call 01686-640449 for a serial.",
   },
   brand: "Dr. Farid's Hip & Knee Center",
   nav: {
@@ -46,7 +46,7 @@ const en: Dictionary = {
     ],
     ctaCall: "Call for a serial",
     ctaLocation: "See chamber & hours",
-    chamberLine: "Comfort Diagnostic Center, Comfort Tower, Green Road, Dhaka",
+    chamberLine: "Hip & Knee Center BD, 167/B Green Road, Dhanmondi, Dhaka",
     hoursLine: "Sat, Sun, Tue & Wed · 7:00 PM – 10:00 PM",
   },
   credentials: [
@@ -250,7 +250,7 @@ const en: Dictionary = {
       },
       {
         title: "Easy to reach",
-        desc: "Comfort Tower, Green Road — easy to get to, with diagnostic services in the same building.",
+        desc: "167/B Green Road, Dhanmondi — easy to reach from anywhere in Dhaka.",
       },
     ],
   },
@@ -269,11 +269,11 @@ const en: Dictionary = {
     items: [
       {
         q: "Where does he see patients?",
-        a: "Comfort Diagnostic Center (Pvt.) Ltd., Comfort Tower, Green Road, Dhaka. Saturday, Sunday, Tuesday and Wednesday, 7:00 PM to 10:00 PM.",
+        a: "Hip & Knee Center BD, 167/B Green Road, Dhanmondi, Dhaka. Saturday, Sunday, Tuesday and Wednesday, 7:00 PM to 10:00 PM.",
       },
       {
         q: "How do I book a serial?",
-        a: "Call 01731956033 or 01332550672. You can also book an appointment on short code 10673.",
+        a: "Call 01686-640449.",
       },
       {
         q: "What should I bring to my first visit?",
@@ -298,9 +298,6 @@ const en: Dictionary = {
     title: "The fastest way to a serial — one call",
     sub: "Call any of the numbers below to confirm a serial on a day that suits you.",
     phonesLabel: "Mobile (serial)",
-    shortcodeLabel: "Short code",
-    shortcodeHint: "Dial from any mobile operator",
-    landlineLabel: "Landline",
     hoursTitle: "Visiting hours",
     hours: "Sat, Sun, Tue & Wed · 7:00 PM – 10:00 PM",
     closedDays: "Closed on Monday, Thursday & Friday",
@@ -313,8 +310,8 @@ const en: Dictionary = {
   chamber: {
     eyebrow: "Chamber",
     title: "Chamber & location",
-    name: "Comfort Diagnostic Center (Pvt.) Ltd.",
-    address: "Comfort Tower, Green Road, Dhaka",
+    name: "Hip & Knee Center BD",
+    address: "167/B, Green Road, Dhanmondi, Dhaka-1209",
     visitingTitle: "Weekly schedule",
     directions: "Open in Maps",
     callNow: "Call now",
@@ -422,14 +419,13 @@ const en: Dictionary = {
     meta: {
       title: "Contact | Dr. Farid's Hip & Knee Center",
       description:
-        "Appointments and contact — Comfort Diagnostic Center, Comfort Tower, Green Road, Dhaka. Call 01731956033 for a serial.",
+        "Appointments and contact — Hip & Knee Center BD, 167/B Green Road, Dhanmondi, Dhaka. Call 01686-640449 for a serial.",
     },
     title: "Contact",
     sub: "Book a serial, ask for advice or find the chamber — reach us any of the ways below.",
     phoneTitle: "Call us",
     phoneNote: "Direct line for serials and advice",
     chamberTitle: "Chamber & address",
-    landlineTitle: "Chamber landlines",
     hoursTitle: "Chamber hours",
     serialTitle: "Book a serial",
     serialNote:

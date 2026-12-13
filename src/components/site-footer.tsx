@@ -100,8 +100,7 @@ export default function SiteFooter({
               {dict.appointment.callNow}: {site.phones[0].display}
             </a>
             <span className="text-white/80">
-              {site.phones.map((phone) => phone.display).join(" · ")} ·{" "}
-              {dict.appointment.shortcodeLabel}: {site.shortcode}
+              {site.phones.map((phone) => phone.display).join(" · ")}
             </span>
           </div>
         </div>

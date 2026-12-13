@@ -49,22 +49,6 @@ export default function Appointment({ dict }: { dict: Dictionary }) {
               <dl className="mt-6 divide-y divide-primary-100 border-y border-primary-100 text-sm">
                 <div className="flex items-baseline justify-between gap-4 py-3">
                   <dt className="font-semibold text-zinc-800">
-                    {appointment.shortcodeLabel}
-                  </dt>
-                  <dd className="text-right text-zinc-600">
-                    {site.shortcode} — {appointment.shortcodeHint}
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-4 py-3">
-                  <dt className="font-semibold text-zinc-800">
-                    {appointment.landlineLabel}
-                  </dt>
-                  <dd className="text-right text-zinc-600">
-                    {site.landlines.join(", ")}
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-4 py-3">
-                  <dt className="font-semibold text-zinc-800">
                     {appointment.hoursTitle}
                   </dt>
                   <dd className="text-right text-zinc-600">

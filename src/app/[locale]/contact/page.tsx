@@ -107,9 +107,6 @@ export default async function ContactPage({
               <p className="mt-3 font-semibold text-zinc-900">
                 {dict.hero.hoursLine}
               </p>
-              <p className="mt-2 text-sm leading-6 text-zinc-600">
-                {dict.contact.landlineTitle}: {site.landlines.join(" · ")}
-              </p>
             </section>
           </div>
 
@@ -140,9 +137,6 @@ export default async function ContactPage({
               </h2>
               <p className="mt-2 text-sm leading-6 text-zinc-600">
                 {dict.contact.serialNote}
-              </p>
-              <p className="mt-3 text-center text-2xl font-extrabold tracking-[0.2em] text-primary">
-                {site.shortcode}
               </p>
               <div className="mt-4 space-y-2.5">
                 <a
