@@ -440,7 +440,7 @@ const en: Dictionary = {
   contactForm: {
     eyebrow: "Send a message",
     title: "Contact form",
-    sub: "Fill in the form and send — your message will be prepared as an SMS straight to our number.",
+    sub: "Fill in the form — we will get back to you as soon as possible.",
     nameLabel: "Your name",
     namePlaceholder: "Type your name",
     phoneLabel: "Mobile number",
@@ -454,14 +454,16 @@ const en: Dictionary = {
     ],
     messageLabel: "Your message",
     messagePlaceholder: "Describe your problem briefly…",
+    attachmentLabel: "Attachment (optional)",
+    attachmentHint: "You can attach a photo or PDF of your report or prescription",
     submit: "Send message",
-    copyLabel: "Copy message",
-    copiedLabel: "Copied",
-    smsNote:
-      "Submitting opens your phone's SMS app with the message ready for our number — just press send.",
-    sentNote: "Your SMS app has opened — please send the message.",
-    smsTemplate:
-      "Name: {name}\nPhone: {phone}\nSubject: {subject}\nMessage: {message}",
+    sending: "Sending…",
+    success:
+      "Your message has been sent — thank you! We will get back to you soon.",
+    error:
+      "Message could not be sent. Please try again or call us directly.",
+    notConfigured:
+      "Email service is not connected yet — please call us directly.",
   },
   footer: {
     disclaimer:
