@@ -27,7 +27,7 @@ export default function Appointment({ dict }: { dict: Dictionary }) {
           </Reveal>
 
           <Reveal delay={140}>
-            <div>
+            <div className="lg:sticky lg:top-24">
               <p className="text-sm font-semibold tracking-wide text-primary-600 uppercase">
                 {appointment.phonesLabel}
               </p>

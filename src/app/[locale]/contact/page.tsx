@@ -113,7 +113,7 @@ export default async function ContactPage({
             </section>
           </div>
 
-          <aside className="space-y-6 self-start">
+          <aside className="space-y-6 self-start lg:sticky lg:top-24">
             <section className="rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5">
               <h2 className="text-xl font-bold text-primary-900">
                 {dict.contact.phoneTitle}
