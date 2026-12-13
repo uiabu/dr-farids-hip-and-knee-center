@@ -135,6 +135,13 @@ export default function MobileNav({
             </div>
           ) : null}
           <Link
+            href={`/${locale}/health-tips`}
+            onClick={close}
+            className={linkClass}
+          >
+            {dict.nav.advice}
+          </Link>
+          <Link
             href={`/${locale}/contact`}
             onClick={close}
             className={linkClass}

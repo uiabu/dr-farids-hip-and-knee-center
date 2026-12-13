@@ -25,10 +25,10 @@ export async function generateMetadata({
     title: `${detail.title} | ${site.name}`,
     description: detail.intro,
     alternates: {
-      canonical: `/${active}/advice/${slug}`,
+      canonical: `/${active}/health-tips/${slug}`,
       languages: {
-        bn: `/bn/advice/${slug}`,
-        en: `/en/advice/${slug}`,
+        bn: `/bn/health-tips/${slug}`,
+        en: `/en/health-tips/${slug}`,
       },
     },
   };
@@ -61,7 +61,7 @@ export default async function AdviceDetailPage({
           </Link>
           <span aria-hidden>/</span>
           <Link
-            href={`/${locale}/advice`}
+            href={`/${locale}/health-tips`}
             className="font-semibold text-primary hover:underline"
           >
             {dict.advice.title}
@@ -157,7 +157,7 @@ export default async function AdviceDetailPage({
                   {related.map((item) => (
                     <li key={item.slug}>
                       <Link
-                        href={`/${locale}/advice/${item.slug}`}
+                        href={`/${locale}/health-tips/${item.slug}`}
                         className="block text-[13px] leading-6 text-zinc-600 transition-colors hover:text-primary"
                       >
                         {item.title}

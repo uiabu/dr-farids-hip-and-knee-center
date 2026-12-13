@@ -6,7 +6,13 @@ export type AdviceSlug =
   | "prepare-for-joint-surgery"
   | "exercise-after-replacement"
   | "weight-and-joint-health"
-  | "fracture-home-care";
+  | "fracture-home-care"
+  | "morning-walk-for-joints"
+  | "calcium-vitamin-d-foods"
+  | "office-desk-back-pain"
+  | "high-heel-joint-pain"
+  | "winter-joint-care"
+  | "when-imaging-needed";
 
 export type AdviceArticle = {
   title: string;

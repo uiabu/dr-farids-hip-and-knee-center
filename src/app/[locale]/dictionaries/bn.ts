@@ -10,7 +10,7 @@ const bn = {
     services: "সেবা",
     videos: "ভিডিও",
     guide: "গাইড",
-    advice: "পরামর্শ",
+    advice: "স্বাস্থ্য পরামর্শ",
     contact: "যোগাযোগ",
     faq: "প্রশ্নোত্তর",
     chamber: "চেম্বার",

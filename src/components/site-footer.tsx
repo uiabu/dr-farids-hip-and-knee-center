@@ -30,7 +30,7 @@ export default function SiteFooter({
               {dict.nav.guide}
             </Link>
             <Link
-              href={`/${locale}/advice`}
+              href={`/${locale}/health-tips`}
               className="font-semibold text-white hover:text-primary-200 hover:underline"
             >
               {dict.nav.advice}

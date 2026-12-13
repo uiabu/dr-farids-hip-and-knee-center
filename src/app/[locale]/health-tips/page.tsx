@@ -27,10 +27,10 @@ export async function generateMetadata({
     title: dict.advice.meta.title,
     description: dict.advice.meta.description,
     alternates: {
-      canonical: `/${active}/advice`,
+      canonical: `/${active}/health-tips`,
       languages: {
-        bn: `${base}/bn/advice`,
-        en: `${base}/en/advice`,
+        bn: `${base}/bn/health-tips`,
+        en: `${base}/en/health-tips`,
       },
     },
   };
@@ -62,7 +62,7 @@ export default async function AdvicePage({
             return (
               <Link
                 key={slug}
-                href={`/${active}/advice/${slug}`}
+                href={`/${active}/health-tips/${slug}`}
                 className="group rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5 transition-all hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg hover:shadow-primary-900/10"
               >
                 <h2 className="text-lg font-bold leading-snug text-zinc-900 transition-colors group-hover:text-primary">

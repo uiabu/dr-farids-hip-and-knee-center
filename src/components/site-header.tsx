@@ -32,6 +32,12 @@ export default function SiteHeader({
           </Link>
           <ServicesMegaMenu dict={dict} locale={locale} />
           <Link
+            href={`/${locale}/health-tips`}
+            className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
+          >
+            {dict.nav.advice}
+          </Link>
+          <Link
             href={`/${locale}/contact`}
             className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
           >
