@@ -39,6 +39,12 @@ export default function SiteHeader({
             {dict.nav.advice}
           </Link>
           <Link
+            href={`/${locale}/pain-guide`}
+            className="hidden rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary xl:block"
+          >
+            {dict.nav.painGuide}
+          </Link>
+          <Link
             href={`/${locale}/contact`}
             className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
           >

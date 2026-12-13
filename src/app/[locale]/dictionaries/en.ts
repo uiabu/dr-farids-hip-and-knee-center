@@ -13,6 +13,7 @@ const en: Dictionary = {
     videos: "Videos",
     guide: "Care guide",
     advice: "Health tips",
+    painGuide: "Pain guide",
     contact: "Contact",
     faq: "FAQ",
     chamber: "Chamber",
@@ -470,6 +471,83 @@ const en: Dictionary = {
       "Request could not be sent. Please try again or call us directly.",
     notConfigured:
       "Email service is not connected yet — please call us directly.",
+  },
+  painGuide: {
+    meta: {
+      title: "Pain Guide | Dr. Farid's Hip & Knee Center",
+      description:
+        "Tap where it hurts on the body map, answer 3 simple questions, and get a first idea of how soon you should see a doctor.",
+    },
+    eyebrow: "Smart tool",
+    title: "Pain guide",
+    sub: "Tap the spot on the body map, then answer 3 simple questions — you will get a first idea of how urgently you need to see a doctor.",
+    imageAlt:
+      "Front view of a standing man — a body map for choosing where the pain is",
+    tapHint: "Tap the round markers on the image, or choose from the list below",
+    areaQ: "Where does it hurt?",
+    areas: {
+      shoulder: "Shoulder",
+      waistBack: "Waist / back",
+      hip: "Hip",
+      hand: "Wrist / hand",
+      knee: "Knee",
+      ankleFoot: "Heel / foot",
+    },
+    legendTitle: "Urgency levels",
+    legend: [
+      { key: "normal", level: "Self-care", desc: "Home care may be enough" },
+      { key: "soon", level: "See soon", desc: "See a doctor within days" },
+      { key: "today", level: "See today", desc: "Get medical advice today" },
+      { key: "urgent", level: "Emergency", desc: "Go to a hospital now" },
+    ],
+    stepWord: "Step",
+    durationQ: "How long have you had the pain?",
+    durations: ["Less than 1 week", "1–6 weeks", "More than 6 weeks"],
+    injuryQ: "Did the pain start after a fall, bump or injury?",
+    tinglingQ: "Any tingling, numbness or weakness in the arm or leg?",
+    yes: "Yes",
+    no: "No",
+    flagsQ: "Do you have any of these? (select all that apply)",
+    flags: [
+      "After an injury, a limb looks bent or cannot move at all — possible broken bone",
+      "After an injury, you cannot put weight on the leg or walk",
+      "Sudden loss of leg strength — you cannot stand or walk",
+      "Back pain together with loss of bladder or bowel control",
+      "Fever with pain that keeps getting worse — the spot is red, hot and swollen",
+      "Night pain that wakes you up — it does not ease with rest",
+    ],
+    showResult: "Show result",
+    resultTitle: "What this means for you",
+    advice: {
+      normal: [
+        "Try 2–3 weeks of home care — rest, an ice pack wrapped in cloth, and gentle exercise.",
+        "If the pain still does not improve after 2 weeks, gets worse, or keeps coming back, see an orthopaedic doctor.",
+      ],
+      soon: [
+        "Book an appointment with an orthopaedic doctor within the next few days.",
+        "Note what makes the pain better or worse — it will help the doctor.",
+      ],
+      today: [
+        "Get medical advice today — waiting can make the problem complicated.",
+        "Until you are seen, avoid moving the injured part; never massage or pull it.",
+      ],
+      urgent: [
+        "Do not wait for a chamber or an appointment — go to the emergency department of the nearest hospital.",
+        "Tell a family member before you go and carry your current medicines and reports.",
+      ],
+    },
+    askTitle: "What to tell the doctor",
+    ask: [
+      "Where the pain is, when it started, and what makes it better or worse",
+      "How the injury or fall happened, if there was one",
+      "Your previous X-rays, MRI or reports, and the medicines you take now",
+    ],
+    callCta: "Call now",
+    serialCta: "Book a serial",
+    readMoreCta: "Read about this condition",
+    restart: "Start again",
+    disclaimer:
+      "This tool gives a first idea only — it is not a diagnosis. Final advice comes only from a doctor's in-person examination.",
   },
   footer: {
     disclaimer:
