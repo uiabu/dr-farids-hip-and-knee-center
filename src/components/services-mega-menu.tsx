@@ -89,7 +89,7 @@ export default function ServicesMegaMenu({
               : "-translate-y-2 scale-[0.98] opacity-0"
           }`}
         >
-          <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-flow-dense xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
             {dict.services.groups.map((group, index) => (
               <div key={group.title}>
                 <div className="flex items-center gap-2.5">
@@ -122,7 +122,7 @@ export default function ServicesMegaMenu({
                 </ul>
               </div>
             ))}
-            <div className="flex h-full flex-col justify-between rounded-2xl bg-gradient-to-br from-primary-900 to-primary-700 p-5 text-white sm:col-span-2 xl:col-span-1 xl:row-span-2">
+            <div className="flex h-full flex-col justify-between rounded-2xl bg-gradient-to-br from-primary-900 to-primary-700 p-5 text-white sm:col-span-2 lg:col-span-1 lg:col-start-4 lg:row-span-2 lg:row-start-1">
               <div>
                 <h3 className="text-sm font-bold leading-6">
                   {dict.services.cta.title}
