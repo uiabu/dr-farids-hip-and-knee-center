@@ -8,7 +8,7 @@ export default function About({ dict }: { dict: Dictionary }) {
       className="bg-gradient-to-b from-white via-primary-100/60 to-white py-16"
       id="about"
     >
-      <div className="mx-auto max-w-6xl scroll-mt-20 px-4">
+      <div className="mx-auto max-w-7xl scroll-mt-20 px-4">
         <Reveal>
           <p className="text-sm font-semibold tracking-wide text-primary-600 uppercase">
             {about.eyebrow}

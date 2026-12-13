@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
+import MobileNav from "./mobile-nav";
 import OpenBadge from "./open-badge";
 import ServicesMegaMenu from "./services-mega-menu";
 
@@ -13,7 +14,7 @@ export default function SiteHeader({
 }) {
   return (
     <header className="sticky top-0 z-40 border-b border-primary-100 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
         <Link href={`/${locale}`} className="leading-tight">
           <span className="block text-sm font-bold text-zinc-900 sm:text-lg">
             {dict.hero.name}
@@ -30,24 +31,6 @@ export default function SiteHeader({
             {dict.nav.about}
           </Link>
           <ServicesMegaMenu dict={dict} locale={locale} />
-          <Link
-            href={`/${locale}#videos`}
-            className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
-          >
-            {dict.nav.videos}
-          </Link>
-          <Link
-            href={`/${locale}/guide`}
-            className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
-          >
-            {dict.nav.guide}
-          </Link>
-          <Link
-            href={`/${locale}/advice`}
-            className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
-          >
-            {dict.nav.advice}
-          </Link>
           <Link
             href={`/${locale}/contact`}
             className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
@@ -66,16 +49,17 @@ export default function SiteHeader({
           </div>
           <Link
             href={`/${dict.nav.switchTo}`}
-            className="text-sm font-semibold text-primary hover:underline"
+            className="whitespace-nowrap text-sm font-semibold text-primary hover:underline"
           >
             {dict.nav.switchLabel}
           </Link>
           <a
             href={site.phones[0].href}
-            className="hidden rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all hover:bg-primary-700 hover:shadow-md hover:shadow-primary-300 sm:block"
+            className="hidden whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all hover:bg-primary-700 hover:shadow-md hover:shadow-primary-300 sm:block"
           >
             {dict.nav.call}
           </a>
+          <MobileNav dict={dict} locale={locale} />
         </div>
       </div>
     </header>

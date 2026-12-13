@@ -15,6 +15,7 @@ const bn = {
     faq: "প্রশ্নোত্তর",
     chamber: "চেম্বার",
     call: "কল করুন",
+    menu: "মেনু",
     toTop: "উপরে যান",
     switchLabel: "English",
     switchTo: "en",

@@ -12,7 +12,7 @@ export default function Hero({ dict }: { dict: Dictionary }) {
       <div className="animate-float absolute -top-24 right-[6%] h-80 w-80 rounded-full bg-primary-200/50 blur-3xl" />
       <div className="animate-float-delayed absolute bottom-[-4rem] left-[2%] h-72 w-72 rounded-full bg-primary-100/70 blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 py-20 sm:py-24 lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 py-20 sm:py-24 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
           <Reveal>
             <div className="flex flex-wrap items-center gap-3">

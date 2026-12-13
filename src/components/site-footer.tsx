@@ -11,7 +11,7 @@ export default function SiteFooter({
 }) {
   return (
     <footer className="bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800 pb-24 text-primary-50 md:pb-0">
-      <div className="mx-auto max-w-6xl px-4 py-12">
+      <div className="mx-auto max-w-7xl px-4 py-12">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-md">
             <p className="text-lg font-bold text-white">{dict.hero.name}</p>

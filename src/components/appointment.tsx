@@ -10,7 +10,7 @@ export default function Appointment({ dict }: { dict: Dictionary }) {
       className="bg-gradient-to-b from-white via-primary-50 to-white py-16"
       id="appointment"
     >
-      <div className="mx-auto max-w-6xl scroll-mt-20 px-4">
+      <div className="mx-auto max-w-7xl scroll-mt-20 px-4">
         <Reveal>
           <p className="text-sm font-semibold tracking-wide text-primary-600 uppercase">
             {appointment.eyebrow}

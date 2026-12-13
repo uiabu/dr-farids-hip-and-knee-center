@@ -6,7 +6,7 @@ export default function Guides({ dict }: { dict: Dictionary }) {
   return (
     <>
       <section className="bg-gradient-to-b from-white via-primary-50 to-white py-16">
-        <div className="mx-auto max-w-6xl px-4">
+        <div className="mx-auto max-w-7xl px-4">
           <Reveal>
             <p className="text-sm font-semibold tracking-wide text-primary-600 uppercase">
               {myths.eyebrow}
@@ -35,7 +35,7 @@ export default function Guides({ dict }: { dict: Dictionary }) {
         </div>
       </section>
       <section className="bg-gradient-to-b from-white via-primary-100/40 to-white py-16">
-        <div className="mx-auto max-w-6xl px-4">
+        <div className="mx-auto max-w-7xl px-4">
           <Reveal>
             <p className="text-sm font-semibold tracking-wide text-primary-600 uppercase">
               {journey.eyebrow}

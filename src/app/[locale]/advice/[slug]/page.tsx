@@ -51,7 +51,7 @@ export default async function AdviceDetailPage({
 
   return (
     <main className="flex-1 bg-gradient-to-b from-white via-primary-50 to-white">
-      <div className="mx-auto max-w-6xl px-4 py-10">
+      <div className="mx-auto max-w-7xl px-4 py-10">
         <nav className="flex flex-wrap items-center gap-1.5 text-sm text-zinc-500">
           <Link
             href={`/${locale}`}

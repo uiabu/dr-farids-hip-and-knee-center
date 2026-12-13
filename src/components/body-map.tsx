@@ -6,7 +6,7 @@ export default function BodyMap({ dict }: { dict: Dictionary }) {
   const { hurt } = dict;
   return (
     <section className="bg-gradient-to-b from-white via-primary-50 to-white">
-      <div className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16" id="pain">
+      <div className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16" id="pain">
         <Reveal>
           <p className="text-sm font-semibold tracking-wide text-primary-600 uppercase">
             {hurt.eyebrow}

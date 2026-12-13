@@ -48,7 +48,7 @@ export default async function AdvicePage({
 
   return (
     <main className="flex-1 bg-gradient-to-b from-white via-primary-50 to-white">
-      <div className="mx-auto max-w-6xl px-4 py-12">
+      <div className="mx-auto max-w-7xl px-4 py-12">
         <header className="max-w-2xl">
           <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
             {dict.advice.title}

@@ -17,6 +17,7 @@ const en: Dictionary = {
     faq: "FAQ",
     chamber: "Chamber",
     call: "Call now",
+    menu: "Menu",
     toTop: "Back to top",
     switchLabel: "বাংলা",
     switchTo: "bn",
