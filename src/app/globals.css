@@ -11,15 +11,11 @@
   --font-sans: var(--font-main);
 }
 
-/* Bangla pages: Inter for Latin text, Noto Sans Bengali fallback for Bangla glyphs. */
-html[lang="bn"] {
-  --font-main: var(--font-inter), var(--font-noto-bengali), Arial, Helvetica,
+/* Sora everywhere; Bangla glyphs fall back to Noto Sans Bengali
+   (Sora has no Bengali script). */
+html {
+  --font-main: var(--font-sora), var(--font-noto-bengali), Arial, Helvetica,
     sans-serif;
-}
-
-/* English pages: Sora. */
-html[lang="en"] {
-  --font-main: var(--font-sora), Arial, Helvetica, sans-serif;
 }
 
 @theme {

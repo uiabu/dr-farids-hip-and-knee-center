@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_Bengali, Sora } from "next/font/google";
+import { Noto_Sans_Bengali, Sora } from "next/font/google";
 import BackToTop from "@/components/back-to-top";
 import CallBar from "@/components/call-bar";
 import SiteFooter from "@/components/site-footer";
@@ -11,11 +11,6 @@ import {
   hasLocale,
   locales,
 } from "./dictionaries";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
 
 const sora = Sora({
   variable: "--font-sora",
@@ -62,7 +57,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={active}
-      className={`${inter.variable} ${sora.variable} ${notoBengali.variable} h-full scroll-smooth antialiased`}
+      className={`${sora.variable} ${notoBengali.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <SiteHeader dict={dict} locale={active} />
