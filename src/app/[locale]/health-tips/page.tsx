@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -6,7 +7,7 @@ import {
   hasLocale,
   locales,
 } from "@/app/[locale]/dictionaries";
-import { adviceSlugs, getAdvice } from "@/lib/advice";
+import { adviceImageUrl, adviceSlugs, getAdvice } from "@/lib/advice";
 
 type Params = Promise<{ locale: string }>;
 
@@ -63,31 +64,42 @@ export default async function AdvicePage({
               <Link
                 key={slug}
                 href={`/${active}/health-tips/${slug}`}
-                className="group rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5 transition-all hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg hover:shadow-primary-900/10"
+                className="group overflow-hidden rounded-3xl border border-primary-100 bg-white shadow-sm shadow-primary-900/5 transition-all hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg hover:shadow-primary-900/10"
               >
-                <h2 className="text-lg font-bold leading-snug text-zinc-900 transition-colors group-hover:text-primary">
-                  {article.title}
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-600">
-                  {article.excerpt}
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                  {dict.advice.readMore}
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                  >
-                    <path
-                      d="M4 10h12m0 0-4-4m4 4-4 4"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
+                <div className="relative aspect-[16/9] w-full overflow-hidden">
+                  <Image
+                    src={adviceImageUrl(active, slug)}
+                    alt={article.title}
+                    fill
+                    sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                </div>
+                <div className="p-6">
+                  <h2 className="text-lg font-bold leading-snug text-zinc-900 transition-colors group-hover:text-primary">
+                    {article.title}
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-zinc-600">
+                    {article.excerpt}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                    {dict.advice.readMore}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                    >
+                      <path
+                        d="M4 10h12m0 0-4-4m4 4-4 4"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </div>
               </Link>
             );
           })}

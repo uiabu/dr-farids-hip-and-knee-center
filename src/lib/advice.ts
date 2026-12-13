@@ -24,3 +24,7 @@ export function getAdvice(
 ): AdviceArticle | undefined {
   return (adviceContent[locale] as Record<string, AdviceArticle>)[slug];
 }
+
+export function adviceImageUrl(locale: Locale, slug: string): string {
+  return `/images/health-tips/${locale}/${slug}.webp`;
+}

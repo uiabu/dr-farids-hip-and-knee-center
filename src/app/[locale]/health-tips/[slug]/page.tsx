@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAdvice, adviceSlugs } from "@/lib/advice";
+import { adviceImageUrl, getAdvice, adviceSlugs } from "@/lib/advice";
 import { site } from "@/lib/site";
 import { getDictionary, hasLocale, locales } from "../../dictionaries";
 
@@ -30,6 +30,9 @@ export async function generateMetadata({
         bn: `/bn/health-tips/${slug}`,
         en: `/en/health-tips/${slug}`,
       },
+    },
+    openGraph: {
+      images: [{ url: adviceImageUrl(active, slug), width: 1200, height: 675 }],
     },
   };
 }
@@ -72,7 +75,17 @@ export default async function AdviceDetailPage({
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
           <article>
-            <h1 className="text-3xl font-bold tracking-tight text-zinc-900">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl border border-primary-100 shadow-sm shadow-primary-900/5">
+              <Image
+                src={adviceImageUrl(locale, slug)}
+                alt={detail.title}
+                fill
+                priority
+                sizes="(min-width:1024px) 60vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <h1 className="mt-8 text-3xl font-bold tracking-tight text-zinc-900">
               {detail.title}
             </h1>
             <p className="mt-4 text-lg leading-8 text-zinc-600">
