@@ -8,8 +8,18 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-main);
+}
+
+/* Bangla pages: Inter for Latin text, Noto Sans Bengali fallback for Bangla glyphs. */
+html[lang="bn"] {
+  --font-main: var(--font-inter), var(--font-noto-bengali), Arial, Helvetica,
+    sans-serif;
+}
+
+/* English pages: Sora. */
+html[lang="en"] {
+  --font-main: var(--font-sora), Arial, Helvetica, sans-serif;
 }
 
 @theme {
@@ -59,5 +69,5 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), var(--font-noto-bengali), Arial, Helvetica, sans-serif;
+  font-family: var(--font-main);
 }

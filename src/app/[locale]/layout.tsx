@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Noto_Sans_Bengali } from "next/font/google";
+import { Inter, Noto_Sans_Bengali, Sora } from "next/font/google";
 import "../globals.css";
 import {
   defaultLocale,
@@ -8,13 +8,13 @@ import {
   locales,
 } from "./dictionaries";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
 });
 
@@ -57,7 +57,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={active}
-      className={`${geistSans.variable} ${geistMono.variable} ${notoBengali.variable} h-full scroll-smooth antialiased`}
+      className={`${inter.variable} ${sora.variable} ${notoBengali.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
