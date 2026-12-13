@@ -36,9 +36,9 @@ export default function Appointment({ dict }: { dict: Dictionary }) {
                   <a
                     key={phone.href}
                     href={phone.href}
-                    className={`flex h-14 items-center justify-center rounded-full px-6 text-xl font-semibold transition-all hover:-translate-y-0.5 ${
+                    className={`btn-glow flex h-14 items-center justify-center rounded-full px-6 text-xl font-semibold transition-all hover:-translate-y-0.5 ${
                       index === 0
-                        ? "bg-primary text-primary-foreground shadow-lg shadow-primary-300/50 hover:bg-primary-700"
+                        ? "bg-primary text-primary-foreground hover:bg-primary-700"
                         : "border border-primary-300 text-primary-800 hover:border-primary hover:text-primary"
                     }`}
                   >
@@ -107,13 +107,13 @@ export default function Appointment({ dict }: { dict: Dictionary }) {
                     href={site.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-11 flex-1 items-center justify-center rounded-full border border-primary-300 font-medium text-primary-800 transition-colors hover:border-primary hover:text-primary"
+                    className="btn-glow flex h-11 flex-1 items-center justify-center rounded-full border border-primary-300 font-medium text-primary-800 transition-colors hover:border-primary hover:text-primary"
                   >
                     {chamber.directions}
                   </a>
                   <a
                     href={site.phones[0].href}
-                    className="flex h-11 flex-1 items-center justify-center rounded-full bg-primary font-medium text-primary-foreground transition-colors hover:bg-primary-700"
+                    className="btn-glow flex h-11 flex-1 items-center justify-center rounded-full bg-primary font-medium text-primary-foreground transition-colors hover:bg-primary-700"
                   >
                     {chamber.callNow}
                   </a>

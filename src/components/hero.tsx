@@ -61,13 +61,13 @@ export default function Hero({ dict }: { dict: Dictionary }) {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
                 href={site.phones[0].href}
-                className="flex h-13 items-center justify-center rounded-full bg-primary px-7 font-semibold text-primary-foreground shadow-lg shadow-primary-300/50 transition-all hover:-translate-y-0.5 hover:bg-primary-700 hover:shadow-xl"
+                className="btn-glow flex h-13 items-center justify-center rounded-full bg-primary px-7 font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-700"
               >
                 {hero.ctaCall} · {site.phones[0].display}
               </a>
               <a
                 href="#chamber"
-                className="flex h-13 items-center justify-center rounded-full border border-primary-200 bg-white/80 px-7 font-medium text-zinc-800 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+                className="btn-glow flex h-13 items-center justify-center rounded-full border border-primary-200 bg-white/80 px-7 font-medium text-zinc-800 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary"
               >
                 {hero.ctaLocation}
               </a>

@@ -22,7 +22,7 @@ export default function Videos({ dict }: { dict: Dictionary }) {
             href={site.youtubeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-7 inline-flex h-13 items-center gap-3 rounded-full bg-primary px-7 font-semibold text-primary-foreground shadow-lg shadow-primary-300/50 transition-all hover:-translate-y-0.5 hover:bg-primary-700 hover:shadow-xl hover:shadow-primary-300/50"
+            className="btn-glow mt-7 inline-flex h-13 items-center gap-3 rounded-full bg-primary px-7 font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-700"
           >
             <svg
               viewBox="0 0 24 24"

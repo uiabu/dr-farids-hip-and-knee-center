@@ -61,7 +61,7 @@ export default function SiteHeader({
           </Link>
           <a
             href={site.phones[0].href}
-            className="hidden whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all hover:bg-primary-700 hover:shadow-md hover:shadow-primary-300 sm:block"
+            className="btn-glow hidden whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all hover:bg-primary-700 sm:block"
           >
             {dict.nav.call}
           </a>

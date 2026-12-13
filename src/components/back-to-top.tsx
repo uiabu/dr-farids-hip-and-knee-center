@@ -19,7 +19,7 @@ export default function BackToTop({ label }: { label: string }) {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label={label}
-      className={`fixed right-5 bottom-24 z-40 hidden h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-primary-700 text-white shadow-lg shadow-primary-900/30 transition-all duration-300 hover:bg-primary-600 md:flex ${
+      className={`btn-glow fixed right-5 bottom-24 z-40 hidden h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-primary-700 text-white transition-all duration-300 hover:bg-primary-600 md:flex ${
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >

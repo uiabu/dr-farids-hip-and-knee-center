@@ -126,7 +126,7 @@ export default async function ContactPage({
                   <a
                     key={phone.href}
                     href={phone.href}
-                    className="flex h-12 items-center justify-center rounded-full bg-primary text-base font-bold tracking-wide text-primary-foreground shadow-md shadow-primary/25 transition-colors hover:bg-primary-700"
+                    className="btn-glow flex h-12 items-center justify-center rounded-full bg-primary text-base font-bold tracking-wide text-primary-foreground transition-colors hover:bg-primary-700"
                   >
                     {phone.display}
                   </a>
@@ -147,13 +147,13 @@ export default async function ContactPage({
               <div className="mt-4 space-y-2.5">
                 <a
                   href={site.phones[0].href}
-                  className="flex h-11 w-full items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25 transition-colors hover:bg-primary-700"
+                  className="btn-glow flex h-11 w-full items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-700"
                 >
                   {dict.nav.call} · {site.phones[0].display}
                 </a>
                 <Link
                   href={`/${locale}#appointment`}
-                  className="flex h-11 w-full items-center justify-center rounded-full border border-primary-200 bg-white text-sm font-semibold text-primary transition-colors hover:bg-primary-50"
+                  className="btn-glow flex h-11 w-full items-center justify-center rounded-full border border-primary-200 bg-white text-sm font-semibold text-primary transition-colors hover:bg-primary-50"
                 >
                   {dict.contact.appointmentCta}
                 </Link>

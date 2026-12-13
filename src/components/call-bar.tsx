@@ -6,7 +6,7 @@ export default function CallBar({ dict }: { dict: Dictionary }) {
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white/95 p-3 backdrop-blur md:hidden">
       <a
         href={site.phones[0].href}
-        className="flex h-12 w-full items-center justify-center rounded-full bg-primary font-medium text-primary-foreground transition-colors hover:bg-primary-700"
+        className="btn-glow flex h-12 w-full items-center justify-center rounded-full bg-primary font-medium text-primary-foreground transition-colors hover:bg-primary-700"
       >
         {dict.appointment.callNow} · {site.phones[0].display}
       </a>

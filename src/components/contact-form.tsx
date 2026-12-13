@@ -163,9 +163,9 @@ export default function ContactForm({ dict }: { dict: Dictionary }) {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setDay(selected ? null : d)}
-                className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors ${
+                className={`btn-glow flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors ${
                   selected
-                    ? "border-primary bg-primary text-white shadow-md shadow-primary-300/50"
+                    ? "border-primary bg-primary text-white"
                     : "border-zinc-200 bg-white text-zinc-700 hover:border-primary-300 hover:text-primary"
                 }`}
               >
@@ -228,7 +228,7 @@ export default function ContactForm({ dict }: { dict: Dictionary }) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary font-semibold text-primary-foreground shadow-lg shadow-primary-300/50 transition-all hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60"
+        className="btn-glow mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary font-semibold text-primary-foreground transition-all hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60"
       >
         <CalendarIcon />
         {status === "sending" ? f.sending : f.submit}

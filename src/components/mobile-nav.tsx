@@ -150,7 +150,7 @@ export default function MobileNav({
           </Link>
           <a
             href={site.phones[0].href}
-            className="mt-2 flex h-11 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25 transition-colors hover:bg-primary-700"
+            className="btn-glow mt-2 flex h-11 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-700"
           >
             {dict.nav.call} · {site.phones[0].display}
           </a>
