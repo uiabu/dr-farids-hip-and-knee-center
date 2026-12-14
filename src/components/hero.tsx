@@ -29,7 +29,7 @@ export default function Hero({ dict }: { dict: Dictionary }) {
           </Reveal>
 
           <Reveal delay={80}>
-            <h1 className="mt-7 max-w-3xl text-3xl leading-tight font-bold tracking-tight text-zinc-900 sm:text-4xl md:text-5xl md:leading-[1.15]">
+            <h1 className="mt-7 max-w-3xl text-3xl leading-tight font-bold tracking-tight text-balance text-zinc-900 sm:text-4xl md:text-5xl md:leading-[1.15]">
               {hero.headlineStart}{" "}
               <RotatingWord
                 words={hero.rotating}
@@ -39,7 +39,7 @@ export default function Hero({ dict }: { dict: Dictionary }) {
           </Reveal>
 
           <Reveal delay={160}>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-zinc-600">
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-pretty text-zinc-600">
               {hero.sub}
             </p>
           </Reveal>
@@ -180,6 +180,23 @@ export default function Hero({ dict }: { dict: Dictionary }) {
             </div>
           </div>
         </Reveal>
+      </div>
+
+      <div
+        aria-hidden
+        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 lg:block"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="animate-bounce-soft h-5 w-5 text-primary-400"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
       </div>
     </section>
   );

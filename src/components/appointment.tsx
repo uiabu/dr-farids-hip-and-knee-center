@@ -2,6 +2,7 @@ import type { Dictionary } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
 import ContactForm from "./contact-form";
 import Reveal from "./reveal";
+import SectionHeading from "./section-heading";
 
 export default function Appointment({ dict }: { dict: Dictionary }) {
   const { appointment, chamber, hoursTable } = dict;
@@ -11,22 +12,18 @@ export default function Appointment({ dict }: { dict: Dictionary }) {
       id="appointment"
     >
       <div className="mx-auto max-w-7xl scroll-mt-20 px-4">
-        <Reveal>
-          <p className="text-sm font-semibold tracking-wide text-primary-600 uppercase">
-            {appointment.eyebrow}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
-            {appointment.title}
-          </h2>
-          <p className="mt-2 max-w-2xl text-zinc-600">{appointment.sub}</p>
-        </Reveal>
+        <SectionHeading
+          eyebrow={appointment.eyebrow}
+          title={appointment.title}
+          sub={appointment.sub}
+        />
 
         <div className="mt-10 grid gap-x-14 gap-y-12 lg:grid-cols-2">
-          <Reveal delay={80}>
+          <Reveal variant="left" delay={80}>
             <ContactForm dict={dict} />
           </Reveal>
 
-          <Reveal delay={140}>
+          <Reveal variant="right" delay={140}>
             <div className="lg:sticky lg:top-24">
               <p className="text-sm font-semibold tracking-wide text-primary-600 uppercase">
                 {appointment.phonesLabel}
@@ -36,7 +33,7 @@ export default function Appointment({ dict }: { dict: Dictionary }) {
                   <a
                     key={phone.href}
                     href={phone.href}
-                    className={`btn-glow flex h-14 items-center justify-center rounded-full px-6 text-xl font-semibold transition-all hover:-translate-y-0.5 ${
+                    className={`btn-glow flex h-14 items-center justify-center rounded-full px-6 text-xl font-semibold transition-[transform,background-color,border-color,color,box-shadow] duration-300 hover:-translate-y-0.5 ${
                       index === 0
                         ? "bg-primary text-primary-foreground hover:bg-primary-700"
                         : "border border-primary-300 text-primary-800 hover:border-primary hover:text-primary"
@@ -62,19 +59,34 @@ export default function Appointment({ dict }: { dict: Dictionary }) {
               <p className="mt-6 text-sm font-semibold text-zinc-800">
                 {appointment.bringTitle}
               </p>
-              <p className="mt-1.5 leading-7 text-zinc-600">
+              <p className="mt-1.5 text-pretty leading-7 text-zinc-600">
                 {appointment.bring}
               </p>
-              <p className="mt-6 border-l-4 border-amber-400 pl-4 text-sm leading-6 text-amber-900">
-                {appointment.emergency}
-              </p>
+              <div className="mt-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.8}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-amber-500"
+                  aria-hidden
+                >
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+                  <path d="M12 9v4m0 4h.01" />
+                </svg>
+                <p className="text-sm leading-6 text-amber-900">
+                  {appointment.emergency}
+                </p>
+              </div>
             </div>
           </Reveal>
         </div>
 
         <Reveal delay={100}>
           <div
-            className="mt-14 border-t border-primary-100 pt-10 scroll-mt-20"
+            className="mt-14 scroll-mt-20 rounded-3xl border border-primary-100 bg-white/70 p-6 shadow-sm backdrop-blur sm:p-8"
             id="chamber"
           >
             <div className="grid gap-10 lg:grid-cols-2">
@@ -112,13 +124,13 @@ export default function Appointment({ dict }: { dict: Dictionary }) {
                     {hoursTable.map((row) => (
                       <tr
                         key={row.day}
-                        className="border-b border-primary-100 last:border-0"
+                        className="border-b border-primary-100 transition-colors duration-200 last:border-0 hover:bg-primary-50/60"
                       >
-                        <td className="py-2.5 font-medium text-zinc-800">
+                        <td className="py-2.5 pl-2 font-medium text-zinc-800">
                           {row.day}
                         </td>
                         <td
-                          className={`py-2.5 text-right ${
+                          className={`py-2.5 pr-2 text-right tabular-nums ${
                             row.time === chamber.closed
                               ? "text-zinc-400"
                               : "text-zinc-700"

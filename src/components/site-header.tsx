@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
@@ -13,8 +16,21 @@ export default function SiteHeader({
   dict: Dictionary;
   locale: string;
 }) {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-primary-100 bg-white/90 backdrop-blur">
+    <header
+      className={`sticky top-0 z-40 border-b border-primary-100 bg-white/85 backdrop-blur-md transition-[box-shadow,background-color] duration-300 ${
+        scrolled ? "shadow-lg shadow-primary-900/5" : ""
+      }`}
+    >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
         <Link
           href={`/${locale}`}

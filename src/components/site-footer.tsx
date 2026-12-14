@@ -72,30 +72,30 @@ export default function SiteFooter({
           <div className="flex flex-col gap-2 text-sm md:items-end">
             <Link
               href={`/${locale}/guide`}
-              className="font-semibold text-white hover:text-primary-200 hover:underline"
+              className="inline-flex font-semibold text-white transition-all duration-300 hover:translate-x-0.5 hover:text-primary-200 hover:underline"
             >
               {dict.nav.guide}
             </Link>
             <Link
               href={`/${locale}/health-tips`}
-              className="font-semibold text-white hover:text-primary-200 hover:underline"
+              className="inline-flex font-semibold text-white transition-all duration-300 hover:translate-x-0.5 hover:text-primary-200 hover:underline"
             >
               {dict.nav.advice}
             </Link>
             <Link
               href={`/${locale}/contact`}
-              className="font-semibold text-white hover:text-primary-200 hover:underline"
+              className="inline-flex font-semibold text-white transition-all duration-300 hover:translate-x-0.5 hover:text-primary-200 hover:underline"
             >
               {dict.nav.contact}
             </Link>
             <LanguageSwitch
               toLocale={dict.footer.switchTo}
               label={dict.footer.switchLabel}
-              className="font-semibold text-white hover:text-primary-200 hover:underline"
+              className="inline-flex font-semibold text-white transition-all duration-300 hover:translate-x-0.5 hover:text-primary-200 hover:underline"
             />
             <a
               href={site.phones[0].href}
-              className="text-white hover:text-primary-200 hover:underline"
+              className="inline-flex text-white transition-all duration-300 hover:translate-x-0.5 hover:text-primary-200 hover:underline"
             >
               {dict.appointment.callNow}: {site.phones[0].display}
             </a>

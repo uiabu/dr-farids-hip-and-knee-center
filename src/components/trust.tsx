@@ -1,25 +1,23 @@
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import Reveal from "./reveal";
+import SectionHeading from "./section-heading";
 
 export default function Trust({ dict }: { dict: Dictionary }) {
   const { why, testimonials } = dict;
+  const marqueeQuotes = [...testimonials.quotes, ...testimonials.quotes];
+
   return (
     <section className="bg-gradient-to-b from-white via-primary-50 to-white py-16">
       <div className="mx-auto max-w-7xl px-4">
-        <Reveal>
-          <p className="text-sm font-semibold tracking-wide text-primary-600 uppercase">
-            {why.eyebrow}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
-            {why.title}
-          </h2>
-        </Reveal>
-        <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <SectionHeading eyebrow={why.eyebrow} title={why.title} />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {why.items.map((item, index) => (
-            <Reveal key={item.title} delay={index * 60}>
-              <div className="group">
-                <span className="block h-1 w-9 rounded-full bg-primary-200 transition-colors group-hover:bg-primary" />
-                <h3 className="mt-3 font-semibold text-zinc-900 transition-colors group-hover:text-primary-800">
+            <Reveal key={item.title} delay={index * 70}>
+              <div className="group h-full rounded-2xl border border-primary-100 bg-white p-6 shadow-sm transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary-200/50">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-sm font-bold text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+                  {index + 1}
+                </span>
+                <h3 className="mt-4 font-semibold text-zinc-900 transition-colors group-hover:text-primary-800">
                   {item.title}
                 </h3>
                 <p className="mt-1.5 text-sm leading-6 text-zinc-600">
@@ -29,34 +27,40 @@ export default function Trust({ dict }: { dict: Dictionary }) {
             </Reveal>
           ))}
         </div>
+
         <div className="mt-16">
-          <Reveal>
-            <p className="text-sm font-semibold tracking-wide text-primary-600 uppercase">
-              {testimonials.eyebrow}
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
-              {testimonials.title}
-            </h2>
-          </Reveal>
-          <div className="mt-8 grid gap-x-10 gap-y-8 lg:grid-cols-3">
-            {testimonials.quotes.map((quote, index) => (
-              <Reveal key={quote} delay={index * 80}>
-                <figure className="border-l-2 border-primary-200 pl-5 transition-colors hover:border-primary">
-                  <span
-                    aria-hidden
-                    className="block text-4xl leading-none font-bold text-primary-200"
-                  >
-                    &ldquo;
-                  </span>
-                  <blockquote className="mt-1 leading-7 text-zinc-700">
-                    {quote}
-                  </blockquote>
-                </figure>
-              </Reveal>
+          <SectionHeading
+            eyebrow={testimonials.eyebrow}
+            title={testimonials.title}
+          />
+        </div>
+      </div>
+
+      <Reveal delay={120}>
+        <div
+          className="mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+        >
+          <div className="animate-marquee flex w-max pr-6 hover:[animation-play-state:paused]">
+            {[...marqueeQuotes, ...marqueeQuotes].map((quote, index) => (
+              <figure
+                key={index}
+                aria-hidden={index >= marqueeQuotes.length}
+                className="mr-6 w-[300px] shrink-0 rounded-2xl border border-primary-100 bg-white p-6 shadow-sm transition-colors duration-300 hover:border-primary-300 sm:w-[400px]"
+              >
+                <span
+                  aria-hidden
+                  className="block text-4xl leading-none font-bold text-primary-200"
+                >
+                  &ldquo;
+                </span>
+                <blockquote className="mt-1 text-pretty leading-7 text-zinc-700">
+                  {quote}
+                </blockquote>
+              </figure>
             ))}
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
