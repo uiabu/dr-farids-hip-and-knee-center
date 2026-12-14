@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Bengali, Sora } from "next/font/google";
+import { Hind_Siliguri, Sora } from "next/font/google";
 import BackToTop from "@/components/back-to-top";
 import CallBar from "@/components/call-bar";
 import SiteFooter from "@/components/site-footer";
@@ -17,9 +17,10 @@ const sora = Sora({
   subsets: ["latin"],
 });
 
-const notoBengali = Noto_Sans_Bengali({
-  variable: "--font-noto-bengali",
-  subsets: ["bengali"],
+const hindSiliguri = Hind_Siliguri({
+  variable: "--font-hind-siliguri",
+  subsets: ["bengali", "latin"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export function generateStaticParams() {
@@ -57,7 +58,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={active}
-      className={`${sora.variable} ${notoBengali.variable} h-full scroll-smooth antialiased`}
+      className={`${sora.variable} ${hindSiliguri.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <SiteHeader dict={dict} locale={active} />

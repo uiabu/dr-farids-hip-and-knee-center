@@ -11,10 +11,10 @@
   --font-sans: var(--font-main);
 }
 
-/* Sora everywhere; Bangla glyphs fall back to Noto Sans Bengali
+/* Sora everywhere; Bangla glyphs fall back to Hind Siliguri
    (Sora has no Bengali script). */
 html {
-  --font-main: var(--font-sora), var(--font-noto-bengali), Arial, Helvetica,
+  --font-main: var(--font-sora), var(--font-hind-siliguri), Arial, Helvetica,
     sans-serif;
 }
 
