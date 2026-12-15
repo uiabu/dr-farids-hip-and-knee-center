@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
 import LanguageSwitch from "./language-switch";
@@ -15,10 +16,15 @@ export default function SiteFooter({
       <div className="mx-auto max-w-7xl px-4 py-12">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-md">
-            <p className="text-lg font-bold text-white">{dict.hero.name}</p>
-            <p className="mt-1 text-sm font-medium text-white/90">
-              {dict.hero.role}
-            </p>
+            <span className="inline-block rounded-xl bg-white p-3">
+              <Image
+                src="/images/logo.png"
+                alt={dict.hero.name}
+                width={2604}
+                height={1000}
+                className="h-10 w-auto sm:h-11"
+              />
+            </span>
             <p className="mt-3 text-sm leading-6 text-white/80">
               {site.chamber} — {site.address}
             </p>
@@ -91,6 +97,7 @@ export default function SiteFooter({
             <LanguageSwitch
               toLocale={dict.footer.switchTo}
               label={dict.footer.switchLabel}
+              variant="link"
               className="inline-flex font-semibold text-white transition-all duration-300 hover:translate-x-0.5 hover:text-primary-200 hover:underline"
             />
             <a

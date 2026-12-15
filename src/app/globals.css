@@ -19,20 +19,20 @@ html {
 }
 
 @theme {
-  /* Brand — Dr. Farid's Hip and Knee Center. #023B96 is the primary color (shade 600). */
-  --color-primary: #023b96;
+  /* Brand — Dr. Farid's Hip and Knee Center. #102C49 is the primary color (shade 600). */
+  --color-primary: #102c49;
   --color-primary-foreground: #ffffff;
-  --color-primary-50: #edf4ff;
-  --color-primary-100: #d9e7ff;
-  --color-primary-200: #b5d1ff;
-  --color-primary-300: #8eb3f3;
-  --color-primary-400: #6190e0;
-  --color-primary-500: #3365bd;
-  --color-primary-600: #023b96;
-  --color-primary-700: #022e76;
-  --color-primary-800: #032156;
-  --color-primary-900: #03173d;
-  --color-primary-950: #020c23;
+  --color-primary-50: #edf2f7;
+  --color-primary-100: #cbdbeb;
+  --color-primary-200: #8cb3d9;
+  --color-primary-300: #4185c8;
+  --color-primary-400: #2c6196;
+  --color-primary-500: #183d62;
+  --color-primary-600: #102c49;
+  --color-primary-700: #0f253b;
+  --color-primary-800: #0c1b29;
+  --color-primary-900: #09121b;
+  --color-primary-950: #060a0f;
 
   --animate-float: float 11s ease-in-out infinite;
   --animate-float-delayed: float 14s ease-in-out 2.5s infinite;
@@ -42,6 +42,10 @@ html {
   --animate-pulse-ring-delayed: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1)
     1.2s infinite;
   --animate-bounce-soft: bounce-soft 2.2s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-hero-rise: hero-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-hero-swap: hero-swap 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-hero-img-in: hero-img-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes float {
     0%,
@@ -89,6 +93,61 @@ html {
       transform: translateY(8px);
     }
   }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Hero slide text: masked rise (wrap in an overflow-hidden parent). */
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(110%) rotate(1.5deg);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) rotate(0deg);
+    }
+  }
+
+  /* Hero slide secondary content: soft blur swap. */
+  @keyframes hero-swap {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  /* Hero slide image: swing in from the right with a blur settle. */
+  @keyframes hero-img-in {
+    from {
+      opacity: 0;
+      transform: translateX(90px) scale(1.08) rotate(4deg);
+      filter: blur(14px);
+    }
+    55% {
+      opacity: 0.75;
+      filter: blur(0);
+    }
+    to {
+      opacity: 0.75;
+      transform: translateX(0) scale(1) rotate(0deg);
+      filter: blur(0);
+    }
+  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -107,13 +166,13 @@ body {
 /* Soft blue glow shared by all CTA buttons. */
 .btn-glow {
   box-shadow:
-    0 4px 12px rgb(2 59 150 / 0.28),
+    0 4px 12px rgb(16 44 73 / 0.28),
     0 0 18px var(--color-primary-300);
 }
 
 .btn-glow:hover {
   box-shadow:
-    0 6px 16px rgb(2 59 150 / 0.4),
+    0 6px 16px rgb(16 44 73 / 0.4),
     0 0 30px var(--color-primary-300);
 }
 

@@ -33,21 +33,38 @@ const en: Dictionary = {
     name: "Dr. A.M. Farid Uddin Ahmed",
     role: "Orthopaedic Surgeon — Hip & Knee Specialist",
     designation: "Associate Professor · NITOR (Pongu) Hospital, Dhaka",
-    headlineStart: "Knee & hip",
-    rotating: ["pain", "wear", "injury", "arthritis"],
-    sub: "Knee or hip pain, arthritis, a torn ligament or a broken bone — whatever the problem, you first need an accurate diagnosis, then modern treatment. You get both from an Associate Professor at NITOR, the country's leading orthopaedic institute.",
-    chips: [
-      "Knee Replacement",
-      "Hip Replacement",
-      "Arthroscopy",
-      "Arthritis Care",
-      "Fracture & Trauma",
-      "Sports Injuries",
-    ],
+    // Slide texts, referenced by key from src/lib/hero-slides.ts.
+    // `accent` is the headline substring shown in the lighter brand tone.
+    slides: {
+      hipKnee: {
+        headline: "Expert Care for Your Hip & Knee",
+        accent: "",
+        sub: "Knee or hip pain, arthritis, a torn ligament or a broken bone — whatever the problem, you first need an accurate diagnosis, then modern treatment. You get both from an Associate Professor at NITOR, the country's leading orthopaedic institute.",
+      },
+      sports: {
+        headline: "Expert Care for Sports Injuries. Get Back in the Game.",
+        accent: "Sports Injuries.",
+        sub: "Advanced diagnosis and personalized treatment for sports-related injuries, helping you recover mobility and return to the activities you love.",
+      },
+      kneeReplacement: {
+        headline: "Expert Knee Replacement Care for a Better Life.",
+        accent: "Knee Replacement Care",
+        sub: "Advanced knee replacement treatment focused on relieving joint pain, restoring mobility and helping you return to an active lifestyle.",
+      },
+      hipReplacement: {
+        headline: "Expert Hip Replacement Care for a Better Life.",
+        accent: "Hip Replacement Care",
+        sub: "Advanced hip replacement treatment focused on relieving joint pain, restoring mobility and helping you return to an active lifestyle.",
+      },
+    },
     ctaCall: "Call for a serial",
     ctaLocation: "See chamber & hours",
     chamberLine: "Hip & Knee Center BD, 167/B Green Road, Dhanmondi, Dhaka",
     hoursLine: "Sat, Sun, Tue & Wed · 7:00 PM – 10:00 PM",
+    ctaBook: "Book an appointment",
+    hoursLabel: "Chamber Hours",
+    prevSlide: "Previous slide",
+    nextSlide: "Next slide",
   },
   credentials: [
     {
