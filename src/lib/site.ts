@@ -15,6 +15,7 @@ export const site = {
     youtube: "https://www.youtube.com/channel/UCDbPIaHguW9vBf0-uyj46RA",
     x: "https://x.com/drfarid3",
     linkedin: "https://www.linkedin.com/in/dr-fu-ahmed/",
+    whatsapp: "https://wa.me/8801686640449",
   },
 };
 

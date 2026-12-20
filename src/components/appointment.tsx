@@ -1,151 +1,323 @@
+import Link from "next/link";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
-import ContactForm from "./contact-form";
 import Reveal from "./reveal";
-import SectionHeading from "./section-heading";
 
-export default function Appointment({ dict }: { dict: Dictionary }) {
-  const { appointment, chamber, hoursTable } = dict;
+export default function Appointment({
+  dict,
+  locale,
+}: {
+  dict: Dictionary;
+  locale: string;
+}) {
+  const { appointment } = dict;
+
   return (
     <section
-      className="bg-gradient-to-b from-white via-primary-50 to-white py-16"
       id="appointment"
+      className="scroll-mt-20 bg-gradient-to-b from-white via-primary-50/45 to-white py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-7xl scroll-mt-20 px-4">
-        <SectionHeading
-          eyebrow={appointment.eyebrow}
-          title={appointment.title}
-          sub={appointment.sub}
-        />
-
-        <div className="mt-10 grid gap-x-14 gap-y-12 lg:grid-cols-2">
-          <Reveal variant="left" delay={80}>
-            <ContactForm dict={dict} />
-          </Reveal>
-
-          <Reveal variant="right" delay={140}>
-            <div className="lg:sticky lg:top-24">
-              <p className="text-sm font-semibold tracking-wide text-primary-600 uppercase">
-                {appointment.phonesLabel}
-              </p>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                {site.phones.map((phone, index) => (
-                  <a
-                    key={phone.href}
-                    href={phone.href}
-                    className={`btn-glow flex h-14 items-center justify-center rounded-full px-6 text-xl font-semibold transition-[transform,background-color,border-color,color,box-shadow] duration-300 hover:-translate-y-0.5 ${
-                      index === 0
-                        ? "bg-primary text-primary-foreground hover:bg-primary-700"
-                        : "border border-primary-300 text-primary-800 hover:border-primary hover:text-primary"
-                    }`}
-                  >
-                    {phone.display}
-                  </a>
-                ))}
-              </div>
-              <dl className="mt-6 divide-y divide-primary-100 border-y border-primary-100 text-sm">
-                <div className="flex items-baseline justify-between gap-4 py-3">
-                  <dt className="font-semibold text-zinc-800">
-                    {appointment.hoursTitle}
-                  </dt>
-                  <dd className="text-right text-zinc-600">
-                    {appointment.hours}
-                    <span className="mt-0.5 block text-xs text-zinc-400">
-                      {appointment.closedDays}
-                    </span>
-                  </dd>
-                </div>
-              </dl>
-              <p className="mt-6 text-sm font-semibold text-zinc-800">
-                {appointment.bringTitle}
-              </p>
-              <p className="mt-1.5 text-pretty leading-7 text-zinc-600">
-                {appointment.bring}
-              </p>
-              <div className="mt-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+      <div className="mx-auto max-w-7xl px-4">
+        <Reveal>
+          <div className="text-center">
+            <div className="flex items-center justify-center gap-3">
+              <span aria-hidden="true" className="h-px w-8 bg-primary-300" />
+              <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-primary-400">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth={1.8}
+                  strokeWidth={2}
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="mt-0.5 h-5 w-5 shrink-0 text-amber-500"
-                  aria-hidden
+                  className="h-4 w-4"
+                  aria-hidden="true"
                 >
-                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
-                  <path d="M12 9v4m0 4h.01" />
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
                 </svg>
-                <p className="text-sm leading-6 text-amber-900">
-                  {appointment.emergency}
+                {appointment.homeEyebrow}
+              </span>
+              <span aria-hidden="true" className="h-px w-8 bg-primary-300" />
+            </div>
+
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-balance text-primary-600 sm:text-4xl lg:text-[42px]">
+              {appointment.homeTitle}
+            </h2>
+
+            <p className="mx-auto mt-3 max-w-2xl text-pretty text-base leading-7 text-zinc-600 sm:text-lg">
+              {appointment.homeSub}
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-[0.95fr_1.35fr_0.95fr]">
+          {/* Card 1: Book an Appointment */}
+          <Reveal delay={40} className="h-full">
+            <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-primary-500 to-primary-400 p-7 text-white shadow-xl shadow-primary-900/15">
+              {/* Subtle watermark calendar graphic */}
+              <svg
+                viewBox="0 0 120 120"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={5}
+                className="pointer-events-none absolute -top-3 -right-5 h-44 w-44 rotate-12 text-white/10"
+                aria-hidden="true"
+              >
+                <rect x="14" y="24" width="92" height="82" rx="14" />
+                <path d="M36 12v22M84 12v22M14 48h92" />
+                <rect x="32" y="64" width="14" height="12" rx="2" fill="currentColor" />
+                <rect x="54" y="64" width="14" height="12" rx="2" fill="currentColor" />
+                <rect x="76" y="64" width="14" height="12" rx="2" fill="currentColor" />
+              </svg>
+
+              <div className="relative">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 text-white backdrop-blur-sm">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.8}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-6 w-6"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                    <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
+                  </svg>
+                </span>
+
+                <h3 className="mt-4 text-2xl font-extrabold leading-tight">
+                  {appointment.bookCard.title}
+                </h3>
+
+                <p className="mt-2.5 text-pretty text-sm leading-6 text-primary-100/90">
+                  {appointment.bookCard.sub}
                 </p>
+              </div>
+
+              <div className="relative mt-7">
+                <Link
+                  href={`/${locale}/contact`}
+                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-white px-5 py-3 text-sm font-bold text-primary-600 shadow-md transition-all hover:-translate-y-0.5 hover:bg-primary-50"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.9}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-4.5 w-4.5 text-primary-400"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                  {appointment.bookCard.cta}
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Card 2: Chamber Schedule */}
+          <Reveal delay={100} className="h-full">
+            <div
+              id="chamber"
+              className="flex h-full scroll-mt-20 flex-col justify-between rounded-3xl border border-primary-100/90 bg-white p-6 shadow-sm sm:p-7"
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-400">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.8}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-5 w-5"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 21h18" />
+                    <path d="M5 21V7l7-4 7 4v14" />
+                    <path d="M9 10h6M12 7v6M9 21v-4a3 3 0 0 1 6 0v4" />
+                  </svg>
+                </span>
+                <h3 className="text-xl font-extrabold text-primary-600">
+                  {appointment.scheduleTitle}
+                </h3>
+              </div>
+
+              <div className="mt-5 divide-y divide-primary-100/80">
+                {appointment.chambers.map((item) => (
+                  <div
+                    key={item.name}
+                    className="flex flex-col gap-3 py-4 first:pt-2 last:pb-1 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="flex items-start gap-3">
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-400">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth={1.9}
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="h-4.5 w-4.5"
+                          aria-hidden="true"
+                        >
+                          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                          <circle cx="12" cy="10" r="3" />
+                        </svg>
+                      </span>
+                      <div>
+                        <p className="font-bold text-primary-600">
+                          {item.name}
+                        </p>
+                        <p className="mt-0.5 text-sm text-zinc-500">
+                          {item.area}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="shrink-0 pl-12 sm:pl-0 sm:text-right">
+                      <span className="inline-block rounded-full bg-primary-50 px-3 py-1 text-xs font-bold text-primary-500">
+                        {item.days}
+                      </span>
+                      <p className="mt-1.5 text-xs font-medium text-zinc-600 tabular-nums">
+                        {item.time}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Card 3: Our Location */}
+          <Reveal delay={160} className="h-full">
+            <div className="flex h-full flex-col justify-between rounded-3xl border border-primary-100/90 bg-white p-6 shadow-sm">
+              <div>
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-50 text-primary-400">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.9}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-4.5 w-4.5"
+                      aria-hidden="true"
+                    >
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </span>
+                  <h3 className="text-xl font-extrabold text-primary-600">
+                    {appointment.locationTitle}
+                  </h3>
+                </div>
+
+                {/* Map preview card */}
+                <a
+                  href={site.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${site.chamber} — ${appointment.viewMap}`}
+                  className="group relative mt-4 block h-36 overflow-hidden rounded-2xl border border-primary-100 bg-primary-50/70"
+                >
+                  <svg
+                    viewBox="0 0 320 150"
+                    className="h-full w-full transition-transform duration-500 group-hover:scale-105"
+                    aria-hidden="true"
+                  >
+                    <rect width="320" height="150" fill="#eef3f8" />
+                    {/* Subtle green park & lake patches */}
+                    <path d="M18 115c25-18 52-14 68 8l12 27H18v-35Z" fill="#dcebe4" />
+                    <path d="M210 10c32 10 66 28 96 14v32c-34 12-72-4-104-16Z" fill="#dbeafe" />
+                    {/* Street grid */}
+                    <path d="M-10 38 330 92M-10 102 330 56M72 -10 112 160M184 -10 152 160M266 -10 232 160" stroke="#ffffff" strokeWidth="7" />
+                    <path d="M18 18 302 128" stroke="#ffffff" strokeWidth="4.5" />
+                    <path d="M132 0 118 150" stroke="#cbdbeb" strokeWidth="3" />
+                  </svg>
+
+                  {/* Map pin + floating label */}
+                  <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-3">
+                    <div className="flex items-end gap-2">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-400 text-white shadow-lg ring-4 ring-white/85">
+                        <svg viewBox="0 0 24 24" fill="currentColor" className="h-4.5 w-4.5">
+                          <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+                        </svg>
+                      </span>
+                      <div className="rounded-xl bg-white/95 px-3 py-1.5 shadow-md ring-1 ring-primary-100 backdrop-blur-sm">
+                        <p className="text-xs font-bold text-primary-600">
+                          {site.chamber}
+                        </p>
+                        <p className="text-[11px] text-zinc-500">
+                          {appointment.locationArea}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+
+              <div className="mt-4">
+                <a
+                  href={site.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary-300 bg-white px-4 py-2.5 text-sm font-semibold text-primary-600 transition-all hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-white"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.9}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-4 w-4 text-primary-400 transition-colors group-hover:text-white"
+                    aria-hidden="true"
+                  >
+                    <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                    <line x1="9" x2="9" y1="3" y2="18" />
+                    <line x1="15" x2="15" y1="6" y2="21" />
+                  </svg>
+                  {appointment.viewMap}
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </a>
               </div>
             </div>
           </Reveal>
         </div>
-
-        <Reveal delay={100}>
-          <div
-            className="mt-14 scroll-mt-20 rounded-3xl border border-primary-100 bg-white/70 p-6 shadow-sm backdrop-blur sm:p-8"
-            id="chamber"
-          >
-            <div className="grid gap-10 lg:grid-cols-2">
-              <div>
-                <p className="text-sm font-semibold tracking-wide text-primary-600 uppercase">
-                  {chamber.eyebrow}
-                </p>
-                <h3 className="mt-2 text-xl font-bold text-zinc-900">
-                  {chamber.name}
-                </h3>
-                <p className="mt-1 text-zinc-600">{chamber.address}</p>
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                  <a
-                    href={site.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-glow flex h-11 flex-1 items-center justify-center rounded-full border border-primary-300 font-medium text-primary-800 transition-colors hover:border-primary hover:text-primary"
-                  >
-                    {chamber.directions}
-                  </a>
-                  <a
-                    href={site.phones[0].href}
-                    className="btn-glow flex h-11 flex-1 items-center justify-center rounded-full bg-primary font-medium text-primary-foreground transition-colors hover:bg-primary-700"
-                  >
-                    {chamber.callNow}
-                  </a>
-                </div>
-              </div>
-              <div>
-                <p className="text-sm font-semibold tracking-wide text-zinc-500 uppercase">
-                  {chamber.visitingTitle}
-                </p>
-                <table className="mt-3 w-full text-sm">
-                  <tbody>
-                    {hoursTable.map((row) => (
-                      <tr
-                        key={row.day}
-                        className="border-b border-primary-100 transition-colors duration-200 last:border-0 hover:bg-primary-50/60"
-                      >
-                        <td className="py-2.5 pl-2 font-medium text-zinc-800">
-                          {row.day}
-                        </td>
-                        <td
-                          className={`py-2.5 pr-2 text-right tabular-nums ${
-                            row.time === chamber.closed
-                              ? "text-zinc-400"
-                              : "text-zinc-700"
-                          }`}
-                        >
-                          {row.time}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

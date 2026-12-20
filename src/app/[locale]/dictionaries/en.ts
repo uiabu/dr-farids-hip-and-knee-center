@@ -96,10 +96,22 @@ const en: Dictionary = {
   },
   about: {
     eyebrow: "About the doctor",
-    title: "Dr. A.M. Farid Uddin Ahmed",
+    title: "Meet Dr. A.M. Farid Uddin Ahmed",
+    accent: "Uddin Ahmed",
+    summary:
+      "Dr. A.M. Farid Uddin Ahmed is an Associate Professor at NITOR (Pongu) Hospital, Dhaka, dedicated to orthopedic care with a focus on hip and knee conditions.",
     role: "Associate Professor, Orthopaedics — NITOR (Pongu) Hospital",
     bio: "Dr. A.M. Farid Uddin Ahmed is an Associate Professor in the Department of Orthopaedics at the National Institute of Traumatology & Orthopaedic Rehabilitation — NITOR (Pongu Hospital), Dhaka. He regularly treats hip and knee joint replacement, arthroscopy, arthritis, trauma and fracture cases, among other bone and joint problems. His guiding principle: get the diagnosis right first, on the basis of history and investigations, and only then choose the treatment with the lowest risk.",
     degreesLine: "MBBS · FCPS (Surgery) · MS (Ortho)",
+    degreesBadge: "MBBS, FCPS (Surgery), MS (Orthopaedics)",
+    readMore: "Read More",
+    showLess: "Show Less",
+    stats: [
+      { value: "15+", label: "Years of Experience" },
+      { value: "3", label: "Professional Qualifications" },
+      { value: "10K+", label: "Patient Consultations" },
+    ],
+    connectLabel: "Connect with Dr. Farid",
     positions: [
       {
         strong: "Associate Professor, Orthopaedics",
@@ -115,7 +127,60 @@ const en: Dictionary = {
       },
     ],
   },
+  treatedPatients: {
+    eyebrow: "TREATMENT RESULTS",
+    title: "Our Treated Patients",
+    accent: "Patients",
+    sub: "Explore selected patient cases and treatment journeys through authentic medical imaging.",
+    beforeLabel: "Before",
+    afterLabel: "After",
+    sliderAria: "Before and after comparison",
+    cta: "Explore More Cases",
+    cases: {
+      totalKnee: { title: "Total Knee Replacement" },
+      totalHip: { title: "Total Hip Replacement" },
+      revisionKnee: { title: "Revision Knee Replacement" },
+      aclReconstruction: { title: "ACL Reconstruction" },
+      kneeArthroscopy: { title: "Knee Arthroscopy" },
+      complexReconstruction: { title: "Complex Joint Reconstruction" },
+    },
+  },
   services: {
+    eyebrow: "OUR SERVICES",
+    title: "Specialized Orthopedic Care",
+    accent: "Orthopedic Care",
+    sub: "Explore treatments and care for your hip, knee and joint conditions.",
+    cards: [
+      {
+        title: "Knee Replacement",
+        desc: "Knee joint replacement and related care.",
+        slug: "knee-replacement",
+      },
+      {
+        title: "Hip Replacement",
+        desc: "Hip joint replacement and related care.",
+        slug: "hip-replacement",
+      },
+      {
+        title: "Arthroscopy",
+        desc: "Minimally invasive joint surgery.",
+        slug: "keyhole-surgery",
+      },
+      {
+        title: "Sports Injuries",
+        desc: "ACL, meniscus and sports-related injuries.",
+        slug: "ligament-meniscus-injury",
+      },
+      {
+        title: "Fracture & Trauma",
+        desc: "Bone fractures and orthopedic injuries.",
+        slug: "fracture-care",
+      },
+    ],
+    helpCard: {
+      title: "Not sure where the problem is?",
+      sub: "Talk to us directly",
+    },
     groups: [
       {
         title: "Joint Replacement",
@@ -223,9 +288,38 @@ const en: Dictionary = {
     ],
   },
   journey: {
-    eyebrow: "Your treatment journey",
-    title: "From one call to recovery — five simple steps",
-    sub: "Our goal is to keep the whole process simple.",
+    eyebrow: "YOUR TREATMENT JOURNEY",
+    title: "From First Visit to Better Movement.",
+    accent: "Better Movement.",
+    sub: "A guided treatment experience, with the right care at every step.",
+    cta: "Book Your Appointment",
+    items: {
+      book: {
+        number: "01",
+        title: "Book Appointment",
+        desc: "Schedule your visit.",
+      },
+      consultation: {
+        number: "02",
+        title: "Consultation",
+        desc: "Medical history and physical examination.",
+      },
+      diagnosis: {
+        number: "03",
+        title: "Diagnosis",
+        desc: "X-ray or MRI, when needed.",
+      },
+      plan: {
+        number: "04",
+        title: "Treatment Plan",
+        desc: "Personalized care for your condition.",
+      },
+      recovery: {
+        number: "05",
+        title: "Recovery",
+        desc: "Follow-up and mobility guidance.",
+      },
+    },
     steps: [
       {
         title: "Call for a serial",
@@ -272,8 +366,32 @@ const en: Dictionary = {
     ],
   },
   testimonials: {
-    eyebrow: "Patient words",
-    title: "What patients and families say",
+    eyebrow: "PATIENT STORIES",
+    title: "What Patients & Families Say",
+    accent: "Patients & Families",
+    sub: "Real experiences from patients who trusted our care.",
+    reviewCta: "Review us on Google",
+    moreReviews: "Read more 150 Google review",
+    items: {
+      juniadur: {
+        quote:
+          "Dr. Farid is an excellent doctor and a great humanitarian. He looks after his patients with personal care.",
+        name: "Juniadur Rahman",
+        role: "Patient",
+      },
+      shafiur: {
+        quote:
+          "I have known him for about 10 years. He is a good surgeon and always supportive of his patients.",
+        name: "Shafiur Rahman",
+        role: "Long-term Patient",
+      },
+      saiful: {
+        quote:
+          "He treated my father and gave our whole family confidence.",
+        name: "Saiful Islam",
+        role: "Patient's Family",
+      },
+    },
     quotes: [
       "After my mother's knee replacement she now walks without a stick. The doctor explains everything patiently.",
       "Long-standing knee pain — I am much better now without surgery, and can stand in prayer again.",
@@ -282,31 +400,32 @@ const en: Dictionary = {
   },
   faq: {
     eyebrow: "FAQ",
-    title: "Questions patients often ask",
+    title: "Conditions we treat with excellent care",
+    imageAlt: "Posterior skeletal anatomy highlighting the spine, shoulders, hips and knees",
     items: [
       {
-        q: "Where does he see patients?",
-        a: "Hip & Knee Center BD, 167/B Green Road, Dhanmondi, Dhaka. Saturday, Sunday, Tuesday and Wednesday, 7:00 PM to 10:00 PM.",
+        q: "Back, Neck & Shoulder Pain",
+        a: "Accurate diagnosis and modern non-surgical or surgical care for lower back pain, sciatica, cervical spondylosis, frozen shoulder and rotator cuff injuries.",
       },
       {
-        q: "How do I book a serial?",
-        a: "Call 01686-640449.",
+        q: "Hip and Knee Pain",
+        a: "Comprehensive care for osteoarthritis, ligament and meniscus tears, joint swelling, arthroscopy, and total hip or knee replacement surgery.",
       },
       {
-        q: "What should I bring to my first visit?",
-        a: "Previous X-ray, MRI, CT scan or blood test reports, old prescriptions, and a list of the medicines you take now.",
+        q: "How do I book my appointment?",
+        a: "Call 01686-640449 directly or submit a request via the Contact page to book a slot on Saturday, Sunday, Tuesday or Wednesday between 7:00 PM and 10:00 PM.",
       },
       {
-        q: "Which problems does he treat?",
-        a: "Knee and hip pain, arthritis, ligament injuries, fractures and trauma, joint replacement and other orthopaedic surgery problems.",
+        q: "What should I bring for my first visit?",
+        a: "Please bring previous X-rays, MRI, CT scan or blood test reports, old prescriptions, and a list of the medicines you are currently taking.",
       },
       {
-        q: "Does every patient need surgery?",
-        a: "No. Most patients improve with medicine, exercise and physiotherapy. Surgery is advised only when it is truly needed.",
+        q: "Can I cancel or reschedule my appointment?",
+        a: "Yes. Simply call our serial hotline (01686-640449) ahead of your visit to reschedule to another chamber day or cancel your booking.",
       },
       {
-        q: "What should I do first if I suspect a broken bone?",
-        a: "Do not massage or pull the injured limb. Keep it still, press on any bleeding, and go to a hospital quickly for an X-ray.",
+        q: "Do I need a referral to visit?",
+        a: "No referral is required. You can book directly for any hip, knee, joint, sports injury, or fracture consultation.",
       },
     ],
   },
@@ -314,6 +433,33 @@ const en: Dictionary = {
     eyebrow: "Appointment",
     title: "The fastest way to a serial — one call",
     sub: "Call any of the numbers below to confirm a serial on a day that suits you.",
+    homeEyebrow: "APPOINTMENT, CHAMBER & LOCATION",
+    homeTitle: "Book Appointment, Visit Chamber & Find Us",
+    homeSub:
+      "Schedule your consultation, check chamber details and get our location easily.",
+    bookCard: {
+      title: "Book an Appointment",
+      sub: "Schedule your visit with Dr. Farid at your preferred chamber.",
+      cta: "Book Appointment",
+    },
+    scheduleTitle: "Chamber Schedule",
+    chambers: [
+      {
+        name: "NITOR (Pongu) Hospital",
+        area: "Sher-e-Bangla Nagar, Dhaka",
+        days: "Sun – Thu",
+        time: "8:00 AM – 2:00 PM",
+      },
+      {
+        name: "Hip & Knee Center BD",
+        area: "167/B Green Road, Dhanmondi, Dhaka",
+        days: "Sat, Sun, Tue & Wed",
+        time: "7:00 PM – 10:00 PM",
+      },
+    ],
+    locationTitle: "Our Location",
+    locationArea: "Dhanmondi, Dhaka",
+    viewMap: "View on Google Maps",
     phonesLabel: "Mobile (serial)",
     hoursTitle: "Visiting hours",
     hours: "Sat, Sun, Tue & Wed · 7:00 PM – 10:00 PM",
@@ -344,10 +490,37 @@ const en: Dictionary = {
     { day: "Friday", time: "Closed" },
   ],
   videos: {
-    eyebrow: "Videos",
-    title: "Watch and learn",
-    sub: "Search YouTube for easy explanations of knee and hip problems, treatment options and post-surgery care.",
-    cta: "Watch on YouTube",
+    eyebrow: "VIDEOS & SHORTS",
+    title: "Watch Our Videos",
+    accent: "Videos",
+    sub: "Educational videos, treatment insights and patient stories.",
+    cta: "Explore More Videos",
+    prevLabel: "Previous videos",
+    nextLabel: "Next videos",
+    shortsBadge: "Shorts",
+    author: "Dr. Farid Uddin Ahmed",
+    items: {
+      kneeOsteoarthritis: {
+        title: "Knee Osteoarthritis: Symptoms & Treatment",
+        meta: "24K views",
+      },
+      kneeArthroscopy: {
+        title: "Knee Arthroscopy: When and Why?",
+        meta: "16K views",
+      },
+      aclInjuryShort: {
+        title: "What is ACL Injury?",
+        meta: "Shorts • 85K views",
+      },
+      rehabTipsShort: {
+        title: "Post-Surgery Rehab Tips",
+        meta: "Shorts • 62K views",
+      },
+      totalHipReplacement: {
+        title: "Total Hip Replacement: What You Should Know",
+        meta: "19K views",
+      },
+    },
   },
   serialForm: {
     eyebrow: "Serial request",
@@ -431,6 +604,18 @@ const en: Dictionary = {
     sub: "Practical, plain-language guidance for joint pain, surgery preparation and staying well.",
     readMore: "Read more",
     related: "More advice",
+    home: {
+      eyebrow: "HEALTH TIPS BLOG",
+      title: "Orthopedic Health & Patient Education",
+      accent: "& Patient Education",
+      sub: "Expert tips, treatment guides and practical advice for a healthier, more active life.",
+      allCta: "All Articles",
+      categories: {
+        surgeryPrep: "SURGERY PREP",
+        fracture: "FRACTURE",
+        practicalTips: "PRACTICAL TIPS",
+      },
+    },
   },
   contact: {
     meta: {
