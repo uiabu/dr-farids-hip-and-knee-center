@@ -129,13 +129,27 @@ const en: Dictionary = {
   },
   treatedPatients: {
     eyebrow: "TREATMENT RESULTS",
-    title: "Our Treated Patients",
-    accent: "Patients",
-    sub: "Explore selected patient cases and treatment journeys through authentic medical imaging.",
+    title: "Before & After",
+    accent: "After",
+    sub: "Drag the slider left or right to compare pre-treatment and post-treatment imaging of selected patient cases.",
     beforeLabel: "Before",
     afterLabel: "After",
+    illustrativeLabel: "Illustrative diagram",
     sliderAria: "Before and after comparison",
-    cta: "Explore More Cases",
+    cta: "View All Before & After",
+    page: {
+      meta: {
+        title: "Before & After | Dr. Farid's Hip & Knee Center",
+        description:
+          "Compare before and after orthopedic imaging for knee replacement, hip replacement, arthroscopy, ACL reconstruction and complex joint surgery.",
+      },
+      title: "Before & After",
+      breadcrumbAria: "Breadcrumb",
+      breadcrumbHome: "Home",
+      breadcrumbCurrent: "Before & After",
+      sub: "Drag the slider on any case left or right to compare pre-operative and post-operative results.",
+      bookCta: "Book an Appointment",
+    },
     cases: {
       totalKnee: { title: "Total Knee Replacement" },
       totalHip: { title: "Total Hip Replacement" },
