@@ -92,7 +92,7 @@ const en: Dictionary = {
       { label: "Ankle & foot", hint: "Sprains, heel pain" },
       { label: "Lower back", hint: "Pain, sciatica" },
     ],
-    unsure: "Not sure where the problem is? Talk to us directly",
+    unsure: "Not sure what's wrong? Talk to us directly",
   },
   about: {
     eyebrow: "About the doctor",
@@ -191,7 +191,7 @@ const en: Dictionary = {
       },
     ],
     helpCard: {
-      title: "Not sure where the problem is?",
+      title: "Not sure what's wrong?",
       sub: "Talk to us directly",
     },
     groups: [
@@ -414,31 +414,49 @@ const en: Dictionary = {
   faq: {
     eyebrow: "FAQ",
     title: "Conditions we treat with excellent care",
-    imageAlt: "Posterior skeletal anatomy highlighting the spine, shoulders, hips and knees",
+    tipLabel: "Helpful Tip",
     items: [
       {
+        category: "Spine & Joint Care",
         q: "Back, Neck & Shoulder Pain",
         a: "Accurate diagnosis and modern non-surgical or surgical care for lower back pain, sciatica, cervical spondylosis, frozen shoulder and rotator cuff injuries.",
+        tip: "Most patients improve with accurate diagnosis, medicine and physiotherapy — surgery is recommended only when truly needed.",
+        imageAlt: "Precision orthopedic treatment in the operating suite",
       },
       {
+        category: "Hip & Knee Specialty",
         q: "Hip and Knee Pain",
         a: "Comprehensive care for osteoarthritis, ligament and meniscus tears, joint swelling, arthroscopy, and total hip or knee replacement surgery.",
+        tip: "Every treatment plan starts with a detailed history, physical exam, and targeted X-ray or MRI review when needed.",
+        imageAlt: "Specialist reviewing knee X-ray imaging",
       },
       {
+        category: "Booking & Schedule",
         q: "How do I book my appointment?",
         a: "Call 01686-640449 directly or submit a request via the Contact page to book a slot on Saturday, Sunday, Tuesday or Wednesday between 7:00 PM and 10:00 PM.",
+        tip: "Chamber hours are Sat, Sun, Tue & Wed from 7:00 PM to 10:00 PM at 167/B Green Road, Dhanmondi.",
+        imageAlt: "Appointment scheduling calendar for Dr. Farid's Hip & Knee Center",
       },
       {
+        category: "First Visit Prep",
         q: "What should I bring for my first visit?",
         a: "Please bring previous X-rays, MRI, CT scan or blood test reports, old prescriptions, and a list of the medicines you are currently taking.",
+        tip: "Bringing prior X-rays, scans and your current medicine list helps avoid unnecessary repeat tests.",
+        imageAlt: "Dr. Farid reviewing medical history during patient consultation",
       },
       {
+        category: "Flexible Visits",
         q: "Can I cancel or reschedule my appointment?",
         a: "Yes. Simply call our serial hotline (01686-640449) ahead of your visit to reschedule to another chamber day or cancel your booking.",
+        tip: "Call 01686-640449 ahead of your visit day so our desk can shift your serial to a convenient evening.",
+        imageAlt: "Follow-up and mobility guidance with Dr. Farid",
       },
       {
+        category: "Direct Consultation",
         q: "Do I need a referral to visit?",
         a: "No referral is required. You can book directly for any hip, knee, joint, sports injury, or fracture consultation.",
+        tip: "You can book directly with Dr. A.M. Farid Uddin Ahmed without needing a referral letter.",
+        imageAlt: "Dr. A.M. Farid Uddin Ahmed",
       },
     ],
   },
@@ -503,37 +521,74 @@ const en: Dictionary = {
     { day: "Friday", time: "Closed" },
   ],
   videos: {
-    eyebrow: "VIDEOS & SHORTS",
-    title: "Watch Our Videos",
-    accent: "Videos",
-    sub: "Educational videos, treatment insights and patient stories.",
-    cta: "Explore More Videos",
+    channelName: "Dr. A.M. Farid Uddin Ahmed",
+    channelSub: "Orthopedic Health, Treatment & Patient Education.",
+    tabs: {
+      video: "Video",
+      short: "Shorts",
+    },
+    categories: {
+      all: "All",
+      kneeReplacement: "Knee Replacement",
+      hipReplacement: "Hip Replacement",
+      arthroscopy: "Arthroscopy",
+      sportsInjuries: "Sports Injuries",
+      fractureTrauma: "Fracture & Trauma",
+    },
     prevLabel: "Previous videos",
     nextLabel: "Next videos",
-    closeLabel: "Close video player",
+    closeLabel: "Close video",
     watchOnYoutube: "Watch on YouTube",
-    shortsBadge: "Shorts",
-    author: "Dr. Farid Uddin Ahmed",
+    placeholderBadge: "Placeholder",
+    placeholderNote: "Awaiting real YouTube video ID",
     items: {
-      kneeOsteoarthritis: {
-        title: "Knee Osteoarthritis: Symptoms & Treatment",
-        meta: "24K views",
+      osteoarthritisTalk: {
+        title: "My Talk on Osteoarthritis",
       },
-      kneeArthroscopy: {
-        title: "Knee Arthroscopy: When and Why?",
-        meta: "16K views",
+      implantRemovalThr: {
+        title: "Removal of Implant then Successful Non-Cemented THR Surgery",
       },
-      aclInjuryShort: {
-        title: "What is ACL Injury?",
-        meta: "Shorts • 85K views",
+      thrTenYearFollowup: {
+        title: "Followup After 10 Years of Successful Total Hip Replacement",
       },
-      rehabTipsShort: {
-        title: "Post-Surgery Rehab Tips",
-        meta: "Shorts • 62K views",
+      fourYearTkrResult: {
+        title: "4 Years Old Successful TKR Result",
       },
-      totalHipReplacement: {
-        title: "Total Hip Replacement: What You Should Know",
-        meta: "19K views",
+      successfulThrShort: {
+        title: "Successful Total Hip Replacement",
+      },
+      bilateralThrShort: {
+        title: "Successful Bilateral Total Hip Replacement",
+      },
+      nonCementedThrShort: {
+        title: "Successful Non-Cemented Total Hip Replacement",
+      },
+      tkrThreeMonthShort: {
+        title: "Bilateral Total Knee Replacement 3-Month Walking Follow-Up",
+      },
+      tkrDayFourteenShort: {
+        title: "Total Knee Replacement Day 14 Recovery",
+      },
+      tkrSuccessShort: {
+        title: "Successful Total Knee Replacement",
+      },
+      arthroscopyPlaceholderVideo: {
+        title: "Arthroscopy Video (Placeholder)",
+      },
+      sportsPlaceholderVideo: {
+        title: "Sports Injuries Video (Placeholder)",
+      },
+      fracturePlaceholderVideo: {
+        title: "Fracture & Trauma Video (Placeholder)",
+      },
+      arthroscopyPlaceholderShort: {
+        title: "Arthroscopy Shorts (Placeholder)",
+      },
+      sportsPlaceholderShort: {
+        title: "Sports Injuries Shorts (Placeholder)",
+      },
+      fracturePlaceholderShort: {
+        title: "Fracture & Trauma Shorts (Placeholder)",
       },
     },
   },

@@ -5,6 +5,13 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "i.ytimg.com",
+        pathname: "/vi/**",
+      },
+    ],
     localPatterns: [
       // Hero background: any query string allowed for ?v=N cache-busting
       // when the file is replaced. Bump the version in hero.tsx only.

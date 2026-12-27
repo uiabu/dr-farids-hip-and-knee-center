@@ -1,7 +1,10 @@
+"use client";
+
+import { useRef } from "react";
 import Image from "next/image";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import { journeySteps, type JourneyStepKey } from "@/lib/journey-steps";
-import DrawLine from "./draw-line";
 import Reveal from "./reveal";
 
 function JourneyStepIllustration({ stepKey }: { stepKey: JourneyStepKey }) {
@@ -112,6 +115,11 @@ function JourneyStepIllustration({ stepKey }: { stepKey: JourneyStepKey }) {
 
 export default function TreatmentJourney({ dict }: { dict: Dictionary }) {
   const { journey } = dict;
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(timelineRef, { once: true, amount: 0.15 });
+  const prefersReducedMotion = useReducedMotion();
+  const shouldReveal = Boolean(prefersReducedMotion || isInView);
+
   const accentAt = journey.accent ? journey.title.indexOf(journey.accent) : -1;
   const hasAccent = accentAt > -1;
   const beforeAccent = hasAccent
@@ -160,50 +168,106 @@ export default function TreatmentJourney({ dict }: { dict: Dictionary }) {
           </div>
         </Reveal>
 
-        <div className="relative mt-12">
+        <div ref={timelineRef} className="relative mt-12">
           {/* Horizontal connecting line behind the circular step visuals */}
-          <DrawLine className="absolute top-[76px] right-[10%] left-[10%] hidden h-px bg-gradient-to-r from-primary-100 via-primary-200 to-primary-100 lg:block" />
+          <motion.div
+            aria-hidden="true"
+            className="absolute top-[76px] right-[10%] left-[10%] hidden h-px bg-gradient-to-r from-primary-100 via-primary-200 to-primary-100 lg:block"
+            style={{ transformOrigin: "left center" }}
+            initial={prefersReducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
+            animate={{ scaleX: shouldReveal ? 1 : 0 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 1.5, ease: "easeInOut" }
+            }
+          />
 
           <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
             {journeySteps.map((config, index) => {
               const step = journey.items[config.key];
               const isLast = index === journeySteps.length - 1;
               return (
-                <Reveal key={config.key} delay={index * 90}>
-                  <li className="group relative flex flex-col items-center text-center">
-                    {!isLast && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute top-[76px] -right-2.5 z-10 hidden h-3 w-3 translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-primary-200 bg-white lg:block"
+                <li
+                  key={config.key}
+                  className="group relative flex flex-col items-center text-center"
+                >
+                  {!isLast && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-[76px] -right-2.5 z-10 hidden h-3 w-3 translate-x-1/2 -translate-y-1/2 lg:block"
+                    >
+                      <motion.span
+                        className="block h-full w-full rounded-full border-2 border-primary-200 bg-white"
+                        initial={
+                          prefersReducedMotion
+                            ? { opacity: 1, scale: 1 }
+                            : { opacity: 0, scale: 0.7 }
+                        }
+                        animate={
+                          shouldReveal
+                            ? { opacity: 1, scale: 1 }
+                            : { opacity: 0, scale: 0.7 }
+                        }
+                        transition={
+                          prefersReducedMotion
+                            ? { duration: 0 }
+                            : {
+                                duration: 0.25,
+                                ease: "easeOut",
+                                delay: 0.45 + index * 0.27,
+                              }
+                        }
                       />
-                    )}
-
-                    <div className="relative z-[1] h-36 w-36 overflow-hidden rounded-full border-4 border-white bg-primary-50 shadow-lg shadow-primary-900/10 ring-1 ring-primary-100 transition-transform duration-300 group-hover:scale-105 sm:h-[152px] sm:w-[152px]">
-                      {config.image ? (
-                        <Image
-                          src={config.image}
-                          alt={step.title}
-                          fill
-                          sizes="160px"
-                          className="object-cover"
-                        />
-                      ) : (
-                        <JourneyStepIllustration stepKey={config.key} />
-                      )}
-                    </div>
-
-                    <span className="relative z-10 -mt-3.5 inline-flex items-center justify-center rounded-full border-2 border-white bg-primary-50 px-3.5 py-0.5 text-xs font-extrabold tracking-wider text-primary-400 shadow-sm transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
-                      {step.number}
                     </span>
+                  )}
 
-                    <h3 className="mt-3 text-base font-bold text-primary-600 transition-colors group-hover:text-primary-400 sm:text-[17px]">
-                      {step.title}
-                    </h3>
-                    <p className="mt-1 max-w-[14rem] text-pretty text-sm leading-5 text-zinc-600">
-                      {step.desc}
-                    </p>
-                  </li>
-                </Reveal>
+                  <motion.div
+                    className="relative z-[1] h-36 w-36 overflow-hidden rounded-full border-4 border-white bg-primary-50 shadow-lg shadow-primary-900/10 ring-1 ring-primary-100 sm:h-[152px] sm:w-[152px]"
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 1, scale: 1 }
+                        : { opacity: 0, scale: 0.85 }
+                    }
+                    animate={
+                      shouldReveal
+                        ? { opacity: 1, scale: 1 }
+                        : { opacity: 0, scale: 0.85 }
+                    }
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : {
+                            duration: 0.6,
+                            ease: "easeOut",
+                            delay: 0.15 + index * 0.2,
+                          }
+                    }
+                  >
+                    {config.image ? (
+                      <Image
+                        src={config.image}
+                        alt={step.title}
+                        fill
+                        sizes="160px"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <JourneyStepIllustration stepKey={config.key} />
+                    )}
+                  </motion.div>
+
+                  <span className="relative z-10 -mt-3.5 inline-flex items-center justify-center rounded-full border-2 border-white bg-primary-50 px-3.5 py-0.5 text-xs font-extrabold tracking-wider text-primary-400 shadow-sm transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+                    {step.number}
+                  </span>
+
+                  <h3 className="mt-3 text-base font-bold text-primary-600 transition-colors group-hover:text-primary-400 sm:text-[17px]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-1 max-w-[14rem] text-pretty text-sm leading-5 text-zinc-600">
+                    {step.desc}
+                  </p>
+                </li>
               );
             })}
           </ol>

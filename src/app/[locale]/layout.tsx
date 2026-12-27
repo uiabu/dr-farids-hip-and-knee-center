@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hind_Siliguri, Sora } from "next/font/google";
+import { Hind_Siliguri, Inter, Sora } from "next/font/google";
 import BackToTop from "@/components/back-to-top";
 import CallBar from "@/components/call-bar";
 import SiteFooter from "@/components/site-footer";
@@ -14,6 +14,11 @@ import {
 
 const sora = Sora({
   variable: "--font-sora",
+  subsets: ["latin"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -58,7 +63,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={active}
-      className={`${sora.variable} ${hindSiliguri.variable} h-full scroll-smooth antialiased`}
+      className={`${sora.variable} ${inter.variable} ${hindSiliguri.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <SiteHeader dict={dict} locale={active} />

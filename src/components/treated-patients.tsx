@@ -31,7 +31,7 @@ export default function TreatedPatients({
       {/* Soft sky-blue upper band with subtle curved wave transition into white */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[72%] bg-[#ecf5fb]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[72%] bg-primary-50/80"
       >
         <svg
           viewBox="0 0 1440 160"

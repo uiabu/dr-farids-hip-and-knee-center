@@ -247,10 +247,10 @@ export default function Appointment({
                     className="h-full w-full transition-transform duration-500 group-hover:scale-105"
                     aria-hidden="true"
                   >
-                    <rect width="320" height="150" fill="#eef3f8" />
-                    {/* Subtle green park & lake patches */}
-                    <path d="M18 115c25-18 52-14 68 8l12 27H18v-35Z" fill="#dcebe4" />
-                    <path d="M210 10c32 10 66 28 96 14v32c-34 12-72-4-104-16Z" fill="#dbeafe" />
+                    <rect width="320" height="150" fill="#edf2f7" />
+                    {/* Subtle brand-tinted map zones */}
+                    <path d="M18 115c25-18 52-14 68 8l12 27H18v-35Z" fill="#e1ebf5" />
+                    <path d="M210 10c32 10 66 28 96 14v32c-34 12-72-4-104-16Z" fill="#cbdbeb" />
                     {/* Street grid */}
                     <path d="M-10 38 330 92M-10 102 330 56M72 -10 112 160M184 -10 152 160M266 -10 232 160" stroke="#ffffff" strokeWidth="7" />
                     <path d="M18 18 302 128" stroke="#ffffff" strokeWidth="4.5" />
