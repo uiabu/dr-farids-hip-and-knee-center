@@ -8,6 +8,7 @@ const en: Dictionary = {
   },
   brand: "Dr. Farid's Hip & Knee Center",
   nav: {
+    home: "Home",
     about: "About",
     services: "Services",
     videos: "Videos",

@@ -6,6 +6,7 @@ const bn = {
   },
   brand: "ডা. ফারিদ'স হিপ অ্যান্ড নি সেন্টার",
   nav: {
+    home: "হোম",
     about: "পরিচিতি",
     services: "সেবা",
     videos: "ভিডিও",

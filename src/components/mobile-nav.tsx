@@ -86,6 +86,9 @@ export default function MobileNav({
               : "-translate-y-2 scale-[0.98] opacity-0"
           }`}
         >
+          <Link href={`/${locale}`} onClick={close} className={linkClass}>
+            {dict.nav.home}
+          </Link>
           <Link href={`/${locale}/about`} onClick={close} className={linkClass}>
             {dict.nav.about}
           </Link>
