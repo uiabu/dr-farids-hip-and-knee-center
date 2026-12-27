@@ -28,11 +28,11 @@ const serviceCardIcons = [
     />
     <path
       d="M15.5 23.5c2.5 1.8 14.5 1.8 17 0"
-      stroke="#14b8a6"
+      stroke="#4185c8"
       strokeWidth={3.2}
       strokeLinecap="round"
     />
-    <ellipse cx="24" cy="24" rx="4.5" ry="2.2" fill="#99f6e4" stroke="#0d9488" strokeWidth={1.6} />
+    <ellipse cx="24" cy="24" rx="4.5" ry="2.2" fill="#cbdbeb" stroke="#2c6196" strokeWidth={1.6} />
   </svg>,
 
   // Hip Replacement — pelvic bone with highlighted ball-and-socket hip joints
@@ -50,8 +50,8 @@ const serviceCardIcons = [
       strokeLinecap="round"
       strokeLinejoin="round"
     />
-    <circle cx="15" cy="27.5" r="3" fill="#99f6e4" stroke="#0d9488" strokeWidth={1.8} />
-    <circle cx="33" cy="27.5" r="3" fill="#99f6e4" stroke="#0d9488" strokeWidth={1.8} />
+    <circle cx="15" cy="27.5" r="3" fill="#cbdbeb" stroke="#2c6196" strokeWidth={1.8} />
+    <circle cx="33" cy="27.5" r="3" fill="#cbdbeb" stroke="#2c6196" strokeWidth={1.8} />
     <path
       d="M12.5 29.8 10 38m5-8.2 1.2 8.2M35.5 29.8 38 38m-5-8.2-1.2 8.2"
       stroke="currentColor"
@@ -89,7 +89,7 @@ const serviceCardIcons = [
       strokeWidth={1.6}
       strokeLinecap="round"
     />
-    <path d="M18.5 19h5" stroke="#14b8a6" strokeWidth={2.4} strokeLinecap="round" />
+    <path d="M18.5 19h5" stroke="#4185c8" strokeWidth={2.4} strokeLinecap="round" />
     <path
       d="M27.5 24.5 39 36"
       stroke="currentColor"
@@ -98,7 +98,7 @@ const serviceCardIcons = [
     />
     <path
       d="M36.5 33.5 41 38l-2 2-4.5-4.5"
-      fill="#99f6e4"
+      fill="#cbdbeb"
       stroke="currentColor"
       strokeWidth={1.8}
       strokeLinejoin="round"
@@ -135,10 +135,10 @@ const serviceCardIcons = [
       strokeLinecap="round"
       strokeLinejoin="round"
     />
-    <circle cx="28.5" cy="30.5" r="3.2" fill="#99f6e4" stroke="#0d9488" strokeWidth={1.8} />
+    <circle cx="28.5" cy="30.5" r="3.2" fill="#cbdbeb" stroke="#2c6196" strokeWidth={1.8} />
     <path
       d="M8 20h5M6 25h6M9 30h4"
-      stroke="#14b8a6"
+      stroke="#4185c8"
       strokeWidth={1.8}
       strokeLinecap="round"
     />
@@ -166,7 +166,7 @@ const serviceCardIcons = [
     />
     <path
       d="m16 14 2.5 4M11 19l4 1.5M32 34l-2.5-4M37 29l-4-1.5"
-      stroke="#14b8a6"
+      stroke="#4185c8"
       strokeWidth={2}
       strokeLinecap="round"
     />
