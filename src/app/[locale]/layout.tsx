@@ -41,7 +41,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const active = hasLocale(locale) ? locale : defaultLocale;
   const dict = getDictionary(active);
-  const ogImage = `${site.url}/opengraph-image.png`;
+  const ogImage = `${site.url}/opengraph-image.jpg`;
   return {
     metadataBase: new URL(site.url),
     title: dict.meta.title,
@@ -70,6 +70,7 @@ export async function generateMetadata({
           url: ogImage,
           width: 1200,
           height: 675,
+          type: "image/jpeg",
           alt: dict.meta.title,
         },
       ],
