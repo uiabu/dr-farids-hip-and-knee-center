@@ -4,6 +4,7 @@ import BackToTop from "@/components/back-to-top";
 import CallBar from "@/components/call-bar";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import { site } from "@/lib/site";
 import "../globals.css";
 import {
   defaultLocale,
@@ -40,12 +41,45 @@ export async function generateMetadata({
   const { locale } = await params;
   const active = hasLocale(locale) ? locale : defaultLocale;
   const dict = getDictionary(active);
+  const ogImage = `${site.url}/opengraph-image.jpg`;
   return {
+    metadataBase: new URL(site.url),
     title: dict.meta.title,
     description: dict.meta.description,
     alternates: {
       canonical: `/${active}`,
       languages: { bn: "/bn", en: "/en" },
+    },
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/favicon.png", type: "image/png", sizes: "192x192" },
+      ],
+      shortcut: "/favicon.ico",
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    },
+    openGraph: {
+      type: "website",
+      url: `${site.url}/${active}`,
+      siteName: dict.brand,
+      title: dict.meta.title,
+      description: dict.meta.description,
+      locale: active === "bn" ? "bn_BD" : "en_US",
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 675,
+          type: "image/jpeg",
+          alt: dict.meta.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: dict.meta.title,
+      description: dict.meta.description,
+      images: [ogImage],
     },
   };
 }

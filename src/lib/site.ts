@@ -1,4 +1,9 @@
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://dr-farid.vercel.app"
+).replace(/\/+$/, "");
+
 export const site = {
+  url: SITE_URL,
   name: "Dr. Farid's Hip & Knee Center",
   copyrightYear: "2026",
   doctor: "Dr. A.M. Farid Uddin Ahmed",

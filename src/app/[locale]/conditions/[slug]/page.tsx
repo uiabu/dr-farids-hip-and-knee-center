@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCondition, conditionSlugs } from "@/lib/conditions";
+import { getConditionVisual } from "@/lib/condition-visuals";
 import { site } from "@/lib/site";
 import { getDictionary, hasLocale, locales } from "../../dictionaries";
 
@@ -21,6 +22,7 @@ export async function generateMetadata({
   const active = hasLocale(locale) ? locale : "bn";
   const detail = getCondition(active, slug);
   if (!detail) return {};
+  const visual = getConditionVisual(slug);
   return {
     title: `${detail.title} | ${site.name}`,
     description: detail.intro,
@@ -30,6 +32,9 @@ export async function generateMetadata({
         bn: `/bn/conditions/${slug}`,
         en: `/en/conditions/${slug}`,
       },
+    },
+    openGraph: {
+      images: [{ url: visual.src }],
     },
   };
 }
@@ -45,6 +50,7 @@ export default async function ConditionPage({
   if (!detail) notFound();
 
   const dict = getDictionary(locale);
+  const visual = getConditionVisual(slug);
   const group = dict.services.groups.find((candidate) =>
     candidate.items.some((item) => item.slug === slug),
   );
@@ -74,7 +80,33 @@ export default async function ConditionPage({
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
           <article>
-            <h1 className="text-3xl font-bold tracking-tight text-primary">
+            <div
+              className={`relative aspect-[16/9] w-full overflow-hidden rounded-3xl border border-primary-100 shadow-sm shadow-primary-900/5 ${visual.backdropClass}`}
+            >
+              <Image
+                src={visual.src}
+                alt={detail.title}
+                fill
+                priority
+                sizes="(min-width: 1024px) 60vw, 100vw"
+                className={
+                  visual.fit === "contain"
+                    ? "object-contain p-4 sm:p-6"
+                    : `object-cover ${visual.objectPosition ?? "object-center"}`
+                }
+              />
+              {group ? (
+                <span className="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold tracking-wide text-primary shadow-sm backdrop-blur-xs">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-primary-300"
+                  />
+                  {group.title}
+                </span>
+              ) : null}
+            </div>
+
+            <h1 className="mt-8 text-3xl font-bold tracking-tight text-primary">
               {detail.title}
             </h1>
             <p className="mt-4 text-lg leading-8 text-zinc-600">
@@ -121,11 +153,11 @@ export default async function ConditionPage({
             <div className="rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5">
               <div className="flex items-center gap-4">
                 <Image
-                  src="/doctor.jpg"
+                  src="/images/home/doctor.png"
                   alt={dict.hero.name}
                   width={112}
                   height={112}
-                  className="h-16 w-16 rounded-full border-4 border-primary-100 object-cover"
+                  className="h-16 w-16 shrink-0 rounded-full border-4 border-primary-100 bg-primary-50 object-cover object-top"
                 />
                 <div>
                   <p className="font-bold text-primary">{dict.hero.name}</p>

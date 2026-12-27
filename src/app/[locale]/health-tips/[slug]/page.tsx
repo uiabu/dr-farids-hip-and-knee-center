@@ -132,11 +132,11 @@ export default async function AdviceDetailPage({
             <div className="rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5">
               <div className="flex items-center gap-4">
                 <Image
-                  src="/doctor.jpg"
+                  src="/images/home/doctor.png"
                   alt={dict.hero.name}
                   width={112}
                   height={112}
-                  className="h-16 w-16 rounded-full border-4 border-primary-100 object-cover"
+                  className="h-16 w-16 shrink-0 rounded-full border-4 border-primary-100 bg-primary-50 object-cover object-top"
                 />
                 <div>
                   <p className="font-bold text-primary">{dict.hero.name}</p>

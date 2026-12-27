@@ -8,6 +8,7 @@ import {
   locales,
 } from "@/app/[locale]/dictionaries";
 import { adviceImageUrl, adviceSlugs, getAdvice } from "@/lib/advice";
+import { site } from "@/lib/site";
 
 type Params = Promise<{ locale: string }>;
 
@@ -23,15 +24,14 @@ export async function generateMetadata({
   const { locale } = await params;
   const active = hasLocale(locale) ? locale : "bn";
   const dict = getDictionary(active);
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com";
   return {
     title: dict.advice.meta.title,
     description: dict.advice.meta.description,
     alternates: {
       canonical: `/${active}/health-tips`,
       languages: {
-        bn: `${base}/bn/health-tips`,
-        en: `${base}/en/health-tips`,
+        bn: `${site.url}/bn/health-tips`,
+        en: `${site.url}/en/health-tips`,
       },
     },
   };

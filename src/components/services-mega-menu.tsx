@@ -49,7 +49,6 @@ export default function ServicesMegaMenu({
   return (
     <div
       ref={rootRef}
-      className="relative"
       onMouseEnter={() => {
         cancelClose();
         setOpen(true);
@@ -83,18 +82,18 @@ export default function ServicesMegaMenu({
         </svg>
       </button>
       <div
-        className={`absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 ${
+        className={`absolute inset-x-4 top-full z-50 pt-2 ${
           open ? "" : "pointer-events-none"
         }`}
       >
         <div
-          className={`w-[min(88vw,56rem)] origin-top rounded-3xl border border-primary-100 bg-white p-6 shadow-2xl shadow-primary-900/10 transition-all duration-200 ${
+          className={`w-full origin-top rounded-3xl border border-primary-100 bg-white p-7 shadow-2xl shadow-primary-900/10 transition-all duration-200 lg:p-8 ${
             open
               ? "translate-y-0 scale-100 opacity-100"
               : "-translate-y-2 scale-[0.98] opacity-0"
           }`}
         >
-          <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-x-9 gap-y-7 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_290px]">
             {dict.services.groups.map((group, index) => (
               <div key={group.title}>
                 <div className="flex items-center gap-2.5">
@@ -130,19 +129,19 @@ export default function ServicesMegaMenu({
                 </ul>
               </div>
             ))}
-            <div className="flex h-full flex-col justify-between rounded-2xl bg-gradient-to-br from-primary to-primary-700 p-5 text-white sm:col-span-2 lg:col-span-1 lg:col-start-4 lg:row-span-2 lg:row-start-1">
+            <div className="flex h-full flex-col justify-between rounded-2xl bg-gradient-to-br from-primary to-primary-700 p-6 text-white sm:col-span-2 lg:col-span-1 lg:col-start-4 lg:row-span-2 lg:row-start-1">
               <div>
-                <h3 className="text-sm font-bold leading-6">
+                <h3 className="text-base font-bold leading-6">
                   {dict.services.cta.title}
                 </h3>
-                <p className="mt-1.5 text-[13px] leading-5 text-primary-100/85">
+                <p className="mt-2 text-sm leading-6 text-primary-100/85">
                   {dict.services.cta.sub}
                 </p>
               </div>
               <a
                 href={site.phones[0].href}
                 onClick={() => setOpen(false)}
-                className="mt-4 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-primary shadow-md transition-all hover:bg-primary-50"
+                className="mt-5 inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-5 text-sm font-semibold text-primary shadow-md transition-all hover:bg-primary-50"
               >
                 {dict.services.cta.button} · {site.phones[0].display}
               </a>

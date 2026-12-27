@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, locales } from "@/app/[locale]/dictionaries";
 import PainGuide from "@/components/pain-guide";
 import Reveal from "@/components/reveal";
+import { site } from "@/lib/site";
 import { getDictionary } from "../dictionaries";
 
 type Params = Promise<{ locale: string }>;
@@ -19,15 +20,14 @@ export async function generateMetadata({
   const { locale } = await params;
   const active = hasLocale(locale) ? locale : "bn";
   const dict = getDictionary(active);
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com";
   return {
     title: dict.painGuide.meta.title,
     description: dict.painGuide.meta.description,
     alternates: {
       canonical: `/${active}/pain-guide`,
       languages: {
-        bn: `${base}/bn/pain-guide`,
-        en: `${base}/en/pain-guide`,
+        bn: `${site.url}/bn/pain-guide`,
+        en: `${site.url}/en/pain-guide`,
       },
     },
   };
