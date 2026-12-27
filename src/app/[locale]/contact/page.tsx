@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { hasLocale, locales } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
@@ -20,15 +20,14 @@ export async function generateMetadata({
   const { locale } = await params;
   const active = hasLocale(locale) ? locale : "bn";
   const dict = getDictionary(active);
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com";
   return {
     title: dict.contact.meta.title,
     description: dict.contact.meta.description,
     alternates: {
       canonical: `/${active}/contact`,
       languages: {
-        bn: `${base}/bn/contact`,
-        en: `${base}/en/contact`,
+        bn: `${site.url}/bn/contact`,
+        en: `${site.url}/en/contact`,
       },
     },
   };
@@ -53,9 +52,12 @@ export default async function ContactPage({
           <p className="mt-3 text-lg text-zinc-600">{dict.contact.sub}</p>
         </header>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="space-y-6">
-            <section className="rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5">
+            <section
+              id="contact-form"
+              className="scroll-mt-24 rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5"
+            >
               <ContactForm dict={dict} />
             </section>
 
@@ -99,59 +101,53 @@ export default async function ContactPage({
                 </svg>
               </a>
             </section>
-
-            <section className="rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5">
-              <h2 className="text-xl font-bold text-primary-900">
-                {dict.contact.hoursTitle}
-              </h2>
-              <p className="mt-3 font-semibold text-primary">
-                {dict.hero.hoursLine}
-              </p>
-            </section>
           </div>
 
           <aside className="space-y-6 self-start lg:sticky lg:top-24">
-            <section className="rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5">
-              <h2 className="text-xl font-bold text-primary-900">
-                {dict.contact.phoneTitle}
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-zinc-600">
-                {dict.contact.phoneNote}
-              </p>
-              <div className="mt-4 space-y-2.5">
-                {site.phones.map((phone) => (
-                  <a
-                    key={phone.href}
-                    href={phone.href}
-                    className="btn-glow flex h-12 items-center justify-center rounded-full bg-primary text-base font-bold tracking-wide text-primary-foreground transition-colors hover:bg-primary-700"
-                  >
-                    {phone.display}
-                  </a>
-                ))}
+            {/* Doctor profile & direct call / serial card */}
+            <div className="rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5">
+              <div className="flex items-center gap-4">
+                <Image
+                  src="/images/home/doctor.png"
+                  alt={dict.hero.name}
+                  width={112}
+                  height={112}
+                  className="h-16 w-16 shrink-0 rounded-full border-4 border-primary-100 bg-primary-50 object-cover object-top"
+                />
+                <div>
+                  <p className="font-bold text-primary">{dict.hero.name}</p>
+                  <p className="mt-0.5 text-sm leading-5 text-zinc-500">
+                    {dict.hero.role}
+                  </p>
+                </div>
               </div>
-            </section>
-
-            <section className="rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5">
-              <h2 className="text-xl font-bold text-primary-900">
-                {dict.contact.serialTitle}
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-zinc-600">
-                {dict.contact.serialNote}
-              </p>
-              <div className="mt-4 space-y-2.5">
+              <div className="mt-5 space-y-2.5">
                 <a
                   href={site.phones[0].href}
-                  className="btn-glow flex h-11 w-full items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-700"
+                  className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25 transition-colors hover:bg-primary-700"
                 >
                   {dict.nav.call} · {site.phones[0].display}
                 </a>
-                <Link
-                  href={`/${locale}#appointment`}
-                  className="btn-glow flex h-11 w-full items-center justify-center rounded-full border border-primary-200 bg-white text-sm font-semibold text-primary transition-colors hover:bg-primary-50"
+                <a
+                  href="#contact-form"
+                  className="flex h-11 w-full items-center justify-center gap-2 rounded-full border border-primary-200 bg-white text-sm font-semibold text-primary transition-colors hover:bg-primary-50"
                 >
-                  {dict.contact.appointmentCta}
-                </Link>
+                  {dict.conditions.serialLabel}
+                </a>
               </div>
+            </div>
+
+            {/* Compact chamber hours card */}
+            <section className="rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5">
+              <h2 className="text-sm font-bold text-primary">
+                {dict.contact.hoursTitle}
+              </h2>
+              <p className="mt-2.5 text-sm font-semibold leading-6 text-primary-700">
+                {dict.hero.hoursLine}
+              </p>
+              <p className="mt-1 text-xs leading-5 text-zinc-500">
+                {dict.appointment.closedDays}
+              </p>
             </section>
           </aside>
         </div>

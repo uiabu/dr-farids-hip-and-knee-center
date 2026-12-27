@@ -32,7 +32,7 @@ export default function SiteHeader({
         scrolled ? "shadow-lg shadow-primary-900/5" : ""
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
+      <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
         <Link
           href={`/${locale}`}
           aria-label={dict.hero.name}
