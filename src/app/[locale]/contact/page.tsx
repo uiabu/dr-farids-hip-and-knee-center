@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { hasLocale, locales } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
 import ContactForm from "@/components/contact-form";
+import DoctorProfileCard from "@/components/doctor-profile-card";
 import { getDictionary } from "../dictionaries";
 
 type Params = Promise<{ locale: string }>;
@@ -43,17 +43,40 @@ export default async function ContactPage({
   const dict = getDictionary(locale);
 
   return (
-    <main className="flex-1 bg-gradient-to-b from-white via-primary-50 to-white">
-      <div className="mx-auto max-w-7xl px-4 py-12">
-        <header className="max-w-2xl">
-          <h1 className="text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
-            {dict.contact.title}
-          </h1>
-          <p className="mt-3 text-lg text-zinc-600">{dict.contact.sub}</p>
-        </header>
+    <main className="flex-1 bg-white">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+        <div className="grid gap-10 lg:grid-cols-[290px_minmax(0,1fr)] lg:gap-14">
+          {/* Left Sticky Profile Sidebar */}
+          <aside className="lg:sticky lg:top-24 lg:self-start">
+            <div className="mx-auto max-w-[290px] space-y-6 lg:mx-0">
+              <DoctorProfileCard dict={dict} bookHref="#contact-form" />
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
-          <div className="space-y-6">
+              {/* Compact chamber hours card */}
+              <section className="rounded-2xl border border-primary-100 bg-primary-50/50 p-4">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-primary-400">
+                  {dict.contact.hoursTitle}
+                </h2>
+                <p className="mt-2 text-sm font-semibold leading-6 text-primary-600">
+                  {dict.hero.hoursLine}
+                </p>
+                <p className="mt-1 text-xs leading-5 text-zinc-500">
+                  {dict.appointment.closedDays}
+                </p>
+              </section>
+            </div>
+          </aside>
+
+          {/* Right Main Content */}
+          <div className="min-w-0 space-y-8">
+            <header>
+              <h1 className="text-2xl font-extrabold tracking-tight text-primary-600 sm:text-3xl">
+                {dict.contact.title}
+              </h1>
+              <p className="mt-3 text-[15px] leading-7 text-zinc-600">
+                {dict.contact.sub}
+              </p>
+            </header>
+
             <section
               id="contact-form"
               className="scroll-mt-24 rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5"
@@ -102,57 +125,9 @@ export default async function ContactPage({
               </a>
             </section>
           </div>
-
-          <aside className="space-y-6 self-start lg:sticky lg:top-24">
-            {/* Doctor profile & direct call / serial card */}
-            <div className="rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5">
-              <div className="flex items-center gap-4">
-                <Image
-                  src="/images/home/doctor.png"
-                  alt={dict.hero.name}
-                  width={112}
-                  height={112}
-                  className="h-16 w-16 shrink-0 rounded-full border-4 border-primary-100 bg-primary-50 object-cover object-top"
-                />
-                <div>
-                  <p className="font-bold text-primary">{dict.hero.name}</p>
-                  <p className="mt-0.5 text-sm leading-5 text-zinc-500">
-                    {dict.hero.role}
-                  </p>
-                </div>
-              </div>
-              <div className="mt-5 space-y-2.5">
-                <a
-                  href={site.phones[0].href}
-                  className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25 transition-colors hover:bg-primary-700"
-                >
-                  {dict.nav.call} · {site.phones[0].display}
-                </a>
-                <a
-                  href="#contact-form"
-                  className="flex h-11 w-full items-center justify-center gap-2 rounded-full border border-primary-200 bg-white text-sm font-semibold text-primary transition-colors hover:bg-primary-50"
-                >
-                  {dict.conditions.serialLabel}
-                </a>
-              </div>
-            </div>
-
-            {/* Compact chamber hours card */}
-            <section className="rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5">
-              <h2 className="text-sm font-bold text-primary">
-                {dict.contact.hoursTitle}
-              </h2>
-              <p className="mt-2.5 text-sm font-semibold leading-6 text-primary-700">
-                {dict.hero.hoursLine}
-              </p>
-              <p className="mt-1 text-xs leading-5 text-zinc-500">
-                {dict.appointment.closedDays}
-              </p>
-            </section>
-          </aside>
         </div>
 
-        <p className="mt-12 rounded-2xl border border-primary-100 bg-white/70 p-4 text-sm leading-relaxed text-zinc-600">
+        <p className="mt-12 rounded-2xl border border-primary-100 bg-primary-50/40 p-4 text-sm leading-relaxed text-zinc-600">
           {dict.footer.disclaimer}
         </p>
       </div>
