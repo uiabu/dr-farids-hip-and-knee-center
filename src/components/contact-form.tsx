@@ -82,15 +82,15 @@ export default function ContactForm({ dict }: { dict: Dictionary }) {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-[15px] text-zinc-900 transition-colors placeholder:text-zinc-400 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-100";
-  const labelClass = "block text-sm font-semibold text-zinc-800";
+    "w-full rounded-xl border border-primary-100 bg-primary-50/60 px-4 py-3 text-[15px] text-primary transition-colors placeholder:text-zinc-400 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-100";
+  const labelClass = "block text-sm font-semibold text-primary-700";
 
   return (
     <form ref={formRef} onSubmit={submit}>
       <p className="text-sm font-semibold tracking-wide text-primary-600 uppercase">
         {f.eyebrow}
       </p>
-      <h3 className="mt-2 text-xl font-bold text-zinc-900">{f.title}</h3>
+      <h3 className="mt-2 text-xl font-bold text-primary">{f.title}</h3>
       <p className="mt-2 text-sm leading-6 text-zinc-600">{f.sub}</p>
 
       <input type="hidden" name="day" value={day ?? ""} />
@@ -166,7 +166,7 @@ export default function ContactForm({ dict }: { dict: Dictionary }) {
                 className={`btn-glow flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors ${
                   selected
                     ? "border-primary bg-primary text-white"
-                    : "border-zinc-200 bg-white text-zinc-700 hover:border-primary-300 hover:text-primary"
+                    : "border-primary-100 bg-white text-zinc-700 hover:border-primary-300 hover:text-primary"
                 }`}
               >
                 {selected && <CheckIcon className="h-4 w-4" />}
@@ -191,7 +191,7 @@ export default function ContactForm({ dict }: { dict: Dictionary }) {
                 className={`rounded-xl border px-4 py-3 text-sm font-semibold transition-colors ${
                   selected
                     ? "border-primary bg-primary-50 text-primary"
-                    : "border-zinc-200 bg-white text-zinc-600 hover:border-primary-300"
+                    : "border-primary-100 bg-white text-zinc-600 hover:border-primary-300"
                 }`}
               >
                 {option}
@@ -220,7 +220,7 @@ export default function ContactForm({ dict }: { dict: Dictionary }) {
             type="file"
             name="attachment"
             accept="image/*,.pdf"
-            className="mt-2 block w-full cursor-pointer rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-600 file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-primary-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-primary hover:file:bg-primary-100"
+            className="mt-2 block w-full cursor-pointer rounded-xl border border-primary-100 bg-primary-50/60 px-4 py-3 text-sm text-zinc-600 file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-primary-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-primary hover:file:bg-primary-100"
           />
         </label>
       </div>

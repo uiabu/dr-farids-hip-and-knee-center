@@ -16,7 +16,7 @@ export default function Trust({ dict }: { dict: Dictionary }) {
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-sm font-bold text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
                   {index + 1}
                 </span>
-                <h3 className="mt-4 font-semibold text-zinc-900 transition-colors group-hover:text-primary-800">
+                <h3 className="mt-4 font-semibold text-primary transition-colors group-hover:text-primary-800">
                   {item.title}
                 </h3>
                 <p className="mt-1.5 text-sm leading-6 text-zinc-600">

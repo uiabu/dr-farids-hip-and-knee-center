@@ -121,13 +121,13 @@ export default function Faq({ dict }: { dict: Dictionary }) {
   const { faq } = dict;
 
   return (
-    <section id="faq" className="scroll-mt-20 bg-white py-16 sm:py-20">
+    <section id="faq" className="scroll-mt-20 bg-gradient-to-b from-white via-primary-50/60 to-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4">
         <div className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
           {/* Left column: Heading + Accordion items */}
           <div>
             <Reveal>
-              <h2 className="text-3xl leading-[1.2] font-extrabold tracking-tight text-balance text-zinc-900 sm:text-4xl">
+              <h2 className="text-3xl leading-[1.2] font-extrabold tracking-tight text-balance text-primary sm:text-4xl">
                 {faq.title}
               </h2>
             </Reveal>
@@ -139,7 +139,7 @@ export default function Faq({ dict }: { dict: Dictionary }) {
                     key={item.q}
                     className="group rounded-xl border border-primary-100/70 bg-primary-50/75 px-5 transition-colors duration-200 hover:border-primary-200 open:border-primary-200 open:bg-primary-50"
                   >
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[15px] font-medium text-zinc-800 transition-colors hover:text-primary marker:hidden sm:text-base">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[15px] font-medium text-primary-700 transition-colors hover:text-primary marker:hidden sm:text-base">
                       <span className="text-pretty">{item.q}</span>
                       <svg
                         viewBox="0 0 24 24"

@@ -47,7 +47,7 @@ export default async function ContactPage({
     <main className="flex-1 bg-gradient-to-b from-white via-primary-50 to-white">
       <div className="mx-auto max-w-7xl px-4 py-12">
         <header className="max-w-2xl">
-          <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
             {dict.contact.title}
           </h1>
           <p className="mt-3 text-lg text-zinc-600">{dict.contact.sub}</p>
@@ -63,7 +63,7 @@ export default async function ContactPage({
               <h2 className="text-xl font-bold text-primary-900">
                 {dict.contact.chamberTitle}
               </h2>
-              <p className="mt-3 font-semibold text-zinc-900">
+              <p className="mt-3 font-semibold text-primary">
                 {site.chamber}
               </p>
               <p className="mt-1 text-zinc-600">{site.address}</p>
@@ -104,7 +104,7 @@ export default async function ContactPage({
               <h2 className="text-xl font-bold text-primary-900">
                 {dict.contact.hoursTitle}
               </h2>
-              <p className="mt-3 font-semibold text-zinc-900">
+              <p className="mt-3 font-semibold text-primary">
                 {dict.hero.hoursLine}
               </p>
             </section>

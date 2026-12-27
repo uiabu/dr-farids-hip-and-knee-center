@@ -50,7 +50,7 @@ export default async function PainGuidePage({
             <p className="text-sm font-semibold uppercase tracking-wide text-primary-600">
               {dict.painGuide.eyebrow}
             </p>
-            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
+            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
               {dict.painGuide.title}
             </h1>
             <p className="mt-3 text-lg text-zinc-600">{dict.painGuide.sub}</p>

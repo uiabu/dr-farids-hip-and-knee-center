@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
 import { videoItems, type VideoKey } from "@/lib/videos";
 import Reveal from "./reveal";
+import VideoModal from "./video-modal";
 
 function VideoThumbnailIllustration({ videoKey }: { videoKey: VideoKey }) {
   switch (videoKey) {
@@ -123,6 +124,7 @@ function VideoThumbnailIllustration({ videoKey }: { videoKey: VideoKey }) {
 export default function Videos({ dict }: { dict: Dictionary }) {
   const { videos } = dict;
   const trackRef = useRef<HTMLDivElement>(null);
+  const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
 
   const accentAt = videos.accent ? videos.title.indexOf(videos.accent) : -1;
   const hasAccent = accentAt > -1;
@@ -186,7 +188,7 @@ export default function Videos({ dict }: { dict: Dictionary }) {
             type="button"
             onClick={() => scrollTrack(-1)}
             aria-label={videos.prevLabel}
-            className="hidden h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-primary-100 bg-white text-primary-400 shadow-sm transition-all hover:border-primary-300 hover:bg-primary hover:text-white md:flex"
+            className="hidden h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-primary-100 bg-white text-primary shadow-sm transition-all hover:border-primary hover:bg-primary hover:text-white md:flex"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
               <path d="m15 18-6-6 6-6" />
@@ -210,11 +212,11 @@ export default function Videos({ dict }: { dict: Dictionary }) {
                       : "w-[260px] shrink-0 snap-start lg:w-auto lg:flex-[1.35]"
                   }
                 >
-                  <a
-                    href={item.url ?? site.youtubeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-primary-100/90 bg-white shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary-300 hover:shadow-xl hover:shadow-primary-900/5"
+                  <button
+                    type="button"
+                    onClick={() => setActiveVideoIndex(index)}
+                    aria-label={copy.title}
+                    className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-primary-100/90 bg-white text-left shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary-300 hover:shadow-xl hover:shadow-primary-900/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     <div className="relative h-44 w-full overflow-hidden bg-primary-100">
                       {item.thumbnail ? (
@@ -232,14 +234,24 @@ export default function Videos({ dict }: { dict: Dictionary }) {
                       )}
 
                       {isShort ? (
-                        <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-zinc-900/80 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
-                          <span className="flex h-3.5 w-3.5 items-center justify-center rounded-sm bg-[#FF0000]">
-                            <svg viewBox="0 0 24 24" fill="currentColor" className="h-2.5 w-2.5" aria-hidden="true">
+                        <>
+                          <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-zinc-900/80 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
+                            <span className="flex h-3.5 w-3.5 items-center justify-center rounded-sm bg-[#FF0000]">
+                              <svg viewBox="0 0 24 24" fill="currentColor" className="h-2.5 w-2.5" aria-hidden="true">
+                                <path d="M8 5.14v13.72l11-6.86L8 5.14Z" />
+                              </svg>
+                            </span>
+                            {videos.shortsBadge}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="absolute top-1/2 left-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#FF0000]/90 text-white opacity-90 shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:opacity-100"
+                          >
+                            <svg viewBox="0 0 24 24" fill="currentColor" className="h-4.5 w-4.5 translate-x-0.5">
                               <path d="M8 5.14v13.72l11-6.86L8 5.14Z" />
                             </svg>
                           </span>
-                          {videos.shortsBadge}
-                        </span>
+                        </>
                       ) : (
                         <span
                           aria-hidden="true"
@@ -277,7 +289,7 @@ export default function Videos({ dict }: { dict: Dictionary }) {
                         </p>
                       </div>
                     </div>
-                  </a>
+                  </button>
                 </Reveal>
               );
             })}
@@ -287,7 +299,7 @@ export default function Videos({ dict }: { dict: Dictionary }) {
             type="button"
             onClick={() => scrollTrack(1)}
             aria-label={videos.nextLabel}
-            className="hidden h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-primary-100 bg-white text-primary-400 shadow-sm transition-all hover:border-primary-300 hover:bg-primary hover:text-white md:flex"
+            className="hidden h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-primary-100 bg-white text-primary shadow-sm transition-all hover:border-primary hover:bg-primary hover:text-white md:flex"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
               <path d="m9 18 6-6-6-6" />
@@ -301,7 +313,7 @@ export default function Videos({ dict }: { dict: Dictionary }) {
               href={site.youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-full border border-primary-300 bg-white px-7 py-3 text-sm font-semibold text-primary-600 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-white sm:text-base"
+              className="btn-glow inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-700 sm:text-base"
             >
               {videos.cta}
               <svg
@@ -321,6 +333,16 @@ export default function Videos({ dict }: { dict: Dictionary }) {
           </div>
         </Reveal>
       </div>
+
+      {activeVideoIndex !== null && (
+        <VideoModal
+          items={videoItems}
+          activeIndex={activeVideoIndex}
+          videosDict={videos}
+          onClose={() => setActiveVideoIndex(null)}
+          onSelectIndex={setActiveVideoIndex}
+        />
+      )}
     </section>
   );
 }

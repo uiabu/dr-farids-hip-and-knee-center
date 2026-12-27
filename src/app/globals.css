@@ -19,8 +19,8 @@ html {
 }
 
 @theme {
-  /* Brand — Dr. Farid's Hip and Knee Center. #102C49 is the primary color (shade 600). */
-  --color-primary: #102c49;
+  /* Brand — Dr. Farid's Hip and Knee Center. #0F253B is the primary color (shade 600). */
+  --color-primary: #0f253b;
   --color-primary-foreground: #ffffff;
   --color-primary-50: #edf2f7;
   --color-primary-100: #cbdbeb;
@@ -28,11 +28,11 @@ html {
   --color-primary-300: #4185c8;
   --color-primary-400: #2c6196;
   --color-primary-500: #183d62;
-  --color-primary-600: #102c49;
-  --color-primary-700: #0f253b;
-  --color-primary-800: #0c1b29;
-  --color-primary-900: #09121b;
-  --color-primary-950: #060a0f;
+  --color-primary-600: #0f253b;
+  --color-primary-700: #0a1b2c;
+  --color-primary-800: #071421;
+  --color-primary-900: #050d16;
+  --color-primary-950: #03070c;
 
   --animate-float: float 11s ease-in-out infinite;
   --animate-float-delayed: float 14s ease-in-out 2.5s infinite;
@@ -166,13 +166,13 @@ body {
 /* Soft blue glow shared by all CTA buttons. */
 .btn-glow {
   box-shadow:
-    0 4px 12px rgb(16 44 73 / 0.28),
+    0 4px 12px rgb(15 37 59 / 0.32),
     0 0 18px var(--color-primary-300);
 }
 
 .btn-glow:hover {
   box-shadow:
-    0 6px 16px rgb(16 44 73 / 0.4),
+    0 6px 16px rgb(15 37 59 / 0.45),
     0 0 30px var(--color-primary-300);
 }
 

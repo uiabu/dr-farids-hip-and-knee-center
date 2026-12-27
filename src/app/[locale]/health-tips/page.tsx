@@ -51,7 +51,7 @@ export default async function AdvicePage({
     <main className="flex-1 bg-gradient-to-b from-white via-primary-50 to-white">
       <div className="mx-auto max-w-7xl px-4 py-12">
         <header className="max-w-2xl">
-          <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
             {dict.advice.title}
           </h1>
           <p className="mt-3 text-lg text-zinc-600">{dict.advice.sub}</p>
@@ -76,7 +76,7 @@ export default async function AdvicePage({
                   />
                 </div>
                 <div className="p-6">
-                  <h2 className="text-lg font-bold leading-snug text-zinc-900 transition-colors group-hover:text-primary">
+                  <h2 className="text-lg font-bold leading-snug text-primary transition-colors group-hover:text-primary-400">
                     {article.title}
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-zinc-600">

@@ -49,7 +49,7 @@ export default async function GuidePage({
         </div>
 
         <header className="mt-10">
-          <h1 className="text-3xl font-bold tracking-tight text-zinc-900">
+          <h1 className="text-3xl font-bold tracking-tight text-primary">
             {guide.title}
           </h1>
           <p className="mt-3 leading-7 text-zinc-600">{guide.sub}</p>

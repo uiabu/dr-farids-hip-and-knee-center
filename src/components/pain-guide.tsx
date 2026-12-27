@@ -82,7 +82,7 @@ function StepCard({
   return (
     <section className="rounded-3xl border border-primary-100 bg-white p-5 shadow-sm shadow-primary-900/5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-bold text-zinc-900">{title}</h3>
+        <h3 className="font-bold text-primary">{title}</h3>
         <span className="flex items-center gap-2 text-xs font-semibold text-zinc-500">
           {areaLabel ? (
             <span className="rounded-full bg-primary-50 px-2.5 py-1 font-semibold text-primary">
@@ -163,7 +163,7 @@ export default function PainGuide({
   const chipBase =
     "btn-glow inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors";
   const chipOff =
-    "border-zinc-200 bg-white text-zinc-700 hover:border-primary-300 hover:text-primary";
+    "border-primary-100 bg-white text-zinc-700 hover:border-primary-300 hover:text-primary";
   const chipOn = "border-primary bg-primary text-white";
 
   return (
@@ -195,7 +195,7 @@ export default function PainGuide({
                   className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${SEVERITY_DOT[item.key as Severity]}`}
                 />
                 <span>
-                  <span className="block text-sm font-semibold text-zinc-900">
+                  <span className="block text-sm font-semibold text-primary">
                     {item.level}
                   </span>
                   <span className="block text-xs text-zinc-500">{item.desc}</span>
@@ -297,8 +297,8 @@ export default function PainGuide({
                     <label
                       className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm transition-colors ${
                         checked
-                          ? "border-primary bg-primary-50 text-zinc-900"
-                          : "border-zinc-200 bg-white text-zinc-700 hover:border-primary-300"
+                          ? "border-primary bg-primary-50 text-primary"
+                          : "border-primary-100 bg-white text-zinc-700 hover:border-primary-300"
                       }`}
                     >
                       <input
@@ -331,7 +331,7 @@ export default function PainGuide({
             className="rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5"
           >
             <div className="flex flex-wrap items-center gap-3">
-              <h3 className="text-lg font-bold text-zinc-900">{t.resultTitle}</h3>
+              <h3 className="text-lg font-bold text-primary">{t.resultTitle}</h3>
               <span
                 className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm font-bold ${SEVERITY_BADGE[severity]}`}
               >
@@ -349,7 +349,7 @@ export default function PainGuide({
               ))}
             </ul>
 
-            <h4 className="mt-5 text-sm font-bold text-zinc-900">{t.askTitle}</h4>
+            <h4 className="mt-5 text-sm font-bold text-primary">{t.askTitle}</h4>
             <ul className="mt-2 space-y-1.5">
               {t.ask.map((line) => (
                 <li key={line} className="flex items-start gap-2.5 text-sm leading-6 text-zinc-600">
@@ -383,7 +383,7 @@ export default function PainGuide({
               </Link>
             ) : null}
 
-            <p className="mt-5 rounded-2xl bg-zinc-50 p-3 text-xs leading-5 text-zinc-500">
+            <p className="mt-5 rounded-2xl bg-primary-50/60 p-3 text-xs leading-5 text-zinc-500">
               {t.disclaimer}
             </p>
 

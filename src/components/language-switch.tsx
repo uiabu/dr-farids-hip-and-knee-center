@@ -42,7 +42,7 @@ export default function LanguageSwitch({
     <Link
       href={href}
       aria-label={label}
-      className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-primary-600/50 bg-primary-950 px-3.5 py-1.5 text-sm font-semibold transition-colors hover:border-primary-400/70 hover:bg-primary-900/50 ${
+      className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-primary/50 bg-primary px-3.5 py-1.5 text-sm font-semibold transition-colors hover:border-primary-400/70 hover:bg-primary-700 ${
         className ?? ""
       }`}
     >

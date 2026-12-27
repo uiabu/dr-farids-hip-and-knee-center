@@ -25,26 +25,22 @@ export default function SectionHeading({
           className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide uppercase ${
             dark
               ? "border border-white/25 bg-white/10 text-primary-100 backdrop-blur"
-              : "border border-primary-200 bg-primary-50/80 text-primary-700 backdrop-blur"
+              : "border border-primary bg-primary text-primary-foreground"
           }`}
         >
           <span className="relative flex h-2 w-2">
             <span
-              className={`animate-pulse-ring absolute inline-flex h-full w-full rounded-full ${
-                dark ? "bg-white" : "bg-primary"
-              }`}
+              className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-white"
             />
             <span
-              className={`relative inline-flex h-2 w-2 rounded-full ${
-                dark ? "bg-white" : "bg-primary"
-              }`}
+              className="relative inline-flex h-2 w-2 rounded-full bg-white"
             />
           </span>
           {eyebrow}
         </span>
         <h2
           className={`mt-4 text-2xl font-bold tracking-tight text-balance sm:text-3xl md:text-4xl ${
-            dark ? "text-white" : "text-zinc-900"
+            dark ? "text-white" : "text-primary"
           }`}
         >
           {title}

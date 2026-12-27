@@ -66,7 +66,7 @@ export default function BodyMap({ dict }: { dict: Dictionary }) {
                   {icons[index % icons.length]}
                 </span>
                 <span className="relative">
-                  <span className="flex items-center justify-between gap-3 font-semibold text-zinc-900 transition-colors group-hover:text-primary">
+                  <span className="flex items-center justify-between gap-3 font-semibold text-primary transition-colors group-hover:text-primary-400">
                     {part.label}
                     <svg
                       viewBox="0 0 24 24"

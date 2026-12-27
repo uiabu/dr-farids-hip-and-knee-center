@@ -297,7 +297,7 @@ export default function Services({
                 </p>
                 <a
                   href={site.phones[0].href}
-                  className="mt-2.5 inline-flex items-center gap-2 rounded-full bg-primary-400 px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary"
+                  className="btn-glow mt-2.5 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-700"
                 >
                   <svg
                     viewBox="0 0 24 24"

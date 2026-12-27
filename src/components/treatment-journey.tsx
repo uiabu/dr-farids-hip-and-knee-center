@@ -12,7 +12,7 @@ function JourneyStepIllustration({ stepKey }: { stepKey: JourneyStepKey }) {
           <rect width="120" height="120" fill="#edf2f7" />
           <circle cx="92" cy="24" r="24" fill="#cbdbeb" fillOpacity="0.45" />
           {/* Phone body */}
-          <rect x="37" y="16" width="46" height="86" rx="9" fill="#102c49" />
+          <rect x="37" y="16" width="46" height="86" rx="9" fill="#0f253b" />
           <rect x="40" y="21" width="40" height="76" rx="6" fill="#ffffff" />
           <rect x="52" y="18" width="16" height="2" rx="1" fill="#4185c8" fillOpacity="0.6" />
           {/* Calendar grid on screen */}
@@ -38,10 +38,10 @@ function JourneyStepIllustration({ stepKey }: { stepKey: JourneyStepKey }) {
           <circle cx="30" cy="28" r="22" fill="#ffffff" fillOpacity="0.65" />
           {/* Doctor */}
           <circle cx="44" cy="48" r="13" fill="#e2b494" />
-          <path d="M32 45c1-8 7-12 13-12 7 0 12 4 12 12-4-3-10-4-13-4-4 0-8 1-12 4Z" fill="#102c49" />
+          <path d="M32 45c1-8 7-12 13-12 7 0 12 4 12 12-4-3-10-4-13-4-4 0-8 1-12 4Z" fill="#0f253b" />
           <path d="M22 108c0-18 9-29 22-29s22 11 22 29" fill="#ffffff" />
           <path d="M35 79l9 14 9-14" stroke="#2c6196" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M35 79c-2 8 1 15 9 18 8-3 11-10 9-18" stroke="#102c49" strokeWidth="2" fill="none" />
+          <path d="M35 79c-2 8 1 15 9 18 8-3 11-10 9-18" stroke="#0f253b" strokeWidth="2" fill="none" />
           {/* Patient */}
           <circle cx="82" cy="54" r="11" fill="#d8a888" />
           <path d="M72 50c1-6 6-10 11-10s10 4 10 10" fill="#94a3b8" />
@@ -55,7 +55,7 @@ function JourneyStepIllustration({ stepKey }: { stepKey: JourneyStepKey }) {
         <svg viewBox="0 0 120 120" fill="none" className="h-full w-full" aria-hidden="true">
           <rect width="120" height="120" fill="#edf2f7" />
           {/* X-ray monitor */}
-          <rect x="18" y="24" width="84" height="62" rx="7" fill="#102c49" />
+          <rect x="18" y="24" width="84" height="62" rx="7" fill="#0f253b" />
           <rect x="23" y="29" width="74" height="52" rx="4" fill="#0d1e30" />
           {/* Left & right knee X-ray silhouettes */}
           <g fill="#93c5fd" fillOpacity="0.65">
@@ -85,7 +85,7 @@ function JourneyStepIllustration({ stepKey }: { stepKey: JourneyStepKey }) {
           {/* Treatment plan notes & pen */}
           <rect x="64" y="42" width="40" height="52" rx="5" fill="#ffffff" stroke="#cbdbeb" strokeWidth="1.5" />
           <path d="M71 54h26M71 63h22M71 72h18" stroke="#8cb3d9" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="m78 82 20-20 4 4-20 20-5 1 1-5Z" fill="#102c49" />
+          <path d="m78 82 20-20 4 4-20 20-5 1 1-5Z" fill="#0f253b" />
         </svg>
       );
     case "recovery":
@@ -102,7 +102,7 @@ function JourneyStepIllustration({ stepKey }: { stepKey: JourneyStepKey }) {
           <path d="M43 75 40 100M57 75l4 25" stroke="#475569" strokeWidth="5.5" strokeLinecap="round" />
           {/* Physiotherapist */}
           <circle cx="75" cy="44" r="8.5" fill="#d8a888" />
-          <path d="M67 42c1-5 5-7 9-7 4 0 7 2 7 7" fill="#102c49" />
+          <path d="M67 42c1-5 5-7 9-7 4 0 7 2 7 7" fill="#0f253b" />
           <rect x="66" y="54" width="18" height="22" rx="5" fill="#4185c8" />
           <path d="M70 76 68 100M80 76l2 24" stroke="#2c6196" strokeWidth="5" strokeLinecap="round" />
         </svg>
@@ -213,7 +213,7 @@ export default function TreatmentJourney({ dict }: { dict: Dictionary }) {
           <div className="mt-12 flex justify-center">
             <a
               href="#appointment"
-              className="btn-glow inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-primary to-primary-400 px-7 py-3.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 sm:text-base"
+              className="btn-glow inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-700 sm:text-base"
             >
               <svg
                 viewBox="0 0 24 24"

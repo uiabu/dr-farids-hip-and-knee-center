@@ -132,7 +132,7 @@ export default function TreatedPatients({
           <div className="mt-10 flex justify-center">
             <Link
               href={`/${locale}/before-after`}
-              className="btn-glow inline-flex items-center gap-2.5 rounded-full bg-primary-400 px-7 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-primary sm:text-base"
+              className="btn-glow inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-700 sm:text-base"
             >
               <span>{treatedPatients.cta}</span>
               <svg

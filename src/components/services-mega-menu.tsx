@@ -111,7 +111,7 @@ export default function ServicesMegaMenu({
                       {serviceIcons[index]}
                     </svg>
                   </span>
-                  <span className="text-sm font-semibold text-zinc-900">
+                  <span className="text-sm font-semibold text-primary">
                     {group.title}
                   </span>
                 </div>
@@ -130,7 +130,7 @@ export default function ServicesMegaMenu({
                 </ul>
               </div>
             ))}
-            <div className="flex h-full flex-col justify-between rounded-2xl bg-gradient-to-br from-primary-900 to-primary-700 p-5 text-white sm:col-span-2 lg:col-span-1 lg:col-start-4 lg:row-span-2 lg:row-start-1">
+            <div className="flex h-full flex-col justify-between rounded-2xl bg-gradient-to-br from-primary to-primary-700 p-5 text-white sm:col-span-2 lg:col-span-1 lg:col-start-4 lg:row-span-2 lg:row-start-1">
               <div>
                 <h3 className="text-sm font-bold leading-6">
                   {dict.services.cta.title}
@@ -142,7 +142,7 @@ export default function ServicesMegaMenu({
               <a
                 href={site.phones[0].href}
                 onClick={() => setOpen(false)}
-                className="mt-4 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-primary-800 shadow-md transition-all hover:bg-primary-50"
+                className="mt-4 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-primary shadow-md transition-all hover:bg-primary-50"
               >
                 {dict.services.cta.button} · {site.phones[0].display}
               </a>

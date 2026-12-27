@@ -51,7 +51,7 @@ export default async function BeforeAfterPage({
   return (
     <main className="flex-1 bg-white">
       {/* Hero / Breadcrumb Banner */}
-      <section className="relative overflow-hidden bg-primary-700 py-20 text-white sm:py-28">
+      <section className="relative overflow-hidden bg-primary py-20 text-white sm:py-28">
         {/* Ambient clinical background glow & scrim */}
         <div
           aria-hidden="true"

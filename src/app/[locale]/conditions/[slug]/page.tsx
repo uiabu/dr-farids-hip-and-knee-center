@@ -74,7 +74,7 @@ export default async function ConditionPage({
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
           <article>
-            <h1 className="text-3xl font-bold tracking-tight text-zinc-900">
+            <h1 className="text-3xl font-bold tracking-tight text-primary">
               {detail.title}
             </h1>
             <p className="mt-4 text-lg leading-8 text-zinc-600">
@@ -128,7 +128,7 @@ export default async function ConditionPage({
                   className="h-16 w-16 rounded-full border-4 border-primary-100 object-cover"
                 />
                 <div>
-                  <p className="font-bold text-zinc-900">{dict.hero.name}</p>
+                  <p className="font-bold text-primary">{dict.hero.name}</p>
                   <p className="mt-0.5 text-sm leading-5 text-zinc-500">
                     {dict.hero.role}
                   </p>
@@ -152,7 +152,7 @@ export default async function ConditionPage({
 
             {related.length > 0 ? (
               <div className="rounded-3xl border border-primary-100 bg-white p-6 shadow-sm shadow-primary-900/5">
-                <p className="text-sm font-bold text-zinc-900">
+                <p className="text-sm font-bold text-primary">
                   {dict.conditions.related}
                 </p>
                 <ul className="mt-3 space-y-1.5">

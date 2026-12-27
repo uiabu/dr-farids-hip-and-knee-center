@@ -54,7 +54,7 @@ export default function Appointment({
         <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-[0.95fr_1.35fr_0.95fr]">
           {/* Card 1: Book an Appointment */}
           <Reveal delay={40} className="h-full">
-            <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-primary-500 to-primary-400 p-7 text-white shadow-xl shadow-primary-900/15">
+            <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-primary to-primary-500 p-7 text-white shadow-xl shadow-primary-900/15">
               {/* Subtle watermark calendar graphic */}
               <svg
                 viewBox="0 0 120 120"
@@ -260,7 +260,7 @@ export default function Appointment({
                   {/* Map pin + floating label */}
                   <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-3">
                     <div className="flex items-end gap-2">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-400 text-white shadow-lg ring-4 ring-white/85">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-white shadow-lg ring-4 ring-white/85">
                         <svg viewBox="0 0 24 24" fill="currentColor" className="h-4.5 w-4.5">
                           <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
                         </svg>
@@ -283,7 +283,7 @@ export default function Appointment({
                   href={site.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary-300 bg-white px-4 py-2.5 text-sm font-semibold text-primary-600 transition-all hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-white"
+                  className="btn-glow group inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-700"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -292,7 +292,7 @@ export default function Appointment({
                     strokeWidth={1.9}
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="h-4 w-4 text-primary-400 transition-colors group-hover:text-white"
+                    className="h-4 w-4 text-primary-200 transition-colors group-hover:text-white"
                     aria-hidden="true"
                   >
                     <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />

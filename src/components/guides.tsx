@@ -16,7 +16,7 @@ export default function Guides({ dict }: { dict: Dictionary }) {
           {myths.items.map((item, index) => (
             <Reveal key={item.myth} delay={index * 90}>
               <div className="group h-full rounded-2xl border border-primary-100 bg-white p-6 shadow-sm transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary-200/50">
-                <p className="flex items-start gap-3 text-sm font-medium text-zinc-800">
+                <p className="flex items-start gap-3 text-sm font-medium text-primary-700">
                   <span
                     aria-hidden
                     className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-red-50 text-sm font-bold text-red-500 transition-transform duration-300 group-hover:scale-110"

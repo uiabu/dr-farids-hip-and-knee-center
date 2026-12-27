@@ -162,7 +162,7 @@ export default function PatientStories({ dict }: { dict: Dictionary }) {
               href={site.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 rounded-full bg-primary-400 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-primary-900/10 transition-all hover:-translate-y-0.5 hover:bg-primary"
+              className="btn-glow inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-700"
             >
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white">
                 <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
@@ -191,7 +191,7 @@ export default function PatientStories({ dict }: { dict: Dictionary }) {
               href={site.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-primary-400 transition-colors hover:text-primary"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary-400"
             >
               {testimonials.moreReviews}
               <svg

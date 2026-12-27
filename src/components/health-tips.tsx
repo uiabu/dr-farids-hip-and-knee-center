@@ -23,7 +23,7 @@ export default function HealthTips({
   return (
     <section
       id="health-tips"
-      className="scroll-mt-20 bg-white py-16 sm:py-20"
+      className="scroll-mt-20 bg-gradient-to-b from-white via-primary-50/60 to-white py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4">
         <Reveal>
@@ -61,7 +61,7 @@ export default function HealthTips({
 
             <Link
               href={`/${locale}/health-tips`}
-              className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-primary-300 bg-white px-5 py-2.5 text-sm font-semibold text-primary-600 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-white sm:self-auto"
+              className="btn-glow inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-700 sm:self-auto"
             >
               {home.allCta}
               <svg

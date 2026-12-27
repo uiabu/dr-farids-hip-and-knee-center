@@ -20,7 +20,7 @@ export default function About({ dict }: { dict: Dictionary }) {
   return (
     <section
       id="about"
-      className="scroll-mt-20 bg-white py-16 sm:py-20"
+      className="scroll-mt-20 bg-gradient-to-b from-white via-primary-50/60 to-white py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4">
         <div className="grid items-center gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
@@ -89,7 +89,7 @@ export default function About({ dict }: { dict: Dictionary }) {
                   type="button"
                   aria-expanded={expanded}
                   onClick={() => setExpanded((current) => !current)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary-700"
+                  className="btn-glow inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-700"
                 >
                   {expanded ? about.showLess : about.readMore}
                   <svg
@@ -130,7 +130,7 @@ export default function About({ dict }: { dict: Dictionary }) {
 
             {/* Stats row */}
             <Reveal delay={140}>
-              <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-primary-100">
+              <div className="mt-8 grid max-w-lg grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-primary-100">
                 {about.stats.map((stat, index) => (
                   <div
                     key={stat.label}

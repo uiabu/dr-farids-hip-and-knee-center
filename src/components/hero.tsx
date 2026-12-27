@@ -101,7 +101,7 @@ export default function Hero({ dict }: { dict: Dictionary }) {
               </a>
               <a
                 href={site.phones[0].href}
-                className="flex h-12 items-center justify-center gap-2.5 rounded-full border border-primary-200 bg-white/90 px-6 font-semibold text-zinc-900 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+                className="flex h-12 items-center justify-center gap-2.5 rounded-full border border-primary-200 bg-white/90 px-6 font-semibold text-primary backdrop-blur transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary"
               >
                 <svg
                   viewBox="0 0 24 24"
