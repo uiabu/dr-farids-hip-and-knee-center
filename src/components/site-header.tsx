@@ -49,7 +49,7 @@ export default function SiteHeader({
         </Link>
         <nav className="hidden items-center gap-1 text-sm font-medium text-zinc-600 lg:flex">
           <Link
-            href={`/${locale}#about`}
+            href={`/${locale}/about`}
             className="rounded-full border border-transparent px-3 py-1.5 transition-colors hover:border-primary-100 hover:bg-primary-50 hover:text-primary"
           >
             {dict.nav.about}

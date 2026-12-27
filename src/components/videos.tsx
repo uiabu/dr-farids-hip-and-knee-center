@@ -16,7 +16,15 @@ import Reveal from "./reveal";
 
 type PlayableVideoItem = Extract<VideoItemConfig, { isPlaceholder?: false }>;
 
-export default function Videos({ dict }: { dict: Dictionary }) {
+export default function Videos({
+  dict,
+  containerClassName = "mx-auto max-w-7xl px-4",
+  sectionClassName = "scroll-mt-20 bg-white py-12 font-[family-name:var(--font-inter),var(--font-hind-siliguri),sans-serif] sm:py-16",
+}: {
+  dict: Dictionary;
+  containerClassName?: string;
+  sectionClassName?: string;
+}) {
   const { videos } = dict;
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState<VideoKind>("video");
@@ -104,11 +112,8 @@ export default function Videos({ dict }: { dict: Dictionary }) {
   };
 
   return (
-    <section
-      id="videos"
-      className="scroll-mt-20 bg-white py-12 font-[family-name:var(--font-inter),var(--font-hind-siliguri),sans-serif] sm:py-16"
-    >
-      <div className="mx-auto max-w-7xl px-4">
+    <section id="videos" className={sectionClassName}>
+      <div className={containerClassName}>
         <Reveal>
           <div className="rounded-3xl border border-primary-100 bg-primary-50/75 p-5 sm:p-7 lg:p-8">
             {/* Compact Top Header: Channel Identity (left) + Tabs, Categories & Nav (right) */}

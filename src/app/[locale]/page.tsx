@@ -23,7 +23,7 @@ export default async function LocalePage({
     <main className="flex-1">
       <Hero dict={dict} />
       <Services dict={dict} locale={locale} />
-      <About dict={dict} />
+      <About dict={dict} locale={locale} />
       <TreatedPatients dict={dict} locale={locale} />
       <TreatmentJourney dict={dict} />
       <PatientStories dict={dict} />

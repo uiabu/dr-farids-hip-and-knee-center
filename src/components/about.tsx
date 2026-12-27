@@ -1,14 +1,17 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
 import Reveal from "./reveal";
 
-export default function About({ dict }: { dict: Dictionary }) {
+export default function About({
+  dict,
+  locale,
+}: {
+  dict: Dictionary;
+  locale: string;
+}) {
   const { about } = dict;
-  const [expanded, setExpanded] = useState(false);
 
   const accentAt = about.accent ? about.title.indexOf(about.accent) : -1;
   const hasAccent = accentAt > -1;
@@ -85,13 +88,11 @@ export default function About({ dict }: { dict: Dictionary }) {
                   {about.degreesBadge}
                 </span>
 
-                <button
-                  type="button"
-                  aria-expanded={expanded}
-                  onClick={() => setExpanded((current) => !current)}
-                  className="btn-glow inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-700"
+                <Link
+                  href={`/${locale}/about`}
+                  className="btn-glow inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:bg-primary-700"
                 >
-                  {expanded ? about.showLess : about.readMore}
+                  {about.readMore}
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -99,34 +100,14 @@ export default function About({ dict }: { dict: Dictionary }) {
                     strokeWidth={2.2}
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className={`h-4 w-4 transition-transform duration-200 ${
-                      expanded ? "rotate-90" : ""
-                    }`}
+                    className="h-4 w-4"
                     aria-hidden="true"
                   >
                     <path d="m9 6 6 6-6 6" />
                   </svg>
-                </button>
+                </Link>
               </div>
             </Reveal>
-
-            {expanded && (
-              <div className="mt-6 rounded-2xl border border-primary-100 bg-primary-50/50 p-5 text-sm leading-7 text-zinc-700">
-                <p className="text-pretty">{about.bio}</p>
-                <div className="mt-4 grid gap-3 border-t border-primary-100 pt-4 sm:grid-cols-3">
-                  {about.positions.map((item) => (
-                    <div key={item.strong}>
-                      <p className="font-semibold text-primary-700">
-                        {item.strong}
-                      </p>
-                      <p className="mt-0.5 text-xs leading-5 text-zinc-600">
-                        {item.rest}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
 
             {/* Stats row */}
             <Reveal delay={140}>

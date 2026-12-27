@@ -126,6 +126,119 @@ const en: Dictionary = {
       },
     ],
   },
+  aboutPage: {
+    meta: {
+      title: "About Dr. A.M. Farid Uddin Ahmed | Hip & Knee Specialist",
+      description:
+        "Learn about Dr. A.M. Farid Uddin Ahmed, Associate Professor of Orthopaedics at NITOR (Pongu Hospital), Dhaka — qualifications, clinical focus, chamber hours and areas of expertise.",
+    },
+    heading: "About Dr. A.M. Farid Uddin Ahmed",
+    specialty: "Hip & Knee Specialist · Orthopaedic Surgeon",
+    roleLine: "Associate Professor, Orthopaedics",
+    hospitalLine: "NITOR (Pongu Hospital), Dhaka",
+    bookCta: "Book an Appointment",
+    paragraphs: [
+      "Dr. A.M. Farid Uddin Ahmed is an Associate Professor in the Department of Orthopaedics at the National Institute of Traumatology & Orthopaedic Rehabilitation (NITOR), widely known as Pongu Hospital, in Dhaka. His practice centers on hip and knee care, joint replacement and arthroscopic surgery.",
+      "His postgraduate qualifications include MBBS, FCPS (Surgery) and MS (Ortho). His guiding clinical principle is straightforward: establish an accurate diagnosis first—based on thorough history, physical examination and only necessary investigations—before choosing the treatment with the lowest risk.",
+      "His clinical work covers knee and hip osteoarthritis, rheumatoid arthritis, ACL and meniscus injuries, sports trauma and complex bone fractures — from conservative care, medication and physiotherapy through to keyhole arthroscopy and total or revision joint replacement when surgery is truly needed.",
+      "Alongside his academic and surgical work at NITOR, he sees patients in the evening at Hip & Knee Center BD (167/B Green Road, Dhanmondi, Dhaka) and shares plain-language patient education on Facebook and YouTube.",
+    ],
+    educationTitle: "Education",
+    education: [
+      {
+        title: "MBBS",
+        sub: "Bachelor of Medicine, Bachelor of Surgery",
+      },
+      {
+        title: "FCPS (Surgery)",
+        sub: "Fellow of the College of Physicians and Surgeons",
+      },
+      {
+        title: "MS (Ortho)",
+        sub: "Master of Surgery in Orthopaedics",
+      },
+    ],
+    focusTitle: "Clinical Focus",
+    focusItems: [
+      {
+        title: "Joint Replacement Surgery",
+        sub: "Primary and revision knee & hip replacement care",
+      },
+      {
+        title: "Arthroscopic Keyhole Surgery",
+        sub: "Minimally invasive ligament, meniscus & cartilage procedures",
+      },
+      {
+        title: "Trauma & Fracture Care",
+        sub: "Operative and non-operative fracture management",
+      },
+    ],
+    positionTitle: "Professional position",
+    currentBadge: "Current",
+    positions: [
+      {
+        title: "Associate Professor, Department of Orthopaedics",
+        org: "National Institute of Traumatology and Orthopaedic Rehabilitation (NITOR), Pongu Hospital, Dhaka",
+        isCurrent: true,
+      },
+      {
+        title: "Consultant, Hip & Knee Center BD",
+        org: "167/B Green Road, Dhanmondi, Dhaka (Sat, Sun, Tue & Wed · 7:00 PM – 10:00 PM)",
+        isCurrent: false,
+      },
+    ],
+    expertiseTitle: "Areas of expertise",
+    expertise: [
+      {
+        title: "Joint Replacement",
+        desc: "Knee and hip joint replacement surgery",
+        slug: "knee-replacement",
+      },
+      {
+        title: "Arthroscopy",
+        desc: "Minimally invasive keyhole joint surgery",
+        slug: "keyhole-surgery",
+      },
+      {
+        title: "Orthopaedic Surgery",
+        desc: "Bone, joint, arthritis and cartilage care",
+        slug: "knee-hip-osteoarthritis",
+      },
+      {
+        title: "Trauma & Fracture Care",
+        desc: "Fractures, fixation surgery and malunion care",
+        slug: "fracture-care",
+      },
+      {
+        title: "Sports Injuries",
+        desc: "ACL tears, meniscus injuries and rehabilitation",
+        slug: "ligament-meniscus-injury",
+      },
+    ],
+    achievementsTitle: "Achievements & Milestones",
+    achievements: [
+      {
+        highlight: "15+ Years",
+        title: "Orthopaedic & Joint Surgical Experience",
+        desc: "Over fifteen years of dedicated clinical and surgical practice in hip & knee replacement, arthroscopy and complex trauma care.",
+      },
+      {
+        highlight: "10,000+ Patients",
+        title: "Patient Consultations & Guided Recovery",
+        desc: "Helping thousands of patients return to pain-free mobility through accurate diagnosis, non-surgical care and precision surgery.",
+      },
+      {
+        highlight: "Associate Professor",
+        title: "Academic & Surgical Leadership at NITOR",
+        desc: "Teaching, mentoring postgraduate trainees and leading specialized orthopaedic surgeries at Bangladesh's premier national institute.",
+      },
+      {
+        highlight: "FCPS & MS (Ortho)",
+        title: "Dual Postgraduate Credentials & Outreach",
+        desc: "Qualified in both FCPS (Surgery) and MS (Orthopaedics), alongside plain-language Bangla patient education on YouTube and Facebook.",
+      },
+    ],
+  },
   treatedPatients: {
     eyebrow: "TREATMENT RESULTS",
     title: "Before & After",
