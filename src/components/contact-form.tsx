@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
-import { site } from "@/lib/site";
+import { schedule, site } from "@/lib/site";
 
 const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
@@ -17,21 +17,29 @@ type Status =
   | "error"
   | "not-configured";
 
-function CheckIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M4 10.5l4 4 8-9" />
-    </svg>
-  );
+function getDhakaTimestamp() {
+  const now = new Date();
+  const date = new Intl.DateTimeFormat("en-CA", {
+    timeZone: schedule.timezone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+  const weekday = new Intl.DateTimeFormat("en-US", {
+    timeZone: schedule.timezone,
+    weekday: "short",
+  }).format(now);
+  const time = new Intl.DateTimeFormat("en-US", {
+    timeZone: schedule.timezone,
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(now);
+  return {
+    date,
+    time,
+    combined: `${date} (${weekday}) · ${time}`,
+  };
 }
 
 function CalendarIcon() {
@@ -55,28 +63,63 @@ function CalendarIcon() {
 export default function ContactForm({ dict }: { dict: Dictionary }) {
   const f = dict.contactForm;
   const formRef = useRef<HTMLFormElement>(null);
+  const dateInputRef = useRef<HTMLInputElement>(null);
+  const timeInputRef = useRef<HTMLInputElement>(null);
+  const dayInputRef = useRef<HTMLInputElement>(null);
+
   const [problem, setProblem] = useState("");
-  const [day, setDay] = useState<string | null>(null);
   const [patientType, setPatientType] = useState<string>(f.newPatient);
   const [status, setStatus] = useState<Status>("idle");
+  const [whatsappHref, setWhatsappHref] = useState<string>(site.socials.whatsapp);
+
+  function buildWhatsappLink(
+    formEl: HTMLFormElement,
+    timestamp: ReturnType<typeof getDhakaTimestamp>,
+  ) {
+    const data = new FormData(formEl);
+    const lines = [
+      `Serial Request — ${site.chamber}`,
+      `Name: ${String(data.get("name") ?? "").trim()}`,
+      `Phone: ${String(data.get("phone") ?? "").trim()}`,
+      `Submitted: ${timestamp.combined}`,
+      `Patient Type: ${patientType}`,
+    ];
+    const ageVal = String(data.get("age") ?? "").trim();
+    const probVal = String(data.get("problem") ?? "").trim();
+    const msgVal = String(data.get("message") ?? "").trim();
+    if (probVal) lines.push(`Problem: ${probVal}`);
+    if (ageVal) lines.push(`Age: ${ageVal}`);
+    if (msgVal) lines.push(`Note: ${msgVal}`);
+    return `${site.socials.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+  }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!formRef.current) return;
+
+    // Populate current Dhaka date & time automatically on submission
+    const timestamp = getDhakaTimestamp();
+    if (dateInputRef.current) dateInputRef.current.value = timestamp.date;
+    if (timeInputRef.current) timeInputRef.current.value = timestamp.time;
+    if (dayInputRef.current) dayInputRef.current.value = timestamp.combined;
+
     if (!configured) {
+      setWhatsappHref(buildWhatsappLink(formRef.current, timestamp));
       setStatus("not-configured");
       return;
     }
+
     setStatus("sending");
     try {
-      await emailjs.sendForm(SERVICE_ID!, TEMPLATE_ID!, formRef.current!, {
+      await emailjs.sendForm(SERVICE_ID!, TEMPLATE_ID!, formRef.current, {
         publicKey: PUBLIC_KEY!,
       });
       setStatus("success");
       setProblem("");
-      setDay(null);
       setPatientType(f.newPatient);
       formRef.current?.reset();
     } catch {
+      setWhatsappHref(buildWhatsappLink(formRef.current, timestamp));
       setStatus("error");
     }
   }
@@ -93,7 +136,10 @@ export default function ContactForm({ dict }: { dict: Dictionary }) {
       <h3 className="mt-2 text-xl font-bold text-primary">{f.title}</h3>
       <p className="mt-2 text-sm leading-6 text-zinc-600">{f.sub}</p>
 
-      <input type="hidden" name="day" value={day ?? ""} />
+      {/* Automatically filled with current Asia/Dhaka date & time on submit */}
+      <input ref={dateInputRef} type="hidden" name="preferredDate" defaultValue="" />
+      <input ref={timeInputRef} type="hidden" name="preferredTime" defaultValue="" />
+      <input ref={dayInputRef} type="hidden" name="day" defaultValue="" />
       <input type="hidden" name="patientType" value={patientType} />
 
       <div className="mt-6 grid gap-x-5 gap-y-5 sm:grid-cols-2">
@@ -104,10 +150,12 @@ export default function ContactForm({ dict }: { dict: Dictionary }) {
           <input
             type="text"
             name="name"
+            autoComplete="name"
             required
             className={`mt-2 ${inputClass}`}
           />
         </label>
+
         <label className="block">
           <span className={labelClass}>
             {f.phoneLabel} <span className="text-red-500">*</span>
@@ -115,27 +163,45 @@ export default function ContactForm({ dict }: { dict: Dictionary }) {
           <input
             type="tel"
             name="phone"
+            autoComplete="tel"
+            inputMode="tel"
             required
             placeholder={f.phonePlaceholder}
             className={`mt-2 ${inputClass}`}
           />
         </label>
+
         <label className="block">
           <span className={labelClass}>{f.problemLabel}</span>
-          <select
-            name="problem"
-            value={problem}
-            onChange={(event) => setProblem(event.target.value)}
-            className={`mt-2 ${inputClass}`}
-          >
-            <option value="">{f.problemPlaceholder}</option>
-            {f.problems.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
+          <div className="relative mt-2">
+            <select
+              name="problem"
+              value={problem}
+              onChange={(event) => setProblem(event.target.value)}
+              className={`${inputClass} cursor-pointer appearance-none pr-10`}
+            >
+              <option value="">{f.problemPlaceholder}</option>
+              {f.problems.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-primary-500"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </div>
         </label>
+
         <label className="block">
           <span className={labelClass}>{f.ageLabel}</span>
           <input
@@ -149,33 +215,15 @@ export default function ContactForm({ dict }: { dict: Dictionary }) {
         </label>
       </div>
 
-      <div className="mt-5">
-        <p className={labelClass}>
-          {f.dayLabel}{" "}
-          <span className="font-normal text-zinc-500">{f.dayHint}</span>
-        </p>
-        <div className="mt-2 flex flex-wrap gap-2.5">
-          {f.days.map((d) => {
-            const selected = day === d;
-            return (
-              <button
-                key={d}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => setDay(selected ? null : d)}
-                className={`btn-glow flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors ${
-                  selected
-                    ? "border-primary bg-primary text-white"
-                    : "border-primary-100 bg-white text-zinc-700 hover:border-primary-300 hover:text-primary"
-                }`}
-              >
-                {selected && <CheckIcon className="h-4 w-4" />}
-                {d}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      {/* Chamber Opening Days & Times */}
+      <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-primary-100 bg-primary-50/50 px-4 py-2.5 text-xs font-medium text-primary-700">
+        <span className="font-bold text-primary">
+          {dict.contact.hoursTitle}:
+        </span>
+        <span>{dict.hero.hoursLine}</span>
+        <span className="text-zinc-400">·</span>
+        <span className="text-zinc-500">{dict.appointment.closedDays}</span>
+      </p>
 
       <div className="mt-5">
         <p className={labelClass}>{f.patientTypeLabel}</p>
@@ -239,15 +287,28 @@ export default function ContactForm({ dict }: { dict: Dictionary }) {
           {f.success}
         </p>
       )}
-      {status === "error" && (
-        <p className="mt-4 rounded-2xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
-          {f.error}
-        </p>
-      )}
-      {status === "not-configured" && (
-        <p className="mt-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">
-          {f.notConfigured} · {site.phones[0].display}
-        </p>
+      {(status === "error" || status === "not-configured") && (
+        <div className="mt-4 rounded-2xl border border-primary-100 bg-primary-50/70 p-4 text-sm text-primary-900">
+          <p className="font-semibold">
+            {status === "error" ? f.error : f.notConfigured}
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-2.5">
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-xs font-bold text-white transition-opacity hover:opacity-90"
+            >
+              {f.whatsappCta}
+            </a>
+            <a
+              href={site.phones[0].href}
+              className="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-white px-4 py-2 text-xs font-bold text-primary transition-colors hover:border-primary"
+            >
+              {f.callCta} · {site.phones[0].display}
+            </a>
+          </div>
+        </div>
       )}
     </form>
   );

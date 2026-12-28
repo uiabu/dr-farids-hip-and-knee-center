@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import { site } from "@/lib/site";
+import OpenBadge from "./open-badge";
 import Reveal from "./reveal";
 
 export default function Appointment({
@@ -163,44 +164,110 @@ export default function Appointment({
                 </h3>
               </div>
 
-              <div className="mt-5 divide-y divide-primary-100/80">
+              <div className="mt-5 flex flex-1 flex-col justify-between gap-4">
                 {appointment.chambers.map((item) => (
                   <div
                     key={item.name}
-                    className="flex flex-col gap-3 py-4 first:pt-2 last:pb-1 sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-1 flex-col justify-between gap-4"
                   >
-                    <div className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-400">
-                        <svg
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth={1.9}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="h-4.5 w-4.5"
-                          aria-hidden="true"
+                    {/* Top: Chamber Location + Live Google Location Icon */}
+                    <div className="rounded-2xl border border-primary-100/80 bg-primary-50/45 p-4">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-start gap-3">
+                          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-primary-500 shadow-2xs">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth={1.9}
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="h-4.5 w-4.5"
+                              aria-hidden="true"
+                            >
+                              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                              <circle cx="12" cy="10" r="3" />
+                            </svg>
+                          </span>
+                          <div>
+                            <p className="font-bold text-primary-600">
+                              {item.name}
+                            </p>
+                            <p className="mt-0.5 text-sm leading-5 text-zinc-600">
+                              {item.area}
+                            </p>
+                          </div>
+                        </div>
+
+                        <a
+                          href={site.mapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${item.name} — ${dict.topBar.mapLabel}`}
+                          title={dict.topBar.mapLabel}
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-primary-200 bg-white px-3 py-1.5 text-xs font-semibold text-primary-600 shadow-2xs transition-colors hover:border-primary hover:bg-primary hover:text-white"
                         >
-                          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                          <circle cx="12" cy="10" r="3" />
-                        </svg>
-                      </span>
-                      <div>
-                        <p className="font-bold text-primary-600">
-                          {item.name}
-                        </p>
-                        <p className="mt-0.5 text-sm text-zinc-500">
-                          {item.area}
-                        </p>
+                          <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                          </span>
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth={2}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="h-3.5 w-3.5 shrink-0"
+                            aria-hidden="true"
+                          >
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                            <circle cx="12" cy="10" r="3" />
+                          </svg>
+                          <span className="hidden sm:inline">
+                            {dict.topBar.mapLabel}
+                          </span>
+                        </a>
                       </div>
                     </div>
 
-                    <div className="shrink-0 pl-12 sm:pl-0 sm:text-right">
-                      <span className="inline-block rounded-full bg-primary-50 px-3 py-1 text-xs font-bold text-primary-500">
-                        {item.days}
-                      </span>
-                      <p className="mt-1.5 text-xs font-medium text-zinc-600 tabular-nums">
-                        {item.time}
+                    {/* Bottom: Dynamic Opening & Closing Time */}
+                    <div className="rounded-2xl border border-primary-100/90 bg-white p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-xs font-bold tracking-wide uppercase text-primary-400">
+                          {appointment.hoursTitle}
+                        </span>
+                        <OpenBadge
+                          variant="card"
+                          statusCopy={dict.status}
+                          hoursLine={dict.hero.hoursLine}
+                        />
+                      </div>
+
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-primary-100/80 pt-3">
+                        <span className="inline-block rounded-full bg-primary-50 px-3 py-1 text-xs font-bold text-primary-600">
+                          {item.days}
+                        </span>
+                        <p className="inline-flex items-center gap-1.5 text-sm font-bold text-primary-600 tabular-nums">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth={1.8}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="h-4 w-4 text-primary-400"
+                            aria-hidden="true"
+                          >
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                          </svg>
+                          {item.time}
+                        </p>
+                      </div>
+
+                      <p className="mt-2 text-xs text-zinc-500">
+                        {appointment.closedDays}
                       </p>
                     </div>
                   </div>

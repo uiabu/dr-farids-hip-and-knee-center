@@ -52,8 +52,8 @@ export default function Hero({ dict }: { dict: Dictionary }) {
         />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 pt-12 sm:pt-16">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-4">
+      <div className="relative mx-auto max-w-7xl px-4 pt-4 sm:pt-6">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-4">
           {/* Slide content — the designation pill and CTA buttons stay put;
               the title and description re-animate on every slide. */}
           <div className="relative z-10 max-w-2xl">
@@ -126,14 +126,14 @@ export default function Hero({ dict }: { dict: Dictionary }) {
               info card below always paints on top of him. On mobile the zone
               moves above the text and only the doctor shows. */}
           <div
-            className="relative isolate order-first h-80 w-full sm:h-96 lg:order-none lg:h-[560px]"
+            className="relative isolate order-first h-72 w-full sm:h-88 lg:order-none lg:h-[480px] xl:h-[500px]"
             aria-roledescription="carousel"
             aria-label={dict.brand}
           >
             {/* The doctor — permanent. Top-centred on mobile, right-anchored
                 from lg up. */}
             <div
-              className="absolute bottom-0 left-1/2 z-[6] h-full w-auto -translate-x-1/2 lg:left-auto lg:right-0 lg:h-[85%] lg:translate-x-0"
+              className="absolute bottom-0 left-1/2 z-[6] h-full w-auto -translate-x-1/2 lg:left-auto lg:right-0 lg:h-[90%] lg:translate-x-0"
               aria-hidden="true"
             >
               <Image
@@ -164,38 +164,23 @@ export default function Hero({ dict }: { dict: Dictionary }) {
                     height={heroSlide.height}
                     priority={index === firstImageSlideIndex}
                     sizes="(min-width: 1024px) 34vw, 92vw"
-                    className={`absolute bottom-0 left-0 h-[75%] w-auto max-w-none object-contain object-bottom lg:left-[-24%] lg:h-[88%] ${
+                    className={`absolute bottom-0 left-0 h-[78%] w-auto max-w-none object-contain object-bottom lg:left-[-24%] lg:h-[90%] ${
                       index === active ? "animate-hero-img-in" : ""
                     }`}
                   />
                 </div>
               ) : null,
             )}
-
-            {count > 1 && (
-              <div className="absolute top-2 right-0 z-10 flex items-center gap-2">
-                {heroSlides.map((heroSlide, index) => (
-                  <button
-                    key={heroSlide.text}
-                    type="button"
-                    onClick={() => goTo(index)}
-                    aria-label={`${index + 1}`}
-                    aria-current={index === active}
-                    className={`h-2 rounded-full transition-all ${
-                      index === active
-                        ? "w-6 bg-primary"
-                        : "w-2 bg-primary-300 hover:bg-primary-400"
-                    }`}
-                  />
-                ))}
-              </div>
-            )}
           </div>
         </div>
 
         {/* Floating info bar. */}
         <Reveal delay={150}>
-          <div className="relative z-10 mx-auto mt-10 mb-10 grid gap-px overflow-hidden rounded-2xl bg-primary-100 shadow-xl shadow-primary-900/10 ring-1 ring-primary-100 sm:grid-cols-3 lg:-mt-12">
+          <div
+            className={`relative z-10 mx-auto mt-8 grid gap-px overflow-hidden rounded-2xl bg-primary-100 shadow-xl shadow-primary-900/10 ring-1 ring-primary-100 sm:grid-cols-3 lg:-mt-10 ${
+              count > 1 ? "mb-5" : "mb-8"
+            }`}
+          >
             <div className="flex items-center gap-3.5 bg-white px-6 py-5">
               <svg
                 viewBox="0 0 24 24"
@@ -267,6 +252,25 @@ export default function Hero({ dict }: { dict: Dictionary }) {
             </div>
           </div>
         </Reveal>
+
+        {count > 1 && (
+          <div className="relative z-10 flex items-center justify-center gap-2 pb-6">
+            {heroSlides.map((heroSlide, index) => (
+              <button
+                key={heroSlide.text}
+                type="button"
+                onClick={() => goTo(index)}
+                aria-label={`${index + 1}`}
+                aria-current={index === active}
+                className={`h-2 cursor-pointer rounded-full transition-all ${
+                  index === active
+                    ? "w-7 bg-primary"
+                    : "w-2 bg-primary-300 hover:bg-primary-400"
+                }`}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

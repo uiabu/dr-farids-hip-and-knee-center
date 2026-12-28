@@ -504,28 +504,27 @@ export default function SiteFooter({
               >
                 {dict.nav.guide}
               </Link>
-              <span aria-hidden="true" className="text-white/25">
-                |
-              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <LanguageSwitch
                 toLocale={footer.switchTo}
                 label={footer.switchLabel}
-                variant="link"
-                className="font-semibold text-white/90 transition-colors hover:text-white hover:underline"
+                variant="footer"
               />
-            </div>
 
-            <p className="text-primary-100/80">
-              {footer.creditLabel}{" "}
-              <a
-                href="https://www.believerssoftware.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-bold text-white transition-colors hover:text-primary-200 hover:underline"
-              >
-                Believers Software
-              </a>
-            </p>
+              <p className="text-primary-100/80">
+                {footer.creditLabel}{" "}
+                <a
+                  href="https://www.believerssoftware.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-white transition-colors hover:text-primary-200 hover:underline"
+                >
+                  Believers Software
+                </a>
+              </p>
+            </div>
           </div>
 
           <p className="mt-4 text-[11px] leading-5 text-white/55">
