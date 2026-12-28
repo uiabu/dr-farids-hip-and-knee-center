@@ -872,6 +872,16 @@ const en: Dictionary = {
       "Your details are ready — send via WhatsApp or call us directly to confirm your serial:",
     whatsappCta: "Send via WhatsApp",
     callCta: "Call now",
+    modalTitle: "How would you like to send?",
+    modalSub: "Choose Email or WhatsApp below to send your serial request to the clinic.",
+    modalClose: "Close",
+    sendEmailTitle: "Send via Email",
+    sendEmailSub: "Submit request directly via clinic email",
+    sendWhatsappTitle: "Send via WhatsApp",
+    sendWhatsappSub: "Send instant pre-filled message on WhatsApp",
+    emailNotConfigured:
+      "Online email service is not connected yet. Please use WhatsApp above or call us directly.",
+    orCallDirectly: "Or call directly:",
   },
   painGuide: {
     meta: {
